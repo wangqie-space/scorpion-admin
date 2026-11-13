@@ -64,7 +64,7 @@ watch(() => route.path, () => {
     height: 100%;
  }
  .app-container {
-    padding: 20px
+    padding: 20px;
  }
 
 .el-dialog__title {

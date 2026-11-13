@@ -452,7 +452,7 @@ const onTextColorModeChange = (mode) => {
         }
 
         .el-icon {
-            margin-right: 2px
+            margin-right: 2px;
         }
     }
 }
@@ -521,7 +521,7 @@ const onTextColorModeChange = (mode) => {
 
 // 组件内生效
 :deep(.el-color-dropdown__link-btn) {
-    display: none
+    display: none;
 }
 
 // 弹窗内表单 label 与控件垂直居中对齐

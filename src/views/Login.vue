@@ -249,7 +249,7 @@ onUnmounted(() => {
 </script>
 <style lang="scss" scoped>
 a {
-    color: white
+    color: white;
 }
 
 .login {

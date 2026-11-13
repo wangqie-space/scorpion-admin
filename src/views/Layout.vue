@@ -280,7 +280,7 @@ watch(() => route.path, () => {
   --el-header-height: 48px;
   height: 48px;
   @include flex(space-between, center, null);
-  background: var(--el-fill-color-light)
+  background: var(--el-fill-color-light);
 }
 
 html.dark .el-header:not(.page-theme) {

@@ -41,7 +41,7 @@ $code-color:var(--el-text-color-regular);
     display: flex;
     justify-content: $row;
     align-items: $col;
-    align-content: $multiCol
+    align-content: $multiCol;
 }
 
 @mixin ellipsis() {
