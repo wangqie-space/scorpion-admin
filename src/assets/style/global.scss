@@ -3,7 +3,7 @@ $notice-img: 350px;
 
 // 左侧导航背景栏颜色
 $menu-background:slateblue;
-$menu-color:white;
+$menu-color: white;
 
 // 左侧菜单折叠时的宽度
 $menu-min-width:60px;
@@ -26,8 +26,8 @@ $login-bg:url("../assets/images/wallhaven-g75r7d.jpg");
 $code-color:var(--el-text-color-regular);
 
 // css 变量
-:root{
-    --text:#FFFFFF;
+:root {
+    --text: #FFFFFF;
 }
 
 .message-right-top {
@@ -39,25 +39,25 @@ $code-color:var(--el-text-color-regular);
 // flex 函数
 @mixin flex($row:flex-start, $col:stretch, $multiCol:stretch) {
     display: flex;
-    justify-content:$row;
+    justify-content: $row;
     align-items: $col;
-    align-content:$multiCol
+    align-content: $multiCol
 }
 
-@mixin ellipsis(){
+@mixin ellipsis() {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-@mixin line-clamp-3(){
+@mixin line-clamp-3() {
 	display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     overflow: hidden;
 }
 
-@mixin line-clamp-3($num){
+@mixin line-clamp-3($num) {
 	display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: $num;

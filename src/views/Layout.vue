@@ -272,7 +272,7 @@ watch(() => route.path, () => {
 </script>
 
 <style lang="scss" scoped>
-.el-container{
+.el-container {
   height: 100vh;
 }
 
@@ -307,13 +307,13 @@ html.dark .el-header:not(.page-theme) {
     &.el-menu--collapse {
       width: $menu-min-width;
     }
-    &:not(.el-menu--collapse){
+    &:not(.el-menu--collapse) {
       width: 220px;
     }
   }
 }
 
-.el-aside:has(.el-menu.el-menu--collapse){
+.el-aside:has(.el-menu.el-menu--collapse) {
   width: $menu-min-width;
 }
 

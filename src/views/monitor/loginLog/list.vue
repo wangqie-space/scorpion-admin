@@ -347,11 +347,11 @@ const handleBatchDelete = async() => {
     margin-right: 0;
 }
 
-:deep(.copyStyle){
+:deep(.copyStyle) {
     color: var(--el-text-color-primary)
 }
 
-:deep(.copiedStyle){
+:deep(.copiedStyle) {
     color: var(--el-text-color-primary)
 }
 </style>

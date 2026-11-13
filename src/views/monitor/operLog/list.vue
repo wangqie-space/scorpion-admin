@@ -470,7 +470,7 @@ onMounted(() => {
   margin-top: 10px;
 }
 
-:deep(.v-md-editor-preview .vuepress-markdown-body){
+:deep(.v-md-editor-preview .vuepress-markdown-body) {
   background: black !important;
 }
 </style>

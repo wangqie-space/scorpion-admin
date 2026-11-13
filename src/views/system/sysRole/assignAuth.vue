@@ -497,13 +497,13 @@ const save = async () => {
 // ============================================================
 
 // 子节点 — 内容宽
-:deep(.tree-auth-child-content .el-tree-node__children .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon.is-leaf) > .el-tree-node__content){
+:deep(.tree-auth-child-content .el-tree-node__children .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon.is-leaf) > .el-tree-node__content) {
   width: fit-content;
   padding-right: 14px !important;
 }
 
 // 子节点 — 占满（默认，无需覆盖）
-:deep(.tree-auth-child-fill .el-tree-node__children .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon.is-leaf)){
+:deep(.tree-auth-child-fill .el-tree-node__children .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon.is-leaf)) {
     width: 100%;
 }
 </style>

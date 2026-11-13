@@ -455,7 +455,7 @@ const visibleInlineIcon = (item) => {
   gap: 8px; /* 控制间距 */
   span {
       font-size: 12px;
-      color:#aaa;
+      color: #aaa;
   }
 }
 

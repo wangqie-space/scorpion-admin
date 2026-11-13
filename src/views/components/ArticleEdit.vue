@@ -1027,14 +1027,14 @@ defineExpose({
   // 针对<el-input placeholder="请输入标题" v-model="blogData.title" />
   // 不管校验是否生效，都保持原来的样式！
 
- :deep(.el-form .el-form-item .el-form-item__content .el-input__wrapper){
+ :deep(.el-form .el-form-item .el-form-item__content .el-input__wrapper) {
 
 	box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color)) inset;
   .el-input__inner {
     color: #000;
   }
 }
- :deep(.dark-mode .el-input__wrapper .el-input__inner){
+ :deep(.dark-mode .el-input__wrapper .el-input__inner) {
    color: #fff !important;
  }
 
@@ -1046,7 +1046,7 @@ defineExpose({
   vertical-align: middle;
 }
 
-:deep(.el-form .el-form-item .el-form-item__content .el-input__wrapper .el-input__inner ){
+:deep(.el-form .el-form-item .el-form-item__content .el-input__wrapper .el-input__inner ) {
    color: var(--el-text-color-regular);
 }
 

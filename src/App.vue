@@ -60,11 +60,11 @@ watch(() => route.path, () => {
 </script>
 
 <style  lang="scss">
- html,body,#app{
+ html,body,#app {
     height: 100%;
  }
- .app-container{
-    padding:20px
+ .app-container {
+    padding: 20px
  }
 
 .el-dialog__title {
