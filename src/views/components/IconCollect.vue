@@ -178,7 +178,7 @@ onMounted(async () => {
     // 并行加载所有组件
     const loadPromises = allComponents.map(async (route, index) => {
       if (loadStore.isComponentLoaded(route.name)) {
-        console.log(`⏩ 已跳过加载: ${route.name} (已缓存)`)
+        console.log(`已跳过加载: ${route.name} (已缓存)`)
         return
       }
 
@@ -188,10 +188,10 @@ onMounted(async () => {
 
         const importPath = getComponentImportPath(route.component);
         if (importPath) {
-          // console.log(`🔍 分析组件：${importPath}`);
+          // console.log(`分析组件：${importPath}`);
           hasIcon = await analyzeComponent(importPath);
         } else {
-          // console.warn(`⚠️ 无法分析组件 ${route.name}`);
+          // console.warn(`无法分析组件 ${route.name}`);
         }
 
         // ===== 组件加载阶段 =====
@@ -209,15 +209,15 @@ onMounted(async () => {
 
           loadStore.setComponentLoaded(route.name);
 
-          console.log(`✅ 已加载包含图标的组件: ${route.name}`);
+          console.log(`已加载包含图标的组件: ${route.name}`);
         } else {
           // 不包含图标的组件，只标记为已加载但不实际加载组件
           preloadedComponents.value[index].loaded = true;
           loadStore.setComponentLoaded(route.name);
-          // console.log(`⏭️  跳过加载无图标组件：${route.name}`);
+          // console.log(`跳过加载无图标组件：${route.name}`);
         }
       } catch (error) {
-        // console.error(`❌ 处理组件 ${route.name} 失败：`, error);
+        // console.error(`处理组件 ${route.name} 失败：`, error);
       }
     });
 
@@ -227,7 +227,7 @@ onMounted(async () => {
 
     // 输出包含图标的组件总结
     /* const componentsWithIcons = preloadedComponents.value.filter(comp => comp.hasIcon);
-    console.log('🎯 包含图标的组件：', componentsWithIcons.map(comp => ({
+    console.log('包含图标的组件：', componentsWithIcons.map(comp => ({
       name: comp.name,
       icon: comp.iconName
     }))); */

@@ -230,7 +230,7 @@ const handleKick = async (row) => {
 const loadOnlineList = async () => {
     try {
         const res = await getOnlineListApi()
-        console.log('📊 HTTP 主动加载在线列表:', res.data)
+        console.log('HTTP 主动加载在线列表:', res.data)
         // 兼容接口返回格式：假设 res.data 是 { data: [...], total: ... }
         const onlineData = res.data.data || res.data || []
         allTableData.value = onlineData
@@ -274,7 +274,7 @@ onMounted(() => {
     // 1. 取缓存（解决管理端刷新问题）
     const cached = websocketManager.getCachedOnlineUsers()
     if (cached) {
-        console.log('📦 使用缓存数据')
+        console.log('使用缓存数据')
         updateOnlineUsers(cached)
     }else {
         loadOnlineList() // 主动请求后端接口

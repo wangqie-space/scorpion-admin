@@ -21,7 +21,7 @@ export function useWebSocket(role = 'admin') {
 
     // 监听用户信息变化
         watch(() => userStore.userInfo, (newUserInfo,oldUserInfo) => {
-            // console.log('👤 用户信息发生变化：', newUserInfo,oldUserInfo)
+            // console.log('用户信息发生变化：', newUserInfo,oldUserInfo)
             if (newUserInfo?.id) {
                 connect()
             } else if (oldUserInfo?.id) {

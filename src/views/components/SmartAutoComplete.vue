@@ -232,7 +232,7 @@ const isTagSelected = (value) => {
 const highlightMatch = (text) => {
   const query = currentInput.value
 
-  // 🔥 调试日志
+  // 调试日志
   console.log('highlightMatch 调用:', { query, text, queryLength: query?.length })
 
   if (!query || !query.trim() || !text) return text
@@ -325,7 +325,7 @@ const updateCurrentInput = () => {
   // emit('input-change', inputValue)
   if (inputValue) ensurePinyinMatch()
 
-  // 🔥 如果输入框为空，立即清空所有状态
+  // 如果输入框为空，立即清空所有状态
   if (!inputValue || inputValue.length === 0) {
     showDropdown.value = false
     suggestions.value = []
@@ -363,7 +363,7 @@ const fetchSuggestions = async (query) => {
     // 调用父组件的搜索函数（内部使用 pinyin-match）
     const result = await props.fetchSuggestionsApi({ keyword: query })
 
-    // ✅ 直接使用，假设 result 已经是数组
+    // 直接使用，假设 result 已经是数组
     const data = Array.isArray(result) ? result : []
 
     suggestions.value = data

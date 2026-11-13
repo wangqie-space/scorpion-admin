@@ -97,7 +97,7 @@ const uploadHandlers = {
 
 // 根据 props.uploadHandler 动态选择上传处理器
 const handleUploadImage = async (event, insertImage, files) => {
-    console.log('📢 [Markdown] uploadHandler:', props.uploadHandler)
+    console.log('[Markdown] uploadHandler:', props.uploadHandler)
     const handler = uploadHandlers[props.uploadHandler] || uploadHandlers.default
     await handler(event, insertImage, files)
 }

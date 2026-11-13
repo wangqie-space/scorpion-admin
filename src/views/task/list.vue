@@ -35,7 +35,7 @@
       <el-table-column prop="status" label="状态" width="90" align="center">
         <template #default="{ row }">
           <el-tag :type="row.status === 0 ? 'success' : 'danger'" size="small">
-            {{ row.status === 0 ? '✅ 启用' : '⛔ 禁用' }}
+            {{ row.status === 0 ? '启用' : '禁用' }}
           </el-tag>
         </template>
       </el-table-column>
@@ -77,7 +77,7 @@
             placeholder="请输入任务编码，如: SYNC_COMMENT"
             :disabled="isEditMode"
           />
-          <div class="form-hint">⚠️ 任务编码一旦创建不可修改</div>
+          <div class="form-hint">任务编码一旦创建不可修改</div>
         </el-form-item>
 
         <!-- 任务名称 -->
@@ -127,8 +127,8 @@
         <!-- 任务状态 -->
         <el-form-item label="任务状态" prop="status">
           <el-radio-group v-model="formData.status">
-            <el-radio :label="0">✅ 启用</el-radio>
-            <el-radio :label="1">⛔ 禁用</el-radio>
+            <el-radio :label="0">启用</el-radio>
+            <el-radio :label="1">禁用</el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
@@ -304,7 +304,7 @@ const executeTask = async (row) => {
   try {
     await ElMessageBox.confirm(
       `确定要立即执行【${row.taskName}】吗？`,
-      '🚀 执行确认',
+      '执行确认',
       {
         confirmButtonText: '确定执行',
         cancelButtonText: '取消',
@@ -329,7 +329,7 @@ const refreshSingleTask = async (row) => {
   try {
     await ElMessageBox.confirm(
       `确定要刷新【${row.taskName}】的定时配置吗？`,
-      '🔄 刷新确认',
+      '刷新确认',
       {
         confirmButtonText: '确定刷新',
         cancelButtonText: '取消',
@@ -355,7 +355,7 @@ const refreshAllTasks = async () => {
   try {
     await ElMessageBox.confirm(
       '确定要刷新所有定时任务吗？这将重新加载数据库中的配置。',
-      '🔄 刷新确认',
+      '刷新确认',
       {
         confirmButtonText: '确定刷新',
         cancelButtonText: '取消',

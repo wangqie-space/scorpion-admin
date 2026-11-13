@@ -837,7 +837,7 @@ const defaultAvatar = 'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726
  * 详情按钮逻辑 - 打开右侧抽屉
  */
 const handleInfo = async (comment) => {
-  console.log('🔍 点击详情按钮，评论数据:', comment)
+  console.log('点击详情按钮，评论数据:', comment)
 
   // 设置当前评论
   currentDetailComment.value = comment
@@ -857,12 +857,12 @@ const handleInfo = async (comment) => {
 
 // 详情加载完成回调
 const onDetailLoaded = (data) => {
-  console.log('✅ 详情加载完成:', data)
+  console.log('详情加载完成:', data)
 }
 
 // 详情加载错误回调
 const onDetailError = (error) => {
-  console.error('❌ 详情加载失败:', error)
+  console.error('详情加载失败:', error)
   msg.error('加载详情失败')
   drawerLoading.value = false
 }
