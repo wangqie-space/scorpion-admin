@@ -351,8 +351,7 @@ onMounted(async() => {
 
 .card-header .title {
   font-size: 15px;
-  font-weight: 600;
-  color: var(--el-text-color-primary);  /* 🔥 新增颜色 */
+  color: var(--el-text-color-primary);
 }
 
 .profile-content {
