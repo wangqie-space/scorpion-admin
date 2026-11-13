@@ -33,6 +33,11 @@
   background-color: var(--el-color-primary) !important;
 }
 
+// 表格固定列的 sticky 层级为 2，会盖住 EP 默认 z-index 1 的内容区滚动条
+.main-scrollbar > .el-scrollbar__bar {
+  z-index: 3;
+}
+
 // 原生 WebKit 滚动条
 ::-webkit-scrollbar {
   width: 4px;
