@@ -238,9 +238,9 @@ import SmartSelector from '@/views/components/SmartSelector.vue';
 import { useUserStore } from '@/store/user';
 import msg from '@/components/msg';
 import { dayjs } from 'element-plus';
-import {listApi,addApi,removeApi,modifyApi,statusApi,getDetailApi} from '@/api/sysuser'
+import {listApi, addApi, removeApi, modifyApi, statusApi, getDetailApi} from '@/api/sysuser'
 import { hasPerm, showPermColumn } from '@/utils/permissions'
-import {allocRolesApi,doAllocRolesApi} from '@/api/sysrole'
+import {allocRolesApi, doAllocRolesApi} from '@/api/sysrole'
 import { getAllRolesApi } from '@/api/business'
 import { loadPinyinMatch } from '@/utils/pinyinMatch'
 import { clearRoute } from '@/utils/remove';

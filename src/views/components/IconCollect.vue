@@ -124,8 +124,8 @@
 
 <script setup>
 import { useIconStore } from '@/store/icon'
-import { ref, computed,onMounted,nextTick } from 'vue'
-import { getDynamicRouteComponents,getLocalRouteComponents } from '@/utils/RouteHandler'
+import { ref, computed, onMounted, nextTick } from 'vue'
+import { getDynamicRouteComponents, getLocalRouteComponents } from '@/utils/RouteHandler'
 import { useLoadStore } from '@/store/load'
 import { analyzeComponent, getComponentImportPath} from '@/utils/hasIconComponent'
 import { plainComData } from '@/data/plainComponent'

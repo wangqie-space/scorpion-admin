@@ -1,7 +1,5 @@
 import {defineStore} from 'pinia'
-import { ref } from 'vue'
 import CryptoJS from 'crypto-js'
-import { useUserStore } from './user';
 import { isCookieMode, clearAdminAuthFlag } from '@/utils/auth'
 
 // 定义 store

@@ -57,7 +57,7 @@
 
 <script setup>
 import { IconJson } from "@/components/MyIcon/data";
-import { cloneDeep, isAllEmpty } from "@pureadmin/utils";
+import { cloneDeep } from "@pureadmin/utils";
 import { ref, computed, watch } from "vue";
 import msg from '@/components/msg'
 

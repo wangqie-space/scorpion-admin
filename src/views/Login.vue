@@ -35,7 +35,7 @@ import {useTokenStore} from '@/store/token'
 import { useUserStore } from '@/store/user';
 import { useSettingStore } from '@/setting'
 import msg from '@/components/msg'
-import {User,Lock} from '@element-plus/icons-vue'
+import {User, Lock} from '@element-plus/icons-vue'
 import {adminLoginApi} from '@/api/admin'
 import {getAdminCaptchaConfigApi} from '@/api/captcha'
 import { isCookieMode } from '@/utils/auth'

@@ -1,4 +1,4 @@
-import { h, defineComponent,onMounted,ref } from "vue";
+import { h, defineComponent, onMounted, ref } from "vue";
 import { Icon as IconifyIcon, addIcon } from "@iconify/vue/dist/offline";
 import { getIcon } from '@iconify/vue';
 

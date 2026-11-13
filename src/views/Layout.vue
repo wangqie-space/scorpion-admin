@@ -80,7 +80,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref,watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router'
 import MenuTree from '@/components/MenuTree.vue';
 import ToolBar from '@/components/ToolBar.vue';

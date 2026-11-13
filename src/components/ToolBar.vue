@@ -122,7 +122,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from 'vue-router';
 import SmartMenuSearch from '@/views/components/SmartMenuSearch.vue'
 import NoticeBell from '@/views/msg/notice/NoticeBell.vue'

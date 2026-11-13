@@ -140,7 +140,7 @@
 
 <script setup>
 import { nextTick, onMounted, reactive, ref, onBeforeUnmount } from 'vue';
-import {extsApi, listApi, removeApi, syncDeleteApi,modifyApi, updateRecordApi, downloadApi} from '@/api/file';
+import {extsApi, listApi, removeApi, syncDeleteApi, modifyApi, updateRecordApi, downloadApi} from '@/api/file';
 import msg from '@/components/msg';
 import SmartSelector from '@/views/components/SmartSelector.vue';
 import { useTokenStore } from '@/store/token';

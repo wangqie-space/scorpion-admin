@@ -133,13 +133,13 @@
 
 <script setup>
 import { IconSelect } from "@/components/MyIcon";
-import {listApi,addApi,modifyApi,removeApi} from '@/api/sysmenu'
+import {listApi, addApi, modifyApi, removeApi} from '@/api/sysmenu'
 // ============================================================
 // 数据
 // ============================================================
 const tableData = ref([])
 import { isAllEmpty } from "@pureadmin/utils";
-import { computed, nextTick, ref, watch, onBeforeUnmount } from 'vue';
+import { nextTick, ref, watch, onBeforeUnmount } from 'vue';
 const iconRef = ref()
 const multipleTableRef = ref(null)
 import {useUserStore} from '@/store/user'

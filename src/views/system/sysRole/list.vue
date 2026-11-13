@@ -112,7 +112,7 @@
 <script setup>
 import { nextTick, ref, watch, onBeforeUnmount } from 'vue';
 import { useRenderIcon } from '@/components/MyIcon/src/hook'
-import {listApi,addApi,modifyApi,removeApi,getDetailApi} from '@/api/sysrole'
+import {listApi, addApi, modifyApi, removeApi, getDetailApi} from '@/api/sysrole'
 import { showPermColumn } from '@/utils/permissions'
 import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import { ElMessageBox } from 'element-plus';
