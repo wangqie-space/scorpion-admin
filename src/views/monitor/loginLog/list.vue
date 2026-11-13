@@ -131,12 +131,12 @@
 </template>
 
 <script setup>
-import { computed, reactive, ref, watch, onBeforeUnmount } from 'vue';
-import UserTypeSelect from '@/views/components/UserTypeSelect.vue';
-import msg from '@/components/msg';
-import { loginLogListApi, loginLogRemoveApi } from '@/api/log';
-import { useSearchCollapse } from '@/utils/useSearchCollapse';
-import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
+import { computed, reactive, ref, watch, onBeforeUnmount } from 'vue'
+import UserTypeSelect from '@/views/components/UserTypeSelect.vue'
+import msg from '@/components/msg'
+import { loginLogListApi, loginLogRemoveApi } from '@/api/log'
+import { useSearchCollapse } from '@/utils/useSearchCollapse'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 
 // 搜索面板折叠：标签页偏好优先，无偏好回退总开关
 const { searchActiveNames } = useSearchCollapse()
@@ -186,20 +186,20 @@ const copiedId = ref(null) // 记录当前已复制的行 ID
 // 计算属性：返回需要禁用的选项值
 const disabledStatusOptions = computed(() => {
   if (searchData.type === undefined || searchData.type === null) {
-    return [];
+    return []
   }
   if (searchData.type === '1') {
-    return [];
+    return []
   }
   if (searchData.type === '0') {
-    return ['1', '3']; // 后台用户无注册/注销操作
+    return ['1', '3'] // 后台用户无注册/注销操作
   }
-  return [];
-});
+  return []
+})
 
 watch(() => searchData.type, (newType) => {
-  searchData.status = null; // 清空已选类型
-});
+  searchData.status = null // 清空已选类型
+})
 
 // ============================================================
 // 渲染

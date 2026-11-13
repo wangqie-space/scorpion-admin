@@ -114,11 +114,11 @@
 </template>
 
 <script setup>
-import { addApi, listApi, modifyApi, removeApi } from '@/api/category';
-import { computed, nextTick, reactive, ref, watch, onBeforeUnmount } from 'vue';
-import msg from '@/components/msg';
-import { useConfigStore } from '@/store/config';
-import { useSettingStore } from '@/setting';
+import { addApi, listApi, modifyApi, removeApi } from '@/api/category'
+import { computed, nextTick, reactive, ref, watch, onBeforeUnmount } from 'vue'
+import msg from '@/components/msg'
+import { useConfigStore } from '@/store/config'
+import { useSettingStore } from '@/setting'
 
 // ============================================================
 // 数据
@@ -191,7 +191,7 @@ const addParent = () => {
   isNormal.value = true
   isDraggable.value = false
   // 生成一个新的唯一 ID
-    const newId = Date.now(); // 您可以根据实际情况使用其他方法生成唯一 ID
+    const newId = Date.now() // 您可以根据实际情况使用其他方法生成唯一 ID
 
 // 创建一个新的父分类对象
 const newParent = {
@@ -204,7 +204,7 @@ const newParent = {
   isCheck: false,
   isReset: false,
   isParent:true
-};
+}
 
 treeList.value.push({
     cate_id: newId,
@@ -213,7 +213,7 @@ treeList.value.push({
   })
 
 // 将新的父分类对象添加到 cateData 中
-cateData.value.push(newParent);
+cateData.value.push(newParent)
 
   category[newId] = ""
 
@@ -411,16 +411,16 @@ let beforeCount = 0
 // t_category_request：分类修改请求（拖拽）
 // 拖拽节点规则
 const allowDrop = (draggingNode, dropNode, type) => {
-  const draggingLevel = draggingNode.level;
-  const droppingLevel = dropNode.level;
+  const draggingLevel = draggingNode.level
+  const droppingLevel = dropNode.level
 
   // 获取拖拽节点和目标节点的子节点
-  const hasDraggingChildren = draggingNode.childNodes && draggingNode.childNodes.length > 0;
+  const hasDraggingChildren = draggingNode.childNodes && draggingNode.childNodes.length > 0
 
   if (type === 'inner') {
     // 允许 2 级节点拖拽到 1 级节点内部
     if (draggingLevel === 2 && droppingLevel === 1) {
-      return true;
+      return true
     }
     // 当 1 级节点没有子节点时，允许将其拖拽到其他 1 级节点内部
     /* if (draggingLevel === 1 && droppingLevel === 1 && !hasDraggingChildren) {
@@ -439,17 +439,17 @@ const allowDrop = (draggingNode, dropNode, type) => {
     } */
     // 允许 1 级节点之间互相拖拽（无论是否有子节点）
     if (draggingLevel === 1 && droppingLevel === 1) {
-      return true;
+      return true
     }
     // 允许 2 级节点之间互相拖拽
     if (draggingLevel === 2 && droppingLevel === 2) {
-      return true;
+      return true
     }
     // 其他情况不允许拖拽
     // return false;
   }
   // 其他情况不允许拖拽
-  return false;
+  return false
 }
 
 // 收集拖拽节点数据提交服务器
@@ -460,7 +460,7 @@ const handleDrop = async(
   ev,
 ) => {
 
-  let pid = -1;
+  let pid = -1
   let siblings = []
   console.log('tree drop:', draggingNode,dropNode,dropType)
   if(dropType === "before" || dropType === "after"){
@@ -593,12 +593,12 @@ const modifyNodes = (node) => {
 // 递归函数
 const modifyDisabled = (data,disabled) => {
   return data.map(item => {
-    const newItem = { ...item, disabled };
+    const newItem = { ...item, disabled }
     if (item.children && item.children.length > 0) {
-      newItem.children = modifyDisabled(item.children, disabled);
+      newItem.children = modifyDisabled(item.children, disabled)
     }
-    return newItem;
-  });
+    return newItem
+  })
 }
 
 const enabledCheckboxes = ()  => {
@@ -657,7 +657,7 @@ const handleParentBlur = (node,data) => {
           isEndParent.value = true
         }else {
           console.log('没有进入表达式2吗？')
-          handleHasChild(node);
+          handleHasChild(node)
         }
       } else {
         if (handleIsEndLeafParent(node)) {
@@ -687,7 +687,7 @@ const handleParentBlur = (node,data) => {
       }
       isReturn.value = true
       handleParentBlurCallback(data)
-      return;
+      return
     }
 
     const childrenList = handleAllNodes(node)
@@ -730,7 +730,7 @@ const handleParentBlur = (node,data) => {
           // isChild.value = false
           isEndParent.value = true
         } else {
-          handleHasChild(node);
+          handleHasChild(node)
         }
       } else {
         console.log('filter-pop后', filterArr)
@@ -781,7 +781,7 @@ const handleParentBlur = (node,data) => {
           // 启用复选框
           enabledCheckboxes()
           allShow.value = true
-          return;
+          return
         }
 
         handleParentBlurCallback(data)
@@ -804,7 +804,7 @@ const handleParentBlurCallback = (data) => {
       data.isCheck = true
       // 显示虚拟恢复按钮
       data.isReset = true
-    }, 200);
+    }, 200)
 }
 
 const handleBlur = (node, data) => {
@@ -812,7 +812,7 @@ const handleBlur = (node, data) => {
 
   if(isParentChild.value){
     handleParentBlur(node,data)
-    return;
+    return
   }
   // console.log(node, data)
   // currentEditID.value = data.id
@@ -860,7 +860,7 @@ const handleBlur = (node, data) => {
       }
       msg.error('请输入内容')
       isReturn.value = true
-      return;
+      return
     } else {
       // 新增事件的空值处理
       // console.log('输入为空')
@@ -881,7 +881,7 @@ const handleBlur = (node, data) => {
         enabledCheckboxes()
       }
       isReturn.value = true
-      return;
+      return
     }
   }
 
@@ -927,9 +927,9 @@ const handleBlur = (node, data) => {
         msg.error('分类名不能重复')
       }
       isReturn.value = true
-      return;
+      return
   }else {
-      let isRepeat;
+      let isRepeat
       if(differentArr.length > 0 ){
         isRepeat = differentArr.find(item => item === data.id)
       }
@@ -957,7 +957,7 @@ const handleBlur = (node, data) => {
     })
 
     // console.log(isDuplicate)
-    let afterCount;
+    let afterCount
     if (isDuplicate) {
         if(!isNormal.value){
           removeFilter(data.id)
@@ -985,7 +985,7 @@ const handleBlur = (node, data) => {
           // 启用复选框
           enabledCheckboxes()
           allShow.value = true
-          return;
+          return
         }
 
   }
@@ -1007,7 +1007,7 @@ const handleBlur = (node, data) => {
       data.isCheck = true
       // 显示虚拟恢复按钮
       data.isReset = true
-    }, 200);
+    }, 200)
 }
 
 // 封装方法：检查名称是否重复（排除自身）
@@ -1105,7 +1105,7 @@ const batchAddParentChild = (node,data) => {
 const batchAdd = (node, data) => {
   if(isParentChild.value){
     batchAddParentChild(node,data)
-    return;
+    return
   }
   disabledAddParent.value = true
   console.log(node)
@@ -1296,7 +1296,7 @@ const removeParentRevert = (node,data) =>{
 
 const removeTreeNode = (node,data) => {
     const arr = node.level < 2  ? node.parent.data :node.parent.data.children
-    let index;
+    let index
     if(node.level < 2) {
       // 删除父节点，子节点会自动删除
       index = arr.indexOf(data)
@@ -1408,7 +1408,7 @@ const confirm = async (e,node,data) => {
   }
 
   if(isReturn.value){
-    return;
+    return
   }
   data.isSave = false
   console.log('键盘事件')
@@ -1497,7 +1497,7 @@ const handleBatchSave = async(node) => {
     console.log('没有子节点了？')
     handleParentDuplicate(node)
     treeList.value = []
-    return;
+    return
   }
 
   // 提交查询父分类请求
@@ -1542,7 +1542,7 @@ const handleSave = async (e, node, data) => {
   }) */
   if(isParentChild.value){
     handleBatchSave(node,data)
-    return;
+    return
   }
 
   // 编辑事件的提交
@@ -1677,8 +1677,8 @@ const handleCheck = (node,data) => {
       isBig.value = true
       // 新增：每次点击修改时，更新 parentData 为当前父分类名
     if (node.parent && node.data) {
-        parentData.value = node.data.name;
-        console.log("handleCheck 中更新 parentData:", parentData.value);
+        parentData.value = node.data.name
+        console.log("handleCheck 中更新 parentData:", parentData.value)
     }
     }else isBig.value = false
 
@@ -1904,12 +1904,12 @@ const handleRevert = (e,node, data) => {
       const arr = handleExpand(node)
       expandKey.value = [...arr]
     } */
-    return;
+    return
   }
 
   if(isParentChild.value){
     handleParentRevert(node,data)
-    return;
+    return
   }
 
     // 移除 filter 数据
@@ -2018,15 +2018,15 @@ const handleCollapse = (node,id) => {
   for (const node of data) {
     if (node.children) {
       if (node.children.some(child => child.id === id)) {
-        return node;
+        return node
       }
-      const parent = findParentNode(node.children, id);
+      const parent = findParentNode(node.children, id)
       if (parent) {
-        return parent;
+        return parent
       }
     }
   }
-  return null;
+  return null
 }
 
 const  handleIsEndLeafParent = (node,dta) => {
@@ -2164,7 +2164,7 @@ const isLastAll = (node, data) => {
     return children.indexOf(data) === children.length-1
   }else {
     const children =  node.parent.parent.data
-    let arr = [];
+    let arr = []
     children.forEach(item => {
       if(item.children && item.children.length > 0 ){
         item.children.forEach(item => {

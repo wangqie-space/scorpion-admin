@@ -1,6 +1,6 @@
-import { defineStore } from "pinia";
-import { getUserConfigApi, updateUserConfigValueApi } from "@/api/userConfig";
-import { useUserStore } from "./user";
+import { defineStore } from "pinia"
+import { getUserConfigApi, updateUserConfigValueApi } from "@/api/userConfig"
+import { useUserStore } from "./user"
 import { applyTheme } from '@/assets/common/theme'
 
 export const useUserConfigStore = defineStore({
@@ -30,37 +30,37 @@ export const useUserConfigStore = defineStore({
      * @param {boolean} forceRefresh - 是否强制刷新（默认 false）
      */
     async fetchUserConfig(forceRefresh = false) {
-      const userStore = useUserStore();
-      const userId = userStore.userInfo?.id;
+      const userStore = useUserStore()
+      const userId = userStore.userInfo?.id
 
       if (!userId) {
         // console.warn('【userConfig】用户未登录，无法获取配置');
-        return null;
+        return null
       }
 
       // 如果已有配置且不强制刷新，直接返回缓存
       if (this.hasLoadedConfig && !forceRefresh) {
-        console.log('==================== 【userConfig】使用缓存配置 ====================');
-        return this.getUserConfig();
+        console.log('==================== 【userConfig】使用缓存配置 ====================')
+        return this.getUserConfig()
       }
 
       try {
         // console.log('【userConfig】请求后端获取配置');
-        const res = await getUserConfigApi(userId);
+        const res = await getUserConfigApi(userId)
 
         if (res.code === 200 && res.data) {
           // 批量覆盖 state
-          Object.assign(this.$state, res.data);
-          this.hasLoadedConfig = true;
+          Object.assign(this.$state, res.data)
+          this.hasLoadedConfig = true
 
           // console.log('【userConfig】配置加载完成', this.getUserConfig());
-          return this.getUserConfig();
+          return this.getUserConfig()
         }
 
-        return null;
+        return null
       } catch (error) {
         // console.error('【userConfig】加载配置失败', error);
-        return null;
+        return null
       }
     },
 
@@ -68,8 +68,8 @@ export const useUserConfigStore = defineStore({
      * 获取当前用户配置对象
      */
     getUserConfig() {
-      const { hasLoadedConfig, ...config } = this.$state;
-      return config;
+      const { hasLoadedConfig, ...config } = this.$state
+      return config
     },
 
     // t_user_config_request：更新单个配置项请求
@@ -79,25 +79,25 @@ export const useUserConfigStore = defineStore({
      * @param {any} value - 新值
      */
     async updateConfig(key, value) {
-      const userStore = useUserStore();
-      const userId = userStore.userInfo?.id;
-      if (!userId) return false;
+      const userStore = useUserStore()
+      const userId = userStore.userInfo?.id
+      if (!userId) return false
 
       try {
-        const res = await updateUserConfigValueApi(userId, key, value);
+        const res = await updateUserConfigValueApi(userId, key, value)
 
         if (res.code === 200) {
           // 直接更新 state 中的对应字段
-          this[key] = value;
+          this[key] = value
 
           // console.log(`【userConfig】${key} 更新为 ${value}`);
-          return true;
+          return true
         }
 
-        return false;
+        return false
       } catch (error) {
         // console.error(`【userConfig】更新 ${key} 失败`, error);
-        return false;
+        return false
       }
     },
 
@@ -105,7 +105,7 @@ export const useUserConfigStore = defineStore({
      * 切换菜单折叠
      */
     async toggleCollapse() {
-      return this.updateConfig('collapse_enabled', !this.collapse_enabled);
+      return this.updateConfig('collapse_enabled', !this.collapse_enabled)
     },
 
     /**
@@ -123,14 +123,14 @@ export const useUserConfigStore = defineStore({
      * 获取菜单折叠状态
      */
     getCollapseEnabled() {
-      return this.collapse_enabled ?? true;
+      return this.collapse_enabled ?? true
     },
 
     /**
      * 获取深色模式状态
      */
     getDarkEnabled() {
-      return this.dark_enabled ?? true;
+      return this.dark_enabled ?? true
     },
 
     /**
@@ -164,8 +164,8 @@ export const useUserConfigStore = defineStore({
     currentTheme: (state) => state.theme,
     hasConfig: (state) => state.hasLoadedConfig,
     allConfig: (state) => {
-      const { hasLoadedConfig, ...config } = state;
-      return config;
+      const { hasLoadedConfig, ...config } = state
+      return config
     }
   }
-});
+})

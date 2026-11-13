@@ -156,10 +156,10 @@ onMounted(async () => {
   setTimeout(async () => {
   try {
     // 获取所有路由组件（本地 + 动态）
-    const localComponents = getLocalRouteComponents(loadStore.excludeLocalComponents);
-    const dynamicComponents = getDynamicRouteComponents(loadStore.excludeDynamicComponents);
+    const localComponents = getLocalRouteComponents(loadStore.excludeLocalComponents)
+    const dynamicComponents = getDynamicRouteComponents(loadStore.excludeDynamicComponents)
 
-    const allComponents = [...plainComData,...localComponents,...dynamicComponents];
+    const allComponents = [...plainComData,...localComponents,...dynamicComponents]
     /* allComponents.forEach((item)=>{
       console.log('打印每个元素的 component',item.component)
     }) */
@@ -173,7 +173,7 @@ onMounted(async () => {
       loaded: false,
       hasIcon: false,
       iconName: null
-    }));
+    }))
 
     // 并行加载所有组件
     const loadPromises = allComponents.map(async (route, index) => {
@@ -184,12 +184,12 @@ onMounted(async () => {
 
       try {
         // ===== 静态分析阶段 =====
-        let hasIcon = false;
+        let hasIcon = false
 
-        const importPath = getComponentImportPath(route.component);
+        const importPath = getComponentImportPath(route.component)
         if (importPath) {
           // console.log(`分析组件：${importPath}`);
-          hasIcon = await analyzeComponent(importPath);
+          hasIcon = await analyzeComponent(importPath)
         } else {
           // console.warn(`无法分析组件 ${route.name}`);
         }
@@ -200,29 +200,29 @@ onMounted(async () => {
           // 如果是动态导入函数则执行，否则直接使用组件
           const module = typeof route.component === 'function'
             ? await route.component()
-            : route.component;
+            : route.component
 
           console.log('module',module)
-          preloadedComponents.value[index].component = module.default || module;
-          preloadedComponents.value[index].loaded = true;
-          preloadedComponents.value[index].hasIcon = true;
+          preloadedComponents.value[index].component = module.default || module
+          preloadedComponents.value[index].loaded = true
+          preloadedComponents.value[index].hasIcon = true
 
-          loadStore.setComponentLoaded(route.name);
+          loadStore.setComponentLoaded(route.name)
 
-          console.log(`已加载包含图标的组件: ${route.name}`);
+          console.log(`已加载包含图标的组件: ${route.name}`)
         } else {
           // 不包含图标的组件，只标记为已加载但不实际加载组件
-          preloadedComponents.value[index].loaded = true;
-          loadStore.setComponentLoaded(route.name);
+          preloadedComponents.value[index].loaded = true
+          loadStore.setComponentLoaded(route.name)
           // console.log(`跳过加载无图标组件：${route.name}`);
         }
       } catch (error) {
         // console.error(`处理组件 ${route.name} 失败：`, error);
       }
-    });
+    })
 
-    console.log('preloadedComponents', preloadedComponents.value);
-    await Promise.all(loadPromises);
+    console.log('preloadedComponents', preloadedComponents.value)
+    await Promise.all(loadPromises)
     // console.log("所有路由组件已处理完成");
 
     // 输出包含图标的组件总结

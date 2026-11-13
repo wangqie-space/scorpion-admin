@@ -66,7 +66,7 @@ const handleDefaultUpload  = async (event, insertImage, files) => {
             desc: '图片描述的信息',
             // width: 'auto',
             // height: 'auto',
-        });
+        })
     } catch (error) {
         console.error('上传失败', error)
     }

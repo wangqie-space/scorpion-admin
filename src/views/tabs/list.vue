@@ -112,14 +112,14 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, nextTick, onUnmounted } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import { useTabStore } from '@/store/tabs';
+import { ref, computed, watch, onMounted, nextTick, onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useTabStore } from '@/store/tabs'
 import { useUserConfigStore } from '@/store/userConfig'
 import { useSettingStore } from '@/setting'
-import { onClickOutside } from '@vueuse/core';
-import { cleanupTabsByCurrentRoutes } from '@/router';
-import { eventBus } from '@/utils/event-bus';
+import { onClickOutside } from '@vueuse/core'
+import { cleanupTabsByCurrentRoutes } from '@/router'
+import { eventBus } from '@/utils/event-bus'
 
 // ============================================================
 // 标签模式
@@ -547,13 +547,13 @@ onMounted(() => {
   // 延迟执行，确保 DOM 完全渲染
     setTimeout(() => {
       adjustScrollPosition()
-    }, 100);
+    }, 100)
 
     eventBus.on('adjustTabScroll', async() => {
       // await nextTick()
       // await nextTick()
-      adjustScrollPosition();
-    });
+      adjustScrollPosition()
+    })
 
   // 监听窗口大小变化
   window.addEventListener('resize', adjustScrollPosition)

@@ -80,18 +80,18 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import MenuTree from '@/components/MenuTree.vue';
-import ToolBar from '@/components/ToolBar.vue';
-import Logo from '@/components/logo/index.vue';
-import Tabs from '@/views/tabs/list.vue';
-import singleIcon from '@/components/MyIcon/src/singleIcon';
-import NoticeBell from '@/views/msg/notice/NoticeBell.vue';
+import MenuTree from '@/components/MenuTree.vue'
+import ToolBar from '@/components/ToolBar.vue'
+import Logo from '@/components/logo/index.vue'
+import Tabs from '@/views/tabs/list.vue'
+import singleIcon from '@/components/MyIcon/src/singleIcon'
+import NoticeBell from '@/views/msg/notice/NoticeBell.vue'
 import {useUserStore} from '@/store/user'
 import {useSettingStore} from '@/setting'
-import { useUserConfigStore } from '@/store/userConfig';
-import { useConfigStore } from '@/store/config';
+import { useUserConfigStore } from '@/store/userConfig'
+import { useConfigStore } from '@/store/config'
 import { tempMenuConfig } from '@/config/menuConfig'
 import { SHOW_DEMO_PAGES } from '@/router'
 

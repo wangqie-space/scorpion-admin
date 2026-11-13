@@ -25,4 +25,4 @@ export const fileMetaListApi = (pageNum, pageSize, searchData, signal) =>
  * @returns {Promise}
  */
 export const recoverFileMetaApi = (id) =>
-    http.put(`/admin/resource/meta/recover/${id}`);
+    http.put(`/admin/resource/meta/recover/${id}`)

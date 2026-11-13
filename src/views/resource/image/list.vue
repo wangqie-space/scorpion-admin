@@ -203,9 +203,9 @@ const getFileTypeLabel = (type) => {
     'carousel': '轮播图',
     'content': '内容',
     'notice': '公告'
-  };
-  return map[type] || type;
-};
+  }
+  return map[type] || type
+}
 
 const getFileTypeTag = (type) => {
   const map = {
@@ -214,9 +214,9 @@ const getFileTypeTag = (type) => {
     'carousel': 'warning',
     'content': 'info',
     'notice': 'info'
-  };
-  return map[type] || '';
-};
+  }
+  return map[type] || ''
+}
 
 // ============================================================
 // 渲染
@@ -230,25 +230,25 @@ const getFileTypeTag = (type) => {
 let listController = null
 const fetchImages = async () => {
   listController?.abort()
-  listController = new AbortController();
-  const { signal } = listController;
-  loading.value = true;
+  listController = new AbortController()
+  const { signal } = listController
+  loading.value = true
   try {
-    const params = {};
+    const params = {}
 
     // 类型筛选
     if (currentImageType.value !== 'all') {
-      params.fileType = currentImageType.value;
+      params.fileType = currentImageType.value
     }
 
     // 原始上传筛选
     if (filterOriginal.value) {
-      params.isOriginal = 1;
+      params.isOriginal = 1
     }
 
     // 业务 ID 筛选
     if (searchIds.value) {
-      params.targetIds = searchIds.value;
+      params.targetIds = searchIds.value
     }
 
     // 确保只展示未删除的图片
@@ -256,43 +256,43 @@ const fetchImages = async () => {
 
     // 排序参数
     if (sortField.value) {
-      params.sortField = sortField.value;
-      params.sortOrder = sortOrder.value;
+      params.sortField = sortField.value
+      params.sortOrder = sortOrder.value
     }
 
-    const res = await fileMetaListApi(currentPage.value, pageSize.value, params, signal);
+    const res = await fileMetaListApi(currentPage.value, pageSize.value, params, signal)
     if (res.code === 200) {
-      imageList.value = res.data.items || [];
-      total.value = res.data.total || 0;
+      imageList.value = res.data.items || []
+      total.value = res.data.total || 0
       // 同步更新预览列表，过滤无效 URL 防止闪屏
-      previewSrcList.value = imageList.value.map(i => i.img).filter(Boolean);
+      previewSrcList.value = imageList.value.map(i => i.img).filter(Boolean)
     } else {
-      msg.error(res.msg || '查询失败');
+      msg.error(res.msg || '查询失败')
     }
   } catch (error) {
     if (!signal.aborted) {
-      console.error('加载图片失败:', error);
-      msg.error('加载失败，请重试');
+      console.error('加载图片失败:', error)
+      msg.error('加载失败，请重试')
     }
   } finally {
     // 已中断时 loading 归新请求管，这里不复位
-    if (!signal.aborted) loading.value = false;
+    if (!signal.aborted) loading.value = false
   }
-};
+}
 
 // 关闭当前标签页时中断在途请求
 onBeforeUnmount(() => listController?.abort())
 
 const handlePageChange = (page) => {
-  currentPage.value = page;
-  fetchImages();
-};
+  currentPage.value = page
+  fetchImages()
+}
 
 const handleSizeChange = (size) => {
-  pageSize.value = size;
-  currentPage.value = 1;
-  fetchImages();
-};
+  pageSize.value = size
+  currentPage.value = 1
+  fetchImages()
+}
 
 // ============================================================
 // 搜索和重置
@@ -301,79 +301,79 @@ const handleSizeChange = (size) => {
 // t_business_request：获取全部业务数据请求
 const loadBusinessData = async () => {
   try {
-    const res = await getAllBusinessDataApi();
+    const res = await getAllBusinessDataApi()
     if (res.code === 200) {
       businessDataCache.value = (res.data || []).map(item => ({
         value: item.title,
         id: item.id
-      }));
+      }))
     }
   } catch (error) {
-    console.error('加载业务数据失败:', error);
+    console.error('加载业务数据失败:', error)
   }
-};
+}
 
 const fetchBusinessData = async (params) => {
-  const query = params.keyword || '';
+  const query = params.keyword || ''
 
   if (businessDataCache.value.length === 0) {
-    await loadBusinessData();
+    await loadBusinessData()
   }
 
   if (!query) {
-    return businessDataCache.value;
+    return businessDataCache.value
   }
 
-  const lowerQuery = query.toLowerCase();
-  const PinyinMatch = await loadPinyinMatch();
+  const lowerQuery = query.toLowerCase()
+  const PinyinMatch = await loadPinyinMatch()
   return businessDataCache.value.filter(item => {
-    const text = item.value;
-    const lowerText = text.toLowerCase();
-    if (lowerText.includes(lowerQuery)) return true;
-    if (PinyinMatch.match(text, query)) return true;
-    const words = lowerText.split(/[\s\-_]+/);
+    const text = item.value
+    const lowerText = text.toLowerCase()
+    if (lowerText.includes(lowerQuery)) return true
+    if (PinyinMatch.match(text, query)) return true
+    const words = lowerText.split(/[\s\-_]+/)
     for (const word of words) {
-      if (word.startsWith(lowerQuery)) return true;
+      if (word.startsWith(lowerQuery)) return true
     }
     if (words.length > 1) {
-      const initials = words.map(w => w[0]).join('');
-      if (initials.includes(lowerQuery)) return true;
+      const initials = words.map(w => w[0]).join('')
+      if (initials.includes(lowerQuery)) return true
     }
-    return false;
-  });
-};
+    return false
+  })
+}
 
 const handleSearchSelect = (data) => {
   if (data.ids && data.ids.length > 0) {
     // 多 ID 模式：强制切换到 all
     if (data.ids.length > 1) {
-      currentImageType.value = 'all';
+      currentImageType.value = 'all'
     }
-    searchIds.value = data.ids.join(',');
-    currentPage.value = 1;
-    fetchImages();
+    searchIds.value = data.ids.join(',')
+    currentPage.value = 1
+    fetchImages()
   }
-};
+}
 
 const handleSearchRemoved = () => {
-  searchIds.value = '';
-  currentPage.value = 1;
-  fetchImages();
-};
+  searchIds.value = ''
+  currentPage.value = 1
+  fetchImages()
+}
 
 // ============================================================
 // 筛选
 // ============================================================
 
 const handleTypeChange = () => {
-  currentPage.value = 1;
-  fetchImages();
-};
+  currentPage.value = 1
+  fetchImages()
+}
 
 const handleFilterChange = () => {
-  currentPage.value = 1;
-  fetchImages();
-};
+  currentPage.value = 1
+  fetchImages()
+}
 
 // 设置排序方向（自动触发查询）
 const setSortOrder = (order) => {
@@ -382,8 +382,8 @@ const setSortOrder = (order) => {
 
 // 排序变化自动查询
 watch([sortField, sortOrder], () => {
-  currentPage.value = 1;
-  fetchImages();
+  currentPage.value = 1
+  fetchImages()
 })
 
 // 重置筛选条件
@@ -450,46 +450,46 @@ const copyFormatOptions = [
 ]
 
 const handleCopy = async (img) => {
-  let copyText = '';
+  let copyText = ''
 
   // 根据选择的格式生成复制内容
   switch (copyFormat.value) {
     case 'uuid':
-      copyText = img.uuid;
-      break;
+      copyText = img.uuid
+      break
     case 'ossPath':
-      copyText = img.ossPath;
-      break;
+      copyText = img.ossPath
+      break
     case 'markdown':
     default:
-      const title = img.title || img.fileType || '图片';
-      copyText = `![${title}](${img.img})`;
-      break;
+      const title = img.title || img.fileType || '图片'
+      copyText = `![${title}](${img.img})`
+      break
   }
 
   try {
-    await navigator.clipboard.writeText(copyText);
-    msg.primary('已复制到剪贴板');
+    await navigator.clipboard.writeText(copyText)
+    msg.primary('已复制到剪贴板')
   } catch (err) {
     // 降级方案
-    const textarea = document.createElement('textarea');
-    textarea.value = copyText;
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand('copy');
-    document.body.removeChild(textarea);
-    msg.primary('已复制到剪贴板');
+    const textarea = document.createElement('textarea')
+    textarea.value = copyText
+    document.body.appendChild(textarea)
+    textarea.select()
+    document.execCommand('copy')
+    document.body.removeChild(textarea)
+    msg.primary('已复制到剪贴板')
   }
-};
+}
 
 // ============================================================
 // 生命周期
 // ============================================================
 
 onMounted(() => {
-  loadBusinessData();
-  fetchImages();
-});
+  loadBusinessData()
+  fetchImages()
+})
 </script>
 
 <style scoped lang="scss">

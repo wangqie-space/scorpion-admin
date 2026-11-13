@@ -4699,4 +4699,4 @@ export const IconJson = {
       "yen-sign",
       "yin-yang"
     ]
-  };
+  }

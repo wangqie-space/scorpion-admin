@@ -158,16 +158,16 @@
 </template>
 
 <script setup>
-import { ref, watch, defineAsyncComponent, computed, onBeforeUnmount } from 'vue';
-import CateSelect from '@/views/components/CateSelect.vue';
-import SmartSelector from '@/views/components/SmartSelector.vue';
-import { useUserConfigStore } from '@/store/userConfig';
-import { useArticleDraftStore } from '@/store/articleDraft';
-import { dayjs, ElMessageBox } from 'element-plus';
-import msg from '@/components/msg';
-import { isTopApi, listApi, removeApi } from '@/api/article';
-import { useSearchCollapse } from '@/utils/useSearchCollapse';
-import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
+import { ref, watch, defineAsyncComponent, computed, onBeforeUnmount } from 'vue'
+import CateSelect from '@/views/components/CateSelect.vue'
+import SmartSelector from '@/views/components/SmartSelector.vue'
+import { useUserConfigStore } from '@/store/userConfig'
+import { useArticleDraftStore } from '@/store/articleDraft'
+import { dayjs, ElMessageBox } from 'element-plus'
+import msg from '@/components/msg'
+import { isTopApi, listApi, removeApi } from '@/api/article'
+import { useSearchCollapse } from '@/utils/useSearchCollapse'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import cover from '@/assets/images/cover-rect.png'
 
 // ============================================================

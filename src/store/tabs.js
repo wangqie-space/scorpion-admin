@@ -55,7 +55,7 @@ export const useTabStore = defineStore({
     },
     clearTabs(){
       this.$reset()
-       localStorage.removeItem('tabs');
+       localStorage.removeItem('tabs')
     }
   },
 

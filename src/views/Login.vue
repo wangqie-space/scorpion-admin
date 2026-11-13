@@ -29,10 +29,10 @@
 </template>
 
 <script setup>
-import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref } from 'vue';
-import { useRoute, useRouter } from 'vue-router'; // 编程式导航需要引入 useRouter
+import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router' // 编程式导航需要引入 useRouter
 import {useTokenStore} from '@/store/token'
-import { useUserStore } from '@/store/user';
+import { useUserStore } from '@/store/user'
 import { useSettingStore } from '@/setting'
 import msg from '@/components/msg'
 import {User, Lock} from '@element-plus/icons-vue'
@@ -40,7 +40,7 @@ import {adminLoginApi} from '@/api/admin'
 import {getAdminCaptchaConfigApi} from '@/api/captcha'
 import { isCookieMode } from '@/utils/auth'
 import { PASSWORD_REGEX, PASSWORD_MESSAGE } from '@/utils/password'
-import { eventBus } from '@/utils/event-bus';
+import { eventBus } from '@/utils/event-bus'
 
 const tokenStore = useTokenStore()
 const userStore = useUserStore()
@@ -173,7 +173,7 @@ const handleLogin = async() => {
     }
 
       await nextTick()
-      eventBus.emit('adjustTabScroll');
+      eventBus.emit('adjustTabScroll')
 
     } catch (error) {
         // console.error(error)

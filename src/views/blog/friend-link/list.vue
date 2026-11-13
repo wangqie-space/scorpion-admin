@@ -101,12 +101,12 @@
 </template>
 
 <script setup>
-import { friendLinkAddApi, friendLinkListApi, friendLinkModifyApi, friendLinkRemoveApi } from '@/api/friendlink';
-import { showPermColumn } from '@/utils/permissions';
-import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
-import SmartSelector from '@/views/components/SmartSelector.vue';
-import msg from '@/components/msg';
-import { reactive, ref, onBeforeUnmount } from 'vue';
+import { friendLinkAddApi, friendLinkListApi, friendLinkModifyApi, friendLinkRemoveApi } from '@/api/friendlink'
+import { showPermColumn } from '@/utils/permissions'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
+import SmartSelector from '@/views/components/SmartSelector.vue'
+import msg from '@/components/msg'
+import { reactive, ref, onBeforeUnmount } from 'vue'
 import avatar from '@/assets/images/avatar-square.png'
 
 // ============================================================

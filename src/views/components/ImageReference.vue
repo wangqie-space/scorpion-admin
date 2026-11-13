@@ -126,12 +126,12 @@
 // ============================================================
 // 依赖导入
 // ============================================================
-import { ref, watch, computed } from 'vue';
-import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue';
-import { Check, Plus, Loading, Picture, InfoFilled } from '@element-plus/icons-vue';
-import { loadPinyinMatch } from '@/utils/pinyinMatch';
+import { ref, watch, computed } from 'vue'
+import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue'
+import { Check, Plus, Loading, Picture, InfoFilled } from '@element-plus/icons-vue'
+import { loadPinyinMatch } from '@/utils/pinyinMatch'
 import msg from '@/components/msg'
-import { useUserConfigStore } from '@/store/userConfig';
+import { useUserConfigStore } from '@/store/userConfig'
 const userConfigStore = useUserConfigStore()
 
 // ============================================================
@@ -210,7 +210,7 @@ const props = defineProps({
     type: String,
     default: ''
   }
-});
+})
 
 const emit = defineEmits([
   'select-article',
@@ -220,18 +220,18 @@ const emit = defineEmits([
   'clear',
   'image-type-change',
   'update:selected'
-]);
+])
 
 // ============================================================
 // 数据
 // ============================================================
 
-const selectedArticle = ref([]);
-const imageList = ref([]);
-const selectedIndex = ref(-1);
-const loading = ref(false);
-const articleCache = ref([]);
-const currentImageType = ref(props.imageType);
+const selectedArticle = ref([])
+const imageList = ref([])
+const selectedIndex = ref(-1)
+const loading = ref(false)
+const articleCache = ref([])
+const currentImageType = ref(props.imageType)
 
 // ============================================================
 // 计算属性
@@ -239,10 +239,10 @@ const currentImageType = ref(props.imageType);
 
 const filteredImageList = computed(() => {
   if (currentImageType.value === 'all') {
-    return imageList.value;
+    return imageList.value
   }
-  return imageList.value.filter(img => img.fileType === currentImageType.value);
-});
+  return imageList.value.filter(img => img.fileType === currentImageType.value)
+})
 
 // ============================================================
 // 搜索
@@ -252,60 +252,60 @@ const filteredImageList = computed(() => {
  * 搜索文章：支持拼音、单词前缀、首字母匹配
  */
 const fetchArticleForImage = async (params) => {
-  const query = params.keyword || '';
+  const query = params.keyword || ''
 
   try {
-    let data = [];
+    let data = []
 
     if (props.fetchArticlesApi) {
-      const result = await props.fetchArticlesApi(query);
+      const result = await props.fetchArticlesApi(query)
       data = result.map(item => ({
         value: item.title || item.value,
         id: item.id
-      }));
+      }))
     } else {
-      const { getArticleContentBusinessDataApi } = await import('@/api/business');
-      const res = await getArticleContentBusinessDataApi();
+      const { getArticleContentBusinessDataApi } = await import('@/api/business')
+      const res = await getArticleContentBusinessDataApi()
       if (res.code === 200) {
         data = (res.data || []).map(item => ({
           value: item.title,
           id: item.id
-        }));
+        }))
       }
     }
 
-    articleCache.value = data;
+    articleCache.value = data
 
     if (!query) {
-      return data;
+      return data
     }
 
-    const lowerQuery = query.toLowerCase();
-    const PinyinMatch = await loadPinyinMatch();
+    const lowerQuery = query.toLowerCase()
+    const PinyinMatch = await loadPinyinMatch()
     return data.filter(item => {
-      const text = item.value;
-      const lowerText = text.toLowerCase();
+      const text = item.value
+      const lowerText = text.toLowerCase()
 
-      if (lowerText.includes(lowerQuery)) return true;
-      if (PinyinMatch.match(text, query)) return true;
+      if (lowerText.includes(lowerQuery)) return true
+      if (PinyinMatch.match(text, query)) return true
 
-      const words = lowerText.split(/[\s\-_]+/);
+      const words = lowerText.split(/[\s\-_]+/)
       for (const word of words) {
-        if (word.startsWith(lowerQuery)) return true;
+        if (word.startsWith(lowerQuery)) return true
       }
 
       if (words.length > 1) {
-        const initials = words.map(w => w[0]).join('');
-        if (initials.includes(lowerQuery)) return true;
+        const initials = words.map(w => w[0]).join('')
+        if (initials.includes(lowerQuery)) return true
       }
 
-      return false;
-    });
+      return false
+    })
   } catch (error) {
-    console.error('搜索文章失败:', error);
-    return [];
+    console.error('搜索文章失败:', error)
+    return []
   }
-};
+}
 
 /**
  * SmartAutoComplete 下拉显隐 → 通知父组件选中状态
@@ -314,33 +314,33 @@ const fetchArticleForImage = async (params) => {
  */
 const handleDropdownVisible = (visible) => {
   if (visible) {
-    emit('update:selected', true);
+    emit('update:selected', true)
   } else {
     // 下拉关闭但已选中文章 → 保持展开，不通知父组件收缩
     if (selectedArticle.value.length === 0) {
-      emit('update:selected', false);
+      emit('update:selected', false)
     }
   }
-};
+}
 
 /**
  * 监听文章选择：v-model 双向绑定，选中后加载对应文章图片
  */
 watch(selectedArticle, (newVal) => {
   if (newVal.length > 0) {
-    const found = articleCache.value.find(item => item.value === newVal[0]);
+    const found = articleCache.value.find(item => item.value === newVal[0])
     if (found) {
-      loadImages(found.id);
-      emit('select-article', { id: found.id, title: found.value });
+      loadImages(found.id)
+      emit('select-article', { id: found.id, title: found.value })
     }
   } else {
-    imageList.value = [];
-    selectedIndex.value = -1;
-    currentImageType.value = props.imageType;
-    emit('remove-article');
-    emit('update:selected', false);
+    imageList.value = []
+    selectedIndex.value = -1
+    currentImageType.value = props.imageType
+    emit('remove-article')
+    emit('update:selected', false)
   }
-}, { deep: true });
+}, { deep: true })
 
 // ============================================================
 // 渲染（加载图片）
@@ -351,40 +351,40 @@ watch(selectedArticle, (newVal) => {
  */
 const loadImages = async (articleId) => {
   if (!articleId) {
-    imageList.value = [];
-    return;
+    imageList.value = []
+    return
   }
 
-  loading.value = true;
+  loading.value = true
   try {
     if (props.fetchImagesApi) {
-      const result = await props.fetchImagesApi(articleId);
-      imageList.value = Array.isArray(result) ? result : [];
+      const result = await props.fetchImagesApi(articleId)
+      imageList.value = Array.isArray(result) ? result : []
     } else {
-      const { fileMetaListApi } = await import('@/api/filemeta');
+      const { fileMetaListApi } = await import('@/api/filemeta')
       const res = await fileMetaListApi(1, 100, {
         targetIds: articleId,
         fileType: ''
-      });
+      })
       if (res.code === 200) {
         const allowedTypes = currentImageType.value === 'all'
           ? ['cover', 'content']
-          : [currentImageType.value];
+          : [currentImageType.value]
         imageList.value = (res.data.items || []).filter(item =>
           allowedTypes.includes(item.fileType) && item.img
-        );
+        )
       } else {
-        imageList.value = [];
+        imageList.value = []
       }
     }
   } catch (error) {
-    console.error('加载文章图片失败:', error);
-    imageList.value = [];
-    msg.warning('加载图片失败，请重试');
+    console.error('加载文章图片失败:', error)
+    imageList.value = []
+    msg.warning('加载图片失败，请重试')
   } finally {
-    loading.value = false;
+    loading.value = false
   }
-};
+}
 
 /**
  * 手动加载指定文章的图片（用于编辑回显、草稿恢复）
@@ -394,25 +394,25 @@ const loadImages = async (articleId) => {
 const loadByArticleId = async (id, title) => {
   if (id) {
     if (title) {
-      selectedArticle.value = [title];
+      selectedArticle.value = [title]
     } else {
-      const found = articleCache.value.find(item => item.id === id);
+      const found = articleCache.value.find(item => item.id === id)
       if (found) {
-        selectedArticle.value = [found.value];
+        selectedArticle.value = [found.value]
       } else {
-        selectedArticle.value = [props.articleTitle || `ID: ${id}`];
+        selectedArticle.value = [props.articleTitle || `ID: ${id}`]
       }
     }
-    await loadImages(id);
+    await loadImages(id)
   }
-};
+}
 
 const getCurrentArticleId = () => {
-  if (selectedArticle.value.length === 0) return null;
-  const title = selectedArticle.value[0];
-  const found = articleCache.value.find(item => item.value === title);
-  return found ? found.id : null;
-};
+  if (selectedArticle.value.length === 0) return null
+  const title = selectedArticle.value[0]
+  const found = articleCache.value.find(item => item.value === title)
+  return found ? found.id : null
+}
 
 const getTypeLabel = (type) => {
   const map = {
@@ -420,68 +420,68 @@ const getTypeLabel = (type) => {
     'content': '内容图',
     'carousel': '轮播图',
     'avatar': '头像'
-  };
-  return map[type] || type || '未知';
-};
+  }
+  return map[type] || type || '未知'
+}
 
 /**
  * 处理图片类型切换：重新加载并重置选中
  */
 const handleImageTypeChange = (val) => {
   if (selectedArticle.value.length > 0) {
-    const articleId = getCurrentArticleId();
+    const articleId = getCurrentArticleId()
     if (articleId) {
-      loadImages(articleId);
+      loadImages(articleId)
     }
   }
-  selectedIndex.value = -1;
-  emit('image-type-change', val);
-};
+  selectedIndex.value = -1
+  emit('image-type-change', val)
+}
 
 // ============================================================
 // 选择 / 插入 / 清空
 // ============================================================
 
 const selectImage = (index) => {
-  if (props.disabled) return;
-  selectedIndex.value = index;
-  const img = filteredImageList.value[index];
-  emit('select-image', { ...img, index });
-};
+  if (props.disabled) return
+  selectedIndex.value = index
+  const img = filteredImageList.value[index]
+  emit('select-image', { ...img, index })
+}
 
 /**
  * 插入图片：生成 Markdown 格式并通过 emit 传出
  */
 const handleInsert = (img) => {
-  if (props.disabled) return;
+  if (props.disabled) return
 
   if (!img || !(img.img || img.url)) {
-    msg.warning('图片地址无效');
-    return;
+    msg.warning('图片地址无效')
+    return
   }
 
-  const imageUrl = img.img || img.url;
-  const title = img.title || img.fileType || '图片';
+  const imageUrl = img.img || img.url
+  const title = img.title || img.fileType || '图片'
 
   emit('insert-image', {
     ...img,
     url: imageUrl,
     markdown: `![${title}](${imageUrl})`
-  });
-};
+  })
+}
 
 const handleClear = () => {
-  selectedArticle.value = [];
-  imageList.value = [];
-  selectedIndex.value = -1;
-  currentImageType.value = props.imageType;
-  emit('clear');
-  emit('update:selected', false);
-};
+  selectedArticle.value = []
+  imageList.value = []
+  selectedIndex.value = -1
+  currentImageType.value = props.imageType
+  emit('clear')
+  emit('update:selected', false)
+}
 
 const resetSelection = () => {
-  selectedIndex.value = -1;
-};
+  selectedIndex.value = -1
+}
 
 // ============================================================
 // Watch
@@ -510,17 +510,17 @@ defineExpose({
   getSelectedImage: () => filteredImageList.value[selectedIndex.value] || null,
   setImageType: (type) => {
     if (['all', 'cover', 'content'].includes(type)) {
-      currentImageType.value = type;
+      currentImageType.value = type
       if (selectedArticle.value.length > 0) {
-        const articleId = getCurrentArticleId();
+        const articleId = getCurrentArticleId()
         if (articleId) {
-          loadImages(articleId);
+          loadImages(articleId)
         }
       }
     }
   },
   getImageType: () => currentImageType.value
-});
+})
 
 </script>
 

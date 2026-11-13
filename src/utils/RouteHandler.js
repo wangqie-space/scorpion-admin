@@ -53,10 +53,10 @@ export function getLocalRouteComponents(excludes = []) {
   return routes.flatMap(route => {
     // 1. 主路由排除检查
     if (excludes.includes(route.name)) {
-      return []; // 如果主路由被排除，直接返回空数组（包括它的所有子路由）
+      return [] // 如果主路由被排除，直接返回空数组（包括它的所有子路由）
     }
 
-    const components = [];
+    const components = []
 
     // 添加主路由组件
     if (route.component && route.path !== '/') {
@@ -65,7 +65,7 @@ export function getLocalRouteComponents(excludes = []) {
         path: route.path,
         component: route.component,
         isLocal: true
-      });
+      })
     }
 
     // 添加子路由组件
@@ -78,13 +78,13 @@ export function getLocalRouteComponents(excludes = []) {
             path: child.path,
             component: child.component,
             isLocal: true
-          });
+          })
         }
-      });
+      })
     }
 
-    return components;
-  });
+    return components
+  })
 }
 
 // 获取当前用户可导航的本地菜单项（供菜单搜索使用，仅含 title/icon/path）

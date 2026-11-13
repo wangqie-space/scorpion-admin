@@ -221,12 +221,12 @@
 import { fileMetaListApi, recoverFileMetaApi } from '@/api/filemeta'
 import { showPermColumn } from '@/utils/permissions'
 import { getAllBusinessDataApi } from '@/api/business'
-import SmartSelector from '@/views/components/SmartSelector.vue';
-import { reactive, ref, onMounted, watch, onBeforeUnmount } from 'vue';
-import msg from '@/components/msg';
-import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue';
-import { useSearchCollapse } from '@/utils/useSearchCollapse';
-import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
+import SmartSelector from '@/views/components/SmartSelector.vue'
+import { reactive, ref, onMounted, watch, onBeforeUnmount } from 'vue'
+import msg from '@/components/msg'
+import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue'
+import { useSearchCollapse } from '@/utils/useSearchCollapse'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import { loadPinyinMatch } from '@/utils/pinyinMatch'
 import { dayjs } from 'element-plus'
 
@@ -239,14 +239,14 @@ const { tableMaxHeight } = useTableAutoHeight()
 // ============================================================
 // 数据
 // ============================================================
-const tableData = ref([]);
-const total = ref(0);
-const loading = ref(false);
+const tableData = ref([])
+const total = ref(0)
+const loading = ref(false)
 // 缓存所有业务数据（用于联想搜索）
-const businessDataCache = ref([]);
-const selectedTargetId = ref([]);
+const businessDataCache = ref([])
+const selectedTargetId = ref([])
 // 存储选中的多个 ID
-const selectedIds = ref('');
+const selectedIds = ref('')
 
 // 排序字段选项
 const fields = ref([
@@ -254,29 +254,29 @@ const fields = ref([
     { label: '业务主键ID', value: 'target_id' },
     { label: '创建时间', value: 'create_time' },
     { label: '修改时间', value: 'update_time' }
-]);
+])
 
 // 独立的开始和结束时间
-const startTime = ref('');
-const endTime = ref('');
+const startTime = ref('')
+const endTime = ref('')
 // 点日历选日期时的默认时间：不设则结束端落 00:00:00，结束日当天 00:00:00 之后的记录会被整天漏掉
-const endOfDay = new Date(2000, 0, 1, 23, 59, 59);
+const endOfDay = new Date(2000, 0, 1, 23, 59, 59)
 
 // 快捷日期下拉
-const quickDate = ref('');
+const quickDate = ref('')
 const quickDateOptions = [
     { label: '快捷日期', value: '', disabled: true },
     { label: '今天', value: 'today' },
     { label: '昨天', value: 'yesterday' },
     { label: '最近一周', value: 'week' },
     { label: '最近一月', value: 'month' }
-];
+]
 
 // 分页参数
 const pagination = reactive({
     pageNum: 1,
     pageSize: 10
-});
+})
 
 // 搜索模型
 const searchModel = reactive({
@@ -292,7 +292,7 @@ const searchModel = reactive({
     createTimeEnd: null,
     updateTimeBegin: null,
     updateTimeEnd: null
-});
+})
 
 // ============================================================
 // 下拉选项
@@ -306,14 +306,14 @@ const fileTypeOptions = [
     { label: '内容', value: 'content' },
     { label: '公告', value: 'notice' },
     { label: '孤儿', value: 'orphan' }
-];
+]
 
 // 删除状态选项
 const deleteStatusOptions = [
     { label: '全部（绕过逻辑删除）', value: null },
     { label: '正常', value: 0 },
     { label: '已删除', value: 1 }
-];
+]
 
 // ============================================================
 // 工具函数
@@ -328,9 +328,9 @@ const getFileTypeLabel = (type) => {
         'carousel': '轮播图',
         'content': '内容',
         'notice': '公告'
-    };
-    return map[type] || type;
-};
+    }
+    return map[type] || type
+}
 
 /**
  * 获取文件类型标签颜色
@@ -342,9 +342,9 @@ const getFileTypeTag = (type) => {
         'carousel': 'warning',
         'content': 'info',
         'notice': 'info'
-    };
-    return map[type] || '';
-};
+    }
+    return map[type] || ''
+}
 
 // ============================================================
 // 联想搜索
@@ -357,87 +357,87 @@ const getFileTypeTag = (type) => {
 const loadBusinessData = async () => {
     try {
         // 传入 true，包含已删除的文件记录
-        const res = await getAllBusinessDataApi(true);
+        const res = await getAllBusinessDataApi(true)
         if (res.code === 200) {
             businessDataCache.value = (res.data || []).map(item => ({
                 value: item.title,
                 id: item.id
-            }));
-            console.log('加载业务数据:', businessDataCache.value.length, '条');
+            }))
+            console.log('加载业务数据:', businessDataCache.value.length, '条')
         }
     } catch (error) {
-        console.error('加载业务数据失败:', error);
+        console.error('加载业务数据失败:', error)
     }
-};
+}
 
 /**
  * 联想搜索函数（参考 fetchArticles 风格）
  */
 const fetchBusinessData = async (params) => {
-    const query = params.keyword || '';
+    const query = params.keyword || ''
 
     // 如果还没有加载数据，先加载
     if (businessDataCache.value.length === 0) {
-        await loadBusinessData();
+        await loadBusinessData()
     }
 
     if (!query) {
-        return businessDataCache.value;
+        return businessDataCache.value
     }
 
-    const lowerQuery = query.toLowerCase();
+    const lowerQuery = query.toLowerCase()
 
-    const PinyinMatch = await loadPinyinMatch();
+    const PinyinMatch = await loadPinyinMatch()
     const matched = businessDataCache.value.filter(item => {
-        const text = item.value;
-        const lowerText = text.toLowerCase();
+        const text = item.value
+        const lowerText = text.toLowerCase()
 
         // 1. 英文直接包含匹配
         if (lowerText.includes(lowerQuery)) {
-            return true;
+            return true
         }
 
         // 2. PinyinMatch（中文拼音）
         if (PinyinMatch.match(text, query)) {
-            return true;
+            return true
         }
 
         // 3. 单词前缀匹配
-        const words = lowerText.split(/[\s\-_]+/);
+        const words = lowerText.split(/[\s\-_]+/)
         for (const word of words) {
             if (word.startsWith(lowerQuery)) {
-                return true;
+                return true
             }
         }
 
         // 4. 复合词首字母匹配
         if (words.length > 1) {
-            const initials = words.map(word => word[0]).join('');
+            const initials = words.map(word => word[0]).join('')
             if (initials.includes(lowerQuery)) {
-                return true;
+                return true
             }
         }
 
         // 5. 单词内字符匹配
-        let charIndex = 0;
+        let charIndex = 0
         for (let i = 0; i < lowerText.length && charIndex < lowerQuery.length; i++) {
             if (lowerText[i] === lowerQuery[charIndex]) {
-                charIndex++;
+                charIndex++
             }
         }
         if (charIndex === lowerQuery.length) {
-            return true;
+            return true
         }
 
-        return false;
-    });
+        return false
+    })
 
-    return matched;
-};
+    return matched
+}
 
 // 处理多 ID 选择事件
 const handleSelectMultipleIds = (data) => {
-    console.log('选中的标题:', data.title, '对应的所有ID:', data.ids);
+    console.log('选中的标题:', data.title, '对应的所有ID:', data.ids)
 
     // 如果 ids 为空，清空搜索条件
     if (!data.ids || data.ids.length === 0) {
@@ -448,15 +448,15 @@ const handleSelectMultipleIds = (data) => {
     }
 
     // 将多个 ID 用逗号拼接成字符串
-    selectedIds.value = (data.ids || []).join(',');
+    selectedIds.value = (data.ids || []).join(',')
     // 赋值给 searchModel.targetIds
-    searchModel.targetIds = selectedIds.value;
+    searchModel.targetIds = selectedIds.value
 
     // 自动触发搜索
     if (selectedIds.value) {
-        onSearch();
+        onSearch()
     }
-};
+}
 
 // 处理标签移除事件
 const handleTagRemoved = (data) => {
@@ -476,15 +476,15 @@ watch(selectedTargetId, (newVal) => {
         // 单个 ID 模式（当 multipleIdMode 为 false 时使用）
         // 但由于我们启用了 multipleIdMode，由 handleSelectMultipleIds 处理
         // 这里保留作为降级处理
-        const selected = businessDataCache.value.find(item => item.value === newVal[0]);
+        const selected = businessDataCache.value.find(item => item.value === newVal[0])
         if (selected) {
-            searchModel.targetIds = String(selected.id);
+            searchModel.targetIds = String(selected.id)
         }
     } else {
         // 清空时重置
-        selectedIds.value = [];
+        selectedIds.value = []
     }
-}, { deep: true });
+}, { deep: true })
 
 // ============================================================
 // 排序与时间筛选
@@ -590,65 +590,65 @@ watch(quickDate, (val) => {
 let listController = null
 const renderFileMeta = async () => {
     listController?.abort()
-    listController = new AbortController();
-    const { signal } = listController;
-    loading.value = true;
+    listController = new AbortController()
+    const { signal } = listController
+    loading.value = true
     try {
         // 过滤空值参数
-        const params = {};
-        if (searchModel.uuid) params.uuid = searchModel.uuid;
-        if (searchModel.fileType) params.fileType = searchModel.fileType;
-        if (searchModel.targetIds) params.targetIds = searchModel.targetIds;
-        if (searchModel.targetId) params.targetId = searchModel.targetId;
+        const params = {}
+        if (searchModel.uuid) params.uuid = searchModel.uuid
+        if (searchModel.fileType) params.fileType = searchModel.fileType
+        if (searchModel.targetIds) params.targetIds = searchModel.targetIds
+        if (searchModel.targetId) params.targetId = searchModel.targetId
         if (searchModel.isDeleted !== null && searchModel.isDeleted !== '') {
-            params.isDeleted = searchModel.isDeleted;
+            params.isDeleted = searchModel.isDeleted
         }
         // 排序参数
         if (searchModel.sortField) {
-            params.sortField = searchModel.sortField;
-            params.sortOrder = searchModel.sortOrder;
+            params.sortField = searchModel.sortField
+            params.sortOrder = searchModel.sortOrder
         }
         // 时间筛选参数
-        if (searchModel.createTimeBegin) params.createTimeBegin = searchModel.createTimeBegin;
-        if (searchModel.createTimeEnd) params.createTimeEnd = searchModel.createTimeEnd;
-        if (searchModel.updateTimeBegin) params.updateTimeBegin = searchModel.updateTimeBegin;
-        if (searchModel.updateTimeEnd) params.updateTimeEnd = searchModel.updateTimeEnd;
+        if (searchModel.createTimeBegin) params.createTimeBegin = searchModel.createTimeBegin
+        if (searchModel.createTimeEnd) params.createTimeEnd = searchModel.createTimeEnd
+        if (searchModel.updateTimeBegin) params.updateTimeBegin = searchModel.updateTimeBegin
+        if (searchModel.updateTimeEnd) params.updateTimeEnd = searchModel.updateTimeEnd
 
         const res = await fileMetaListApi(
             pagination.pageNum,
             pagination.pageSize,
             params,
             signal
-        );
+        )
 
         if (res.code === 200) {
-            tableData.value = res.data.items || [];
+            tableData.value = res.data.items || []
             console.log("==================== res ====================",res)
-            total.value = res.data.total || 0;
+            total.value = res.data.total || 0
         } else {
-            msg.error(res.msg || '查询失败');
+            msg.error(res.msg || '查询失败')
         }
     } catch (error) {
         if (!signal.aborted) {
-            console.error('查询文件元数据失败:', error);
-            msg.error('查询失败，请稍后重试');
+            console.error('查询文件元数据失败:', error)
+            msg.error('查询失败，请稍后重试')
         }
     } finally {
         // 已中断时 loading 归新请求管，这里不复位
-        if (!signal.aborted) loading.value = false;
+        if (!signal.aborted) loading.value = false
     }
-};
+}
 
 // 初始加载
-renderFileMeta();
+renderFileMeta()
 
 // 关闭当前标签页时中断在途请求
 onBeforeUnmount(() => listController?.abort())
 
 // 预加载业务数据
 onMounted(() => {
-    loadBusinessData();
-});
+    loadBusinessData()
+})
 
 // ============================================================
 // 事件处理
@@ -662,18 +662,18 @@ const handleTargetIdInput = () => {
  * 页码变化
  */
 const onCurrentChange = (page) => {
-    pagination.pageNum = page;
-    renderFileMeta();
-};
+    pagination.pageNum = page
+    renderFileMeta()
+}
 
 /**
  * 每页条数变化
  */
 const onSizeChange = (size) => {
-    pagination.pageNum = 1;
-    pagination.pageSize = size;
-    renderFileMeta();
-};
+    pagination.pageNum = 1
+    pagination.pageSize = size
+    renderFileMeta()
+}
 
 // ============================================================
 // 搜索和重置
@@ -682,17 +682,17 @@ const onSizeChange = (size) => {
  * 搜索
  */
 const onSearch = () => {
-    pagination.pageNum = 1;
-    renderFileMeta();
-};
+    pagination.pageNum = 1
+    renderFileMeta()
+}
 
 /**
  * 重置
  */
 const onReset = () => {
-    pagination.pageNum = 1;
-    selectedTargetId.value = [];
-    selectedIds.value = '';
+    pagination.pageNum = 1
+    selectedTargetId.value = []
+    selectedIds.value = ''
     Object.assign(searchModel, {
         uuid: '',
         fileType: '',
@@ -706,12 +706,12 @@ const onReset = () => {
         createTimeEnd: null,
         updateTimeBegin: null,
         updateTimeEnd: null
-    });
-    startTime.value = '';
-    endTime.value = '';
-    quickDate.value = '';
-    renderFileMeta();
-};
+    })
+    startTime.value = ''
+    endTime.value = ''
+    quickDate.value = ''
+    renderFileMeta()
+}
 
 // ============================================================
 // 恢复
@@ -723,18 +723,18 @@ const onReset = () => {
  */
 const handleRecover = async (row) => {
     try {
-        const res = await recoverFileMetaApi(row.id);
+        const res = await recoverFileMetaApi(row.id)
         if (res.code === 200) {
-            msg.primary('恢复成功，缓存已清除');
-            renderFileMeta(); // 刷新列表
+            msg.primary('恢复成功，缓存已清除')
+            renderFileMeta() // 刷新列表
         } else {
-            msg.error(res.msg || '恢复失败');
+            msg.error(res.msg || '恢复失败')
         }
     } catch (error) {
-        console.error('恢复失败:', error);
-        msg.error('恢复失败，请稍后重试');
+        console.error('恢复失败:', error)
+        msg.error('恢复失败，请稍后重试')
     }
-};
+}
 </script>
 
 <style scoped lang="scss">

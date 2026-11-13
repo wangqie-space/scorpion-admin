@@ -23,10 +23,10 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref } from 'vue'
 import {Plus} from '@element-plus/icons-vue'
-import { useTokenStore } from '@/store/token';
-import { isCookieMode } from '@/utils/auth';
+import { useTokenStore } from '@/store/token'
+import { isCookieMode } from '@/utils/auth'
 import msg from '@/components/msg'
 
 // ============================================================
@@ -99,7 +99,7 @@ const sizeTip = computed(() => {
 // ============================================================
 // 准备上传的回调
 const beforeAvatarUpload = (rawFile) => {
-    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png']
     if (!allowedTypes.includes(rawFile.type)){
     msg.error('必须为 jpg | png | jpeg 格式')
     return false

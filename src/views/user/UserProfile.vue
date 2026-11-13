@@ -232,7 +232,7 @@ const rules = reactive({
 // 方法
 // ============================================================
 const validateFile = (file) => {
-  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png']
   const isLt2M = file.size / 1024 / 1024 < 2
 
   if (!allowedTypes.includes(file.type)) {

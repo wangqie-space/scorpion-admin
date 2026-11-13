@@ -3,11 +3,11 @@ import { useTokenStore } from '@/store/token'
 import { useUserStore } from '@/store/user'
 import { useUserConfigStore } from '@/store/userConfig'
 import { useUiStore } from '@/store/ui'
-import router from '@/router';
-import { useConfigStore } from '@/store/config';
-import { useTabStore } from '@/store/tabs';
-import { useSettingStore } from '@/setting';
-import { clearRoute } from '@/utils/remove';
+import router from '@/router'
+import { useConfigStore } from '@/store/config'
+import { useTabStore } from '@/store/tabs'
+import { useSettingStore } from '@/setting'
+import { clearRoute } from '@/utils/remove'
 import { applyTheme } from '@/assets/common/theme'
 import msg from '@/components/msg'
 import { useRenderIcon } from '@/components/MyIcon/src/hook'

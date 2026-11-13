@@ -56,9 +56,9 @@
 </template>
 
 <script setup>
-import { IconJson } from "@/components/MyIcon/data";
-import { cloneDeep } from "@pureadmin/utils";
-import { ref, computed, watch } from "vue";
+import { IconJson } from "@/components/MyIcon/data"
+import { cloneDeep } from "@pureadmin/utils"
+import { ref, computed, watch } from "vue"
 import msg from '@/components/msg'
 
 // ============================================================
@@ -72,22 +72,22 @@ const search = {
 
 defineOptions({
   name: "IconSelect"
-});
+})
 
-const inputValue = defineModel({ type: String });
+const inputValue = defineModel({ type: String })
 
-const iconList = ref(IconJson);
-const icon = ref();
-const currentActiveType = ref("ep:");
+const iconList = ref(IconJson)
+const icon = ref()
+const currentActiveType = ref("ep:")
 // 深拷贝图标数据，前端做搜索
-const copyIconList = cloneDeep(iconList.value);
-const totalPage = ref(0);
+const copyIconList = cloneDeep(iconList.value)
+const totalPage = ref(0)
 // 每页显示 35 个图标
-const pageSize = ref(33);
-const currentPage = ref(1);
+const pageSize = ref(33)
+const currentPage = ref(1)
 
 // 搜索条件
-const filterValue = ref("");
+const filterValue = ref("")
 
 // tabs 数据
 const tabsList = [
@@ -107,7 +107,7 @@ const tabsList = [
     label: "Ant Design Icons",
     name: "ant-design:"
   } */
-];
+]
 
 // 提取当前页显示的元素列表
   /*
@@ -141,8 +141,8 @@ const pageList = computed(() =>{
 // ============================================================
 // 点击标签页触发事件
 function handleClick({ props }) {
-  currentPage.value = 1;
-  currentActiveType.value = props.name;
+  currentPage.value = 1
+  currentActiveType.value = props.name
 }
 
 // 复制图标名称到剪贴板
@@ -160,7 +160,7 @@ async function copyIconName(icon) {
 
 // 页数变化事件
 function onCurrentChange(page) {
-  currentPage.value = page;
+  currentPage.value = page
 }
 
 // ============================================================
@@ -175,12 +175,12 @@ watch(
     ).length),
     // 在监听开始时立即执行一次回调
   { immediate: true }
-);
+)
 // 当 filterValue.value 发生变化时，将当前页重置为第一页
 watch(
   () => filterValue.value,
   () => (currentPage.value = 1)
-);
+)
 </script>
 
 <style lang="scss" scoped>

@@ -1,4 +1,4 @@
-import { defineStore } from "pinia";
+import { defineStore } from "pinia"
 import {userInfoApi} from '@/api/admin'
 
 export const useUserStore = defineStore({
@@ -67,8 +67,8 @@ export const useUserStore = defineStore({
         },
         // 仅刷新菜单数据
         async refreshMenuOnly() {
-            const res = await userInfoApi();
-            return res.data;
+            const res = await userInfoApi()
+            return res.data
         },
         setUserMenu(menuData){
             this.userMenu = menuData

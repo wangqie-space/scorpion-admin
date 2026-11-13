@@ -132,18 +132,18 @@
 </template>
 
 <script setup>
-import { IconSelect } from "@/components/MyIcon";
+import { IconSelect } from "@/components/MyIcon"
 import {listApi, addApi, modifyApi, removeApi} from '@/api/sysmenu'
 // ============================================================
 // 数据
 // ============================================================
 const tableData = ref([])
-import { isAllEmpty } from "@pureadmin/utils";
-import { nextTick, ref, watch, onBeforeUnmount } from 'vue';
+import { isAllEmpty } from "@pureadmin/utils"
+import { nextTick, ref, watch, onBeforeUnmount } from 'vue'
 const iconRef = ref()
 const multipleTableRef = ref(null)
 import {useUserStore} from '@/store/user'
-import { loadMenu } from '@/router';
+import { loadMenu } from '@/router'
 import msg from '@/components/msg'
 import SmartMenuSearch from '@/views/components/SmartMenuSearch.vue'
 import { findRowById, findByName } from '@/utils/tree'

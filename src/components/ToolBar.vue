@@ -122,8 +122,8 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
-import { useRoute, useRouter } from 'vue-router';
+import { computed, onMounted, onUnmounted, ref, watch } from "vue"
+import { useRoute, useRouter } from 'vue-router'
 import SmartMenuSearch from '@/views/components/SmartMenuSearch.vue'
 import NoticeBell from '@/views/msg/notice/NoticeBell.vue'
 import UiStyleSettings from '@/components/UiStyleSettings.vue'
@@ -136,13 +136,13 @@ import { useTokenStore } from '@/store/token'
 import { useUserConfigStore } from '@/store/userConfig'
 import { useUiStore } from '@/store/ui'
 import { useConfigStore } from '@/store/config'
-import { useTabStore } from "@/store/tabs";
+import { useTabStore } from "@/store/tabs"
 import msg from '@/components/msg'
-import Home from "@iconify-icons/ep/home-filled";
+import Home from "@iconify-icons/ep/home-filled"
 import avatar from '@/assets/images/avatar-circle.png'
 import { applyTheme } from '@/assets/common/theme'
 import { adminLogoutApi } from '@/api/admin'
-import { clearRoute } from '@/utils/remove';
+import { clearRoute } from '@/utils/remove'
 import {useWebSocket} from '@/server/useWebSocket'
 
 // 初始化 WebSocket

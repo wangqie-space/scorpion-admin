@@ -11,8 +11,8 @@
   </template>
 
 <script setup>
-import { listApi } from '@/api/category';
-import { ref } from 'vue';
+import { listApi } from '@/api/category'
+import { ref } from 'vue'
 
 // ============================================================
 // 数据

@@ -7,10 +7,10 @@
 </template>
 
 <script setup>
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs';
+import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 import {useWebSocket} from '@/server/useWebSocket'
-import { onMounted, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { useUserConfigStore } from '@/store/userConfig'
 import { useUiStore } from '@/store/ui'
 import { useSettingStore } from '@/setting'

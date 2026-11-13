@@ -110,15 +110,15 @@
 </template>
 
 <script setup>
-import { nextTick, ref, watch, onBeforeUnmount } from 'vue';
+import { nextTick, ref, watch, onBeforeUnmount } from 'vue'
 import { useRenderIcon } from '@/components/MyIcon/src/hook'
 import {listApi, addApi, modifyApi, removeApi, getDetailApi} from '@/api/sysrole'
 import { showPermColumn } from '@/utils/permissions'
 import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
-import { ElMessageBox } from 'element-plus';
-import router, { loadMenu } from '@/router';
+import { ElMessageBox } from 'element-plus'
+import router, { loadMenu } from '@/router'
 import msg from '@/components/msg'
-import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue';
+import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue'
 import { getAllUsersApi } from '@/api/business'
 import { loadPinyinMatch } from '@/utils/pinyinMatch'
 // ============================================================

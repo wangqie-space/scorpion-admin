@@ -16,7 +16,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref } from 'vue'
 import {Plus} from '@element-plus/icons-vue'
 import msg from '@/components/msg'
 
@@ -60,7 +60,7 @@ const sizeTip = computed(() => {
 // ============================================================
 // 校验函数（从 beforeAvatarUpload 提取）
 const validateFile = (rawFile) => {
-  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png']
   if (!allowedTypes.includes(rawFile.type)) {
     msg.error('必须为 jpg | png | jpeg 格式')
     return false

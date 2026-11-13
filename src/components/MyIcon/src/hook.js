@@ -1,5 +1,5 @@
-import { h, defineComponent} from "vue";
-import { OnlineIcon, SingleIcon, IconFont } from "../index";
+import { h, defineComponent} from "vue"
+import { OnlineIcon, SingleIcon, IconFont } from "../index"
 
 /**
  * 支持 `IconFont`、自定义 `svg` 以及 `iconify` 中所有的图标
@@ -10,16 +10,16 @@ import { OnlineIcon, SingleIcon, IconFont } from "../index";
  */
 export function useRenderIcon(icon,offline=true,attrs) {
   // IconFont
-  const ifReg = /^IF-/;
+  const ifReg = /^IF-/
   // typeof icon === "function" 属于 SVG
   if (ifReg.test(icon)) {
     // IconFont
-    const name = icon.split(ifReg)[1];
+    const name = icon.split(ifReg)[1]
     const iconName = name.slice(
       0,
       name.indexOf(" ") == -1 ? name.length : name.indexOf(" ")
-    );
-    const iconType = name.slice(name.indexOf(" ") + 1, name.length);
+    )
+    const iconType = name.slice(name.indexOf(" ") + 1, name.length)
     return defineComponent({
       name: "IconFont",
       render() {
@@ -27,12 +27,12 @@ export function useRenderIcon(icon,offline=true,attrs) {
           icon: iconName,
           iconType,
           ...attrs
-        });
+        })
       }
-    });
+    })
   } else if (typeof icon === "function" || typeof icon?.render === "function") {
     // svg
-    return attrs ? h(icon, { ...attrs }) : icon;
+    return attrs ? h(icon, { ...attrs }) : icon
   } else if (typeof icon === "object") {
     return defineComponent({
       name: "OfflineIcon",
@@ -40,9 +40,9 @@ export function useRenderIcon(icon,offline=true,attrs) {
         return h(SingleIcon, {
           icon: icon,
           ...attrs
-        });
+        })
       }
-    });
+    })
   } else {
     // 通过是否存在 : 符号来判断是在线还是本地图标，存在即是在线图标，反之
     return defineComponent({
@@ -53,8 +53,8 @@ export function useRenderIcon(icon,offline=true,attrs) {
         return h(IconifyIcon, {
           icon: icon,
           ...attrs
-        });
+        })
       }
-    });
+    })
   }
 }

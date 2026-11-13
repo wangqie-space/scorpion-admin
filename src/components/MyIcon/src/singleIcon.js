@@ -1,12 +1,12 @@
-import { h, defineComponent, onMounted, ref, watch } from "vue";
-import { Icon as IconifyIcon, addIcon } from "@iconify/vue/dist/offline";
+import { h, defineComponent, onMounted, ref, watch } from "vue"
+import { Icon as IconifyIcon, addIcon } from "@iconify/vue/dist/offline"
 
-import Check from "@iconify-icons/ep/check";
-import Bell from "@iconify-icons/ep/bell";
-import { addSingleIcon } from "./iconifySingleOffilne";
-import { useIconStore } from "@/store/icon";
-addIcon("check", Check);
-addIcon("bell", Bell);
+import Check from "@iconify-icons/ep/check"
+import Bell from "@iconify-icons/ep/bell"
+import { addSingleIcon } from "./iconifySingleOffilne"
+import { useIconStore } from "@/store/icon"
+addIcon("check", Check)
+addIcon("bell", Bell)
 
 // Iconify Icon 在 Vue 里本地使用（用于内网环境）
 export default defineComponent({
@@ -33,15 +33,15 @@ export default defineComponent({
     }, { immediate: true })
 
     if (props.isCollect && props.icon) {
-      const iconStore = useIconStore();
+      const iconStore = useIconStore()
       onMounted(() => {
         // console.log('避免输出多次...')
         const uniqueIcons = new Set([
           ...iconStore.singleIcons,
           props.icon
-        ]);
-        iconStore.setSingleIcons([...uniqueIcons]);
-      });
+        ])
+        iconStore.setSingleIcons([...uniqueIcons])
+      })
     }
 
     return { lazyIconVersion }
@@ -51,9 +51,9 @@ export default defineComponent({
     void this.lazyIconVersion
     if (typeof this.icon === "object"){
       // console.log('是对象')
-      addIcon(this.icon, this.icon);
+      addIcon(this.icon, this.icon)
     }
-    const attrs = this.$attrs;
+    const attrs = this.$attrs
     return h(
       IconifyIcon,
       {
@@ -66,6 +66,6 @@ export default defineComponent({
       {
         default: () => []
       }
-    );
+    )
   }
-});
+})

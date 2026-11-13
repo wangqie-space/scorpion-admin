@@ -163,11 +163,11 @@
 </template>
 
 <script setup>
-import { operlogEnumsListApi, operlogListApi, operLogRemoveApi } from '@/api/log';
-import { reactive, ref, computed, watch, defineAsyncComponent, onBeforeUnmount } from 'vue';
+import { operlogEnumsListApi, operlogListApi, operLogRemoveApi } from '@/api/log'
+import { reactive, ref, computed, watch, defineAsyncComponent, onBeforeUnmount } from 'vue'
 import { useUserConfigStore } from '@/store/userConfig'
-import { useSearchCollapse } from '@/utils/useSearchCollapse';
-import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
+import { useSearchCollapse } from '@/utils/useSearchCollapse'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import msg from '@/components/msg'
 // ============================================================
 // 数据
@@ -316,7 +316,7 @@ const getTagType = (type) => {
 
 // 如果类型以 BATCH_ 开头，返回 'danger'
   if (type?.startsWith('BATCH_')) {
-    return 'danger';
+    return 'danger'
   }
 
   if(type?.endsWith('_AUTH')){
@@ -376,46 +376,46 @@ const deleteSelectRows = async() => {
 // 操作类型
 // ============================================================
 const disabledTypes = computed(() => {
-  const { module } = searchData;
+  const { module } = searchData
 
   // 未选择模块时，不禁用任何选项
   if (!module) {
-    return [];
+    return []
   }
 
   // 默认禁用项（适用于所有模块）
-  const defaultDisabled = ['BATCH_INSERT', 'BATCH_UPDATE', 'USER_AUTH', 'ROLE_AUTH', 'AUDIT', "BATCH_AUDIT", 'PUSH'];
+  const defaultDisabled = ['BATCH_INSERT', 'BATCH_UPDATE', 'USER_AUTH', 'ROLE_AUTH', 'AUDIT', "BATCH_AUDIT", 'PUSH']
 
   // 按模块动态调整
   switch (module) {
     case 'CATE': // 分类管理
-      return ['USER_AUTH', 'ROLE_AUTH', 'AUDIT', 'BATCH_AUDIT', 'PUSH'];
+      return ['USER_AUTH', 'ROLE_AUTH', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'USER': // 用户管理
-      return ['ROLE_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE', 'AUDIT', 'BATCH_AUDIT', 'PUSH'];
+      return ['ROLE_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'ROLE': // 角色管理
-      return ['USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE', 'AUDIT', 'BATCH_AUDIT', 'PUSH'];
+      return ['USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'ARTICLE': // 文章管理
-      return ['ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH'];
+      return ['ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'COMMENT': // 评论管理
-      return ['USER_AUTH', 'ROLE_AUTH', 'BATCH_INSERT', 'UPDATE', 'BATCH_UPDATE', 'PUSH'];
+      return ['USER_AUTH', 'ROLE_AUTH', 'BATCH_INSERT', 'UPDATE', 'BATCH_UPDATE', 'PUSH']
     case 'TASK': // 任务管理
-      return ['USER_AUTH', 'ROLE_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE', 'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH'];
+      return ['USER_AUTH', 'ROLE_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE', 'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'CAROUSEL': // 轮播管理
-      return ['ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH'];
+      return ['ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'META': // 元数据管理
-      return ['INSERT', 'DELETE','ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH'];
+      return ['INSERT', 'DELETE','ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'CONFIG': // 配置管理
-      return ['ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH'];
+      return ['ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'NOTICE': // 公告管理
-      return ['ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE', 'AUDIT', 'BATCH_AUDIT'];
+      return ['ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE', 'AUDIT', 'BATCH_AUDIT']
     default: // 其他模块
-      return defaultDisabled;
+      return defaultDisabled
   }
-});
+})
 
 watch(() => searchData.module, (newModule) => {
-  searchData.type = ''; // 清空已选类型
-});
+  searchData.type = '' // 清空已选类型
+})
 
 /** copy-code 插件复制成功后显示 ✓ — click 事件委托只标记被点击的按钮 */
 // ============================================================

@@ -84,7 +84,7 @@ function routesHandler(router,parentType=null){
             route.name = newStr
             route.type = newStr
             // 根据父路由的 type 来决定使用哪个模块导入
-            let modules;
+            let modules
             switch(route.type){
                 case 'config':
                     modules = configModules
@@ -110,7 +110,7 @@ function routesHandler(router,parentType=null){
             route.type = parentType
             // 根据父路由的 type 来决定使用哪个模块导入
             // const modules = parentType === 'system'?sysModules:blogModules;
-            let modules;
+            let modules
             switch(parentType){
                 case 'system':
                     modules = sysModules
@@ -160,7 +160,7 @@ function routesHandler(router,parentType=null){
 export const loadMenu = async(loadUserInfo = true,to,from,next) => {
     const userStore = useUserStore()
     const configStore = useConfigStore()
-    const userConfigStore = useUserConfigStore();
+    const userConfigStore = useUserConfigStore()
      console.log('==================== 请求菜单 ====================')
 
     try {
@@ -168,25 +168,25 @@ export const loadMenu = async(loadUserInfo = true,to,from,next) => {
         let menuData
         if(loadUserInfo){
             // 场景 1：完整获取用户信息+菜单
-            const res = await userStore.getUserInfo();
+            const res = await userStore.getUserInfo()
             menuData = {
                     routers: res.data.routers,
                     permissions: res.data.permissions
-            };
+            }
         } else {
             // 场景 2：仅刷新菜单（修改菜单后调用）
-            const res = await userStore.refreshMenuOnly();
+            const res = await userStore.refreshMenuOnly()
             menuData = {
                 routers: res.routers,
                 permissions: res.permissions
-            };
+            }
         }
 
     // ================= 1.5 加载系统配置 =================
     // 确保系统配置已加载（用于路由守卫中的菜单折叠等判断）
 
     // ================= 1.6 加载用户配置 =================
-    await userConfigStore.fetchUserConfig();
+    await userConfigStore.fetchUserConfig()
     // applyTheme 由 App.vue watch(route) 在路由跳转后触发（避免登录页闪现用户主题）
 
     await configStore.loadConfig()
@@ -196,11 +196,11 @@ export const loadMenu = async(loadUserInfo = true,to,from,next) => {
         // 无菜单权限拦截
         if (menuData.routers.length === 0 ) {
             console.log('情况2拦截')
-        add403Routes(router); // 确保 403 路由存在
+        add403Routes(router) // 确保 403 路由存在
         return Promise.reject({
             noMenuPermission: true,
             message: '该用户无菜单权限'
-        });
+        })
         }
 
     // ================= 3. 路由处理阶段 =================
@@ -209,24 +209,24 @@ export const loadMenu = async(loadUserInfo = true,to,from,next) => {
     // remove404Routes()
 
     // 处理新路由
-    const asyncRoutes = routesHandler(menuData.routers);
+    const asyncRoutes = routesHandler(menuData.routers)
     // console.log('后端返回',menuData.routers)
     // console.log('路由数据',asyncRoutes)
     asyncRoutes.forEach(route => {
         if (route._addToParentNode) {
             // 配置管理类菜单添加到 parentNode 下
-            router.addRoute('parentNode', route);
+            router.addRoute('parentNode', route)
             // console.log(`添加配置管理路由到 parentNode: ${route.path}`);
         } else {
             // Layout 顶层路由正常添加
-            router.addRoute(route);
+            router.addRoute(route)
             // console.log(`添加普通路由：${route.path}`);
         }
-    });
+    })
 
     // 更新 Store 中的菜单引用
-    userStore.setUserMenu(menuData.routers);
-    userStore.setUserPerm(menuData.permissions);
+    userStore.setUserMenu(menuData.routers)
+    userStore.setUserPerm(menuData.permissions)
 
     // 记录旧菜单路由，供权限变更后区分 403 和 404
     const previousMenuRoutes = getPersistedMenuRoutes()
@@ -236,7 +236,7 @@ export const loadMenu = async(loadUserInfo = true,to,from,next) => {
 
     // 确保 403 路由存在
     add404Routes(router)
-    add403Routes(router);
+    add403Routes(router)
 
     /* console.log('动态路由更新完成', {
       routes: router.getRoutes(),
@@ -257,18 +257,18 @@ export const loadMenu = async(loadUserInfo = true,to,from,next) => {
             return Promise.reject({
                 noMenuAccess: true,
                 message: '该用户无菜单权限'
-            });
+            })
         }
         // 交回守卫统一 next('/404')，这里再调 next 会触发「next 被调用两次」
         return Promise.reject({ notFound: true })
     }
 // console.log('router.getRoutes()',router.getRoutes())
 // console.log('用户菜单权限充足')
-    return true;
+    return true
     } catch (error) {
         console.log('error,',error)
     // 请求失败（如网络错误或 API 错误）
-    return Promise.reject(error);
+    return Promise.reject(error)
     }
 
 }
@@ -294,7 +294,7 @@ const router = createRouter({
     routes
 })
 
-let count = 1;
+let count = 1
 
 function addDynamicRoutes(routerData){
     routerData.forEach(r => {
@@ -366,7 +366,7 @@ router.onError(() => {
 router.beforeEach((to, from, next) => {
     nprogress.start()
     const settings =  useSettingStore()
-    ++count;
+    ++count
     console.log('==================== 路由前置守卫执行 ====================')
     // console.log(from)
     // console.log(to.path)
@@ -389,13 +389,13 @@ router.beforeEach((to, from, next) => {
         // 首次导航时 from 是 START_LOCATION（fullPath 为 '/'），回它会经 '/' 的 redirect 绕到仪表盘；
         // 且 from 为 /login 时会自环，故显式判定来源是否可用
         const hasOrigin = from.matched.length > 0 && normalizePath(from.path) !== '/login'
-        return next(hasOrigin ? from.fullPath : '/index');
+        return next(hasOrigin ? from.fullPath : '/index')
     }
 
     // 白名单放行
     if(whiteList.includes(normalizePath(to.path))){
         console.log('==================== 白名单放行 ====================')
-      return next();
+      return next()
     }
 
     // 如果没有 token 跳转到登录页
@@ -427,7 +427,7 @@ router.beforeEach((to, from, next) => {
         query: {
             redirect: to.path + (to.query && Object.keys(to.query).length ? `?${new URLSearchParams(to.query).toString()}` : '')
         }
-    });
+    })
     }
 
     // 已登录，有菜单
@@ -479,26 +479,26 @@ router.beforeEach((to, from, next) => {
                     next()
                 }else {
                     // console.log('拦截 2')
-                settings.isManualTo403 = true;
-                next('/403');
+                settings.isManualTo403 = true
+                next('/403')
                 }
             }else if(error.notFound){
                 add404Routes(router)
                 next('/404')
             }else if(error.noMenuAccess){
                 // console.log('拦截 1')
-                settings.isManualTo403 = true;
-                next('/403');
+                settings.isManualTo403 = true
+                next('/403')
                 // 权限收回后清理不在当前路由表中的标签页
                 cleanupTabsByCurrentRoutes()
             }else {
-                msg.error(error|| '加载菜单失败');
-                abortNavigation(next); // 阻止导航
+                msg.error(error|| '加载菜单失败')
+                abortNavigation(next) // 阻止导航
             }
 
         }
     )
-});
+})
 
 router.afterEach((to, from) => {
     nprogress.done()

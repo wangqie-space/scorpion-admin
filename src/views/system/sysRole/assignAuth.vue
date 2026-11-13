@@ -33,17 +33,17 @@
   </template>
 
 <script setup>
-import { computed, nextTick, ref, watch, onBeforeUnmount } from 'vue';
+import { computed, nextTick, ref, watch, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import SmartMenuSearch from '@/views/components/SmartMenuSearch.vue'
-import { useConfigStore } from '@/store/config';
-import { useUserStore } from '@/store/user';
+import { useConfigStore } from '@/store/config'
+import { useUserStore } from '@/store/user'
 import { useSettingStore } from '@/setting'
 import msg from '@/components/msg'
-import { allocMenusApi, doAllocMenusApi } from '@/api/sysmenu';
+import { allocMenusApi, doAllocMenusApi } from '@/api/sysmenu'
 import { findRowById, findByName } from '@/utils/tree'
-import { clearRoute } from '@/utils/remove';
-import { loadMenu } from '@/router';
+import { clearRoute } from '@/utils/remove'
+import { loadMenu } from '@/router'
 
 const configStore = useConfigStore()
 const lineClass = computed(() => `tree-line-${configStore.getTreeAuthLineStyle()}`)
@@ -54,17 +54,17 @@ const settingStore = useSettingStore()
 
 const props = defineProps({
   id: String,
-});
+})
 
-const loading = ref(false);
+const loading = ref(false)
 // 默认关闭 loading（树形权限数据请求）
-const treeLoading = ref(false);
-const sysMenuList = ref([]);
-const treeRef = ref(null);
+const treeLoading = ref(false)
+const sysMenuList = ref([])
+const treeRef = ref(null)
 const defaultProps = {
   children: 'children',
   label: 'name',
-};
+}
 
 // t_role_request: 获取角色菜单数据请求
 // 新请求先中断上一次，避免切换角色后旧响应还写回数据
@@ -80,10 +80,10 @@ const render = async () => {
       if (!roleId) {
         return
       }
-      const result = await allocMenusApi(roleId,signal);
-      sysMenuList.value = result.data;
+      const result = await allocMenusApi(roleId,signal)
+      sysMenuList.value = result.data
       await nextTick()
-      const checkedIds = getCheckedIds(sysMenuList.value);
+      const checkedIds = getCheckedIds(sysMenuList.value)
       // console.log('getPermissions() checkedIds', checkedIds);
       treeRef.value?.setCheckedKeys(checkedIds)
     } catch (error) {
@@ -92,7 +92,7 @@ const render = async () => {
       // 已中断时 loading 归新请求管，这里不复位
       if (!signal.aborted) treeLoading.value = false
     }
-};
+}
 
 render()
 
@@ -116,7 +116,7 @@ const getCheckedIds = (auths) => {
     }
     walk(auths)
     return ids
-};
+}
 
 // ============================================================
 // 展开/折叠
@@ -275,7 +275,7 @@ const save = async () => {
     const allCheckedNodes = treeRef.value.getCheckedNodes(false, true)
     // console.log('selectedArr',allCheckedNodes)
      // 获得当前所有选中包括上级所组成的 ids
-    let idList = allCheckedNodes.map(node => node.id);
+    let idList = allCheckedNodes.map(node => node.id)
     // console.log('selectedIds',idList)
     let assignMenuVo = {
           roleId: route.query.id,
@@ -304,7 +304,7 @@ const save = async () => {
         }
     } */
 
-};
+}
 
 </script>
 

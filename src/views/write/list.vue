@@ -4,8 +4,8 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import ArticleEdit from '@/views/components/ArticleEdit.vue';
+import { ref, onMounted } from 'vue'
+import ArticleEdit from '@/views/components/ArticleEdit.vue'
 
 // ============================================================
 // 数据

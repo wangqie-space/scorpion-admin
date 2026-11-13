@@ -139,15 +139,15 @@
 </template>
 
 <script setup>
-import { nextTick, onMounted, reactive, ref, onBeforeUnmount } from 'vue';
-import {extsApi, listApi, removeApi, syncDeleteApi, modifyApi, updateRecordApi, downloadApi} from '@/api/file';
-import msg from '@/components/msg';
-import SmartSelector from '@/views/components/SmartSelector.vue';
-import { useTokenStore } from '@/store/token';
-import { useSettingStore } from '@/setting';
-import { isCookieMode } from '@/utils/auth';
-import offlineIcon from '@/components/MyIcon/src/offlineIcon';
-import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
+import { nextTick, onMounted, reactive, ref, onBeforeUnmount } from 'vue'
+import {extsApi, listApi, removeApi, syncDeleteApi, modifyApi, updateRecordApi, downloadApi} from '@/api/file'
+import msg from '@/components/msg'
+import SmartSelector from '@/views/components/SmartSelector.vue'
+import { useTokenStore } from '@/store/token'
+import { useSettingStore } from '@/setting'
+import { isCookieMode } from '@/utils/auth'
+import offlineIcon from '@/components/MyIcon/src/offlineIcon'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 // ============================================================
 // 数据
 // ============================================================
@@ -330,7 +330,7 @@ const onSuccess = (res,file) => {
     // 文件存在重复上传或者大小超出限制
     if(res.code === 0){
         msg.error(res.message)
-        return;
+        return
     }
 
     // 文件上传成功

@@ -1,15 +1,15 @@
-import axios from 'axios';
+import axios from 'axios'
 // 定义一个变量,记录公共的前缀  ,  baseURL
 // t_env：axios_baseURL
-const baseURL = import.meta.env.VITE_API;
+const baseURL = import.meta.env.VITE_API
 // withCredentials：cookie 模式下跨域请求携带 HttpOnly Cookie（同源请求无影响）
 const instance = axios.create({baseURL,timeout:15000,withCredentials:true})
 import {useTokenStore} from '@/store/token'
 import { isCookieMode } from '@/utils/auth'
-import { useUserStore } from '@/store/user';
-import router from '@/router';
-import { clearRoute } from './remove';
-import { useTabStore } from '@/store/tabs';
+import { useUserStore } from '@/store/user'
+import router from '@/router'
+import { clearRoute } from './remove'
+import { useTabStore } from '@/store/tabs'
 import { useUserConfigStore } from '@/store/userConfig'
 import { useUiStore } from '@/store/ui'
 import { useSettingStore } from '@/setting'
@@ -116,9 +116,9 @@ instance.interceptors.response.use(
             // 认证已由 handleAuthExpired 处理：带标记 reject，避免下游（loadMenu catch）重复弹窗
             return Promise.reject({ __authExpired: true, message: (err.response.data && err.response.data.message) || '请重新登录' })
         }
-        alert('服务异常');
-        return Promise.reject(err); // 异步的状态转化成失败的状态
+        alert('服务异常')
+        return Promise.reject(err) // 异步的状态转化成失败的状态
     }
 )
 
-export default instance;
+export default instance

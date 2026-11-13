@@ -936,8 +936,8 @@ const handleAdd = async () => {
 const handleEdit = async (row) => {
 
     if (row.status === 1) {
-        msg.error('已推送的公告不允许编辑');
-        return;
+        msg.error('已推送的公告不允许编辑')
+        return
     }
 
     // 加载完整详情，含 pushScope 和 targetUserIds

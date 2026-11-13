@@ -1,7 +1,7 @@
 <script setup>
-import { IconJson } from "@/components/MyIcon/data";
-import { cloneDeep, isAllEmpty } from "@pureadmin/utils";
-import { ref, computed, watch } from "vue";
+import { IconJson } from "@/components/MyIcon/data"
+import { cloneDeep, isAllEmpty } from "@pureadmin/utils"
+import { ref, computed, watch } from "vue"
 
 // ============================================================
 // 数据
@@ -14,22 +14,22 @@ const search = {
 
 defineOptions({
   name: "IconSelect"
-});
+})
 
-const inputValue = defineModel({ type: String });
+const inputValue = defineModel({ type: String })
 
-const iconList = ref(IconJson);
-const icon = ref();
-const currentActiveType = ref("ep:");
+const iconList = ref(IconJson)
+const icon = ref()
+const currentActiveType = ref("ep:")
 // 深拷贝图标数据，前端做搜索
-const copyIconList = cloneDeep(iconList.value);
-const totalPage = ref(0);
+const copyIconList = cloneDeep(iconList.value)
+const totalPage = ref(0)
 // 每页显示 35 个图标
-const pageSize = ref(35);
-const currentPage = ref(1);
+const pageSize = ref(35)
+const currentPage = ref(1)
 
 // 搜索条件
-const filterValue = ref("");
+const filterValue = ref("")
 
 // tabs 数据
 const tabsList = [
@@ -49,7 +49,7 @@ const tabsList = [
     label: "Ant Design Icons",
     name: "ant-design:"
   } */
-];
+]
 
 // 提取当前页显示的元素列表
   /*
@@ -86,10 +86,10 @@ const iconItemStyle = computed(() => {
       return {
         borderColor: "var(--el-color-primary)",
         color: "var(--el-color-primary)"
-      };
+      }
     }
-  };
-});
+  }
+})
 
 const tabNames = tabsList.map(item => {
   return item.name
@@ -105,9 +105,9 @@ function setVal() {
     currentActiveType.value = inputValue.value.substring(
         0,
         inputValue.value.indexOf(":") + 1
-      );
+      )
         // 提取：号之后的字符串
-      icon.value = inputValue.value.substring(inputValue.value.indexOf(":") + 1);
+      icon.value = inputValue.value.substring(inputValue.value.indexOf(":") + 1)
       }
 }
 
@@ -118,45 +118,45 @@ function setVal() {
  * @returns {boolean} 如果输入字符串以任何一个前缀开始，则返回 true，否则返回 false
  */
  function startsWithAnyPrefix(input, prefixes) {
-  return prefixes.some(prefix => input.startsWith(prefix));
+  return prefixes.some(prefix => input.startsWith(prefix))
 }
 
 // popover 弹出层显示之前调用，回显图标所在的当前页
 function onBeforeEnter() {
-  if (isAllEmpty(icon.value)) return;
-  setVal();
+  if (isAllEmpty(icon.value)) return
+  setVal()
   // 寻找当前图标在第几页
   const curIconIndex = copyIconList[currentActiveType.value].findIndex(
     i => i === icon.value
-  );
-  currentPage.value = Math.ceil((curIconIndex + 1) / pageSize.value);
+  )
+  currentPage.value = Math.ceil((curIconIndex + 1) / pageSize.value)
 }
 
 // popover 弹出层隐藏之后调用，清除过滤条件
 function onAfterLeave() {
-  filterValue.value = "";
+  filterValue.value = ""
 }
 
 // 点击标签页触发事件
 function handleClick({ props }) {
-  currentPage.value = 1;
-  currentActiveType.value = props.name;
+  currentPage.value = 1
+  currentActiveType.value = props.name
 }
 
 // 点击 icon 触发事件
 function onChangeIcon(item) {
-  icon.value = item;
-  inputValue.value = currentActiveType.value + item;
+  icon.value = item
+  inputValue.value = currentActiveType.value + item
 }
 
 // 页数变化事件
 function onCurrentChange(page) {
-  currentPage.value = page;
+  currentPage.value = page
 }
 
 function onClear() {
-  icon.value = "";
-  inputValue.value = "";
+  icon.value = ""
+  inputValue.value = ""
 }
 
 // 向外部暴露一个 removeIcon，用于删除 icon.value 的值
@@ -181,19 +181,19 @@ watch(
     ).length),
     // 在监听开始时立即执行一次回调
   { immediate: true }
-);
+)
 // 当 inputValue.value 发生变化时，如果新的值 val 为真，则调用 setVal()函数
 watch(
   () => inputValue.value,
   val => val && setVal(),
     // 在监听开始时立即执行一次回调
   { immediate: true }
-);
+)
 // 当 filterValue.value 发生变化时，将当前页重置为第一页
 watch(
   () => filterValue.value,
   () => (currentPage.value = 1)
-);
+)
 
 // 添加对 inputValue 的监听，确保内部状态与外部同步
 watch(

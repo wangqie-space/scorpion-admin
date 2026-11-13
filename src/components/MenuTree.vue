@@ -34,7 +34,7 @@ const handleMenuVisible = (menu) => {
 const handleChildren = (menu) => {
     // 根据 type 来决定添加哪个前缀
     // const prefix = menu.type === 'system'?'system':'blog'
-    let prefix;
+    let prefix
     switch(menu.type){
         case 'system':
             prefix = 'system'

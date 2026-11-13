@@ -1,4 +1,4 @@
-import { defineStore } from "pinia";
+import { defineStore } from "pinia"
 
 export const useIconStore = defineStore({
     id:'icon',
@@ -56,18 +56,18 @@ export const useIconStore = defineStore({
             this.elementIcons = data
         },
         setSvgIcons(data){
-            this.svgIcons = data;
+            this.svgIcons = data
         },
         setAlibabaIcons(data){
-            this.alibabaIcons = data;
+            this.alibabaIcons = data
         },
         // 添加单个 SVG 图标
         addSvgIcon(icon) {
             const exists = this.svgIcons.some(item =>
                 item.name === icon.name && item.color === icon.color
-            );
+            )
             if (!exists) {
-                this.svgIcons.push(icon);
+                this.svgIcons.push(icon)
             }
         },
         // 添加单个阿里巴巴图标
@@ -76,9 +76,9 @@ export const useIconStore = defineStore({
                 item.type === icon.type &&
                 item.icon === icon.icon &&
                 item.color === icon.color
-            );
+            )
             if (!exists) {
-                this.alibabaIcons.push(icon);
+                this.alibabaIcons.push(icon)
             }
         },
         setIsExcludeInline(data){

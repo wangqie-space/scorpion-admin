@@ -321,19 +321,19 @@
 </template>
 
 <script setup>
-import { addCommentApi, auditCommentApi, auditCommentsApi, getCommentsApi, getCommentStatisticsApi, removeCommentApi } from '@/api/comment';
-import { nextTick, reactive, ref, computed, watch, onBeforeUnmount } from 'vue';
+import { addCommentApi, auditCommentApi, auditCommentsApi, getCommentsApi, getCommentStatisticsApi, removeCommentApi } from '@/api/comment'
+import { nextTick, reactive, ref, computed, watch, onBeforeUnmount } from 'vue'
 import { checkRejectValid, checkApproveValid, confirmBatchAction } from '@/utils/auditHelper'
-import SmartSelector from '@/views/components/SmartSelector.vue';
+import SmartSelector from '@/views/components/SmartSelector.vue'
 import { storeToRefs } from 'pinia'
-import { useUserConfigStore } from '@/store/userConfig';
-import { useSearchCollapse } from '@/utils/useSearchCollapse';
-import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
+import { useUserConfigStore } from '@/store/userConfig'
+import { useSearchCollapse } from '@/utils/useSearchCollapse'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import { loadPinyinMatch } from '@/utils/pinyinMatch'
-import { getAllArticlesApi } from '@/api/business';
-import { hasPerm } from '@/utils/permissions';
-import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue';
-import SmartEmojiPicker from '@/views/components/SmartEmojiPicker.vue';
+import { getAllArticlesApi } from '@/api/business'
+import { hasPerm } from '@/utils/permissions'
+import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue'
+import SmartEmojiPicker from '@/views/components/SmartEmojiPicker.vue'
 import msg from '@/components/msg'
 
 // ============================================================
@@ -924,7 +924,7 @@ const batchRejectRows = async () => {
 // t_comment_request：批量删除评论请求
 // 批量删除
 const batchDeleteRows = async() => {
-    let title;
+    let title
     if(multipleSelection.value.length === 0){
         msg.error('请先勾选要删除的评论')
         return

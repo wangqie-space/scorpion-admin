@@ -17,6 +17,6 @@ export const add403Routes = (router) => {
         path: '/403',
         name: '403',
         component: () => import('@/views/error/403.vue')
-      });
+      })
   }
-};
+}
