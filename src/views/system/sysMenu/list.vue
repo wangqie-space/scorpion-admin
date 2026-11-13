@@ -18,7 +18,7 @@
         :tree-props="treeProps"
         ref="multipleTableRef"
         border stripe
-        max-height="calc(100vh - 180px)"
+        :max-height="tableMaxHeight"
         >
         <el-table-column prop="name" label="菜单名称" min-width="160" />
         <el-table-column label="图标" width="60" align="center">
@@ -147,8 +147,12 @@ import { loadMenu } from '@/router';
 import msg from '@/components/msg'
 import SmartMenuSearch from '@/views/components/SmartMenuSearch.vue'
 import { findRowById, findByName } from '@/utils/tree'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 
 const userStore = useUserStore()
+
+// 表格高度自适应：按实测占位计算，保证页面永不溢出
+const { tableMaxHeight } = useTableAutoHeight()
 
 // 默认关闭 loading
 const loading = ref(false)

@@ -20,7 +20,7 @@
         </div>
 
         <!-- ===== 数据表格 ===== -->
-        <el-table :data="filteredTableData" style="width: 100%" stripe max-height="500">
+        <el-table :data="filteredTableData" style="width: 100%" stripe :max-height="tableMaxHeight">
             <el-table-column label="头像" width="80" align="center">
                 <template #default="{ row }">
                     <el-image style="width: 40px; height: 40px; border-radius: 50%" :src="row.avatar || avatar" :fit="'cover'" preview-teleported :preview-src-list="[row.avatar || avatar]" />
@@ -78,6 +78,7 @@ import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import msg from '@/components/msg'
 import SmartSelector from '@/views/components/SmartSelector.vue'
 import { showPermColumn } from '@/utils/permissions'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import { cleanZombieApi, getOnlineListApi, kickUserApi } from '@/api/onlineUser'
 import websocketManager from '@/server/websocketManager'
 import avatar from '@/assets/images/avatar-circle.png'
@@ -85,6 +86,9 @@ import avatar from '@/assets/images/avatar-circle.png'
 // ============================================================
 // 数据
 // ============================================================
+// 表格高度自适应：按实测占位计算，保证页面永不溢出
+const { tableMaxHeight } = useTableAutoHeight()
+
 const allTableData = ref([])      // 原始数据（来自 WebSocket）
 const searchModel = reactive({
     keyword: '',

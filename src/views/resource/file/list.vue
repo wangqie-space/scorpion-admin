@@ -72,7 +72,7 @@
     </div>
 
     <!-- ===== 数据表格 ===== -->
-    <el-table v-loading="loading" :data="tableData" :style="{ width: '100%' }" max-height="500"   @selection-change="removeMultiple">
+    <el-table v-loading="loading" :data="tableData" :style="{ width: '100%' }" :max-height="tableMaxHeight"   @selection-change="removeMultiple">
         <el-table-column type="selection" :selectable="selectable" width="55" align="center" />
         <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="name" label="文件名称" min-width="150" show-overflow-tooltip />
@@ -147,9 +147,13 @@ import { useTokenStore } from '@/store/token';
 import { useSettingStore } from '@/setting';
 import { isCookieMode } from '@/utils/auth';
 import offlineIcon from '@/components/MyIcon/src/offlineIcon';
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
 // ============================================================
 // 数据
 // ============================================================
+// 表格高度自适应：按实测占位计算，保证页面永不溢出
+const { tableMaxHeight } = useTableAutoHeight()
+
 const tokenStore = useTokenStore()
 const settingStore = useSettingStore()
 const searchData = reactive({

@@ -16,7 +16,7 @@
     </div>
 
     <!-- ===== 数据表格 ===== -->
-    <el-table v-loading="loading" :data="tableData" style="width: 100%" ref="multipleTableRef" @selection-change="handleMultiple" max-height="500">
+    <el-table v-loading="loading" :data="tableData" style="width: 100%" ref="multipleTableRef" @selection-change="handleMultiple" :max-height="tableMaxHeight">
         <el-table-column prop="id" label="ID" width="80" align="center" />
 
         <el-table-column label="轮播图" width="120" align="center">
@@ -330,10 +330,14 @@ import { hasPerm } from '@/utils/permissions'
 import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue'
 import { loadPinyinMatch } from '@/utils/pinyinMatch'
 import SmartUpload from '@/views/components/SmartUpload.vue'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 
 // ============================================================
 // 数据
 // ============================================================
+
+// 表格高度自适应：按实测占位计算，保证页面永不溢出
+const { tableMaxHeight } = useTableAutoHeight()
 
 const tableData = ref([])
 const total = ref(0)

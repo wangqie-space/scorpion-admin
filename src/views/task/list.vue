@@ -11,7 +11,7 @@
     </div>
 
     <!-- ===== 数据表格 ===== -->
-    <el-table v-loading="loading" :data="tableData" style="width: 100%" border>
+    <el-table v-loading="loading" :data="tableData" style="width: 100%" :max-height="tableMaxHeight" border>
       <el-table-column type="index" label="序号" width="60" align="center" />
       <el-table-column prop="taskCode" label="任务编码" width="180">
         <template #default="{ row }">
@@ -148,6 +148,7 @@ import { ref, onMounted, nextTick, onBeforeUnmount } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import msg from '@/components/msg'
 import { showPermColumn } from '@/utils/permissions'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import { listApi, addApi, updateApi, executeApi, refreshAllApi, refreshTaskApi, deleteApi } from '@/api/sysTask'
 import cronstrue from 'cronstrue'
 import 'cronstrue/locales/zh_CN'
@@ -155,6 +156,9 @@ import 'cronstrue/locales/zh_CN'
 // ============================================================
 // 数据
 // ============================================================
+// 表格高度自适应：按实测占位计算，保证页面永不溢出
+const { tableMaxHeight } = useTableAutoHeight()
+
 const tableData = ref([])
 
 // 默认关闭 loading

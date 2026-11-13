@@ -21,7 +21,7 @@
     </div>
 
     <!-- ===== 数据表格 ===== -->
-    <el-table v-loading="loading" :data="tableData" style="width: 100%" ref="multipleTableRef" @selection-change="handleSelectionChange" max-height="500">
+    <el-table v-loading="loading" :data="tableData" style="width: 100%" ref="multipleTableRef" @selection-change="handleSelectionChange" :max-height="tableMaxHeight">
         <el-table-column type="selection" :selectable="selectable" width="55" align="center" />
         <el-table-column prop="name" label="友链名称" min-width="80" show-overflow-tooltip />
         <el-table-column label="Logo" min-width="80" align="center">
@@ -103,6 +103,7 @@
 <script setup>
 import { friendLinkAddApi, friendLinkListApi, friendLinkModifyApi, friendLinkRemoveApi } from '@/api/friendlink';
 import { showPermColumn } from '@/utils/permissions';
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
 import SmartSelector from '@/views/components/SmartSelector.vue';
 import msg from '@/components/msg';
 import { reactive, ref, onBeforeUnmount } from 'vue';
@@ -111,6 +112,9 @@ import avatar from '@/assets/images/avatar-square.png'
 // ============================================================
 // 数据
 // ============================================================
+// 表格高度自适应：按实测占位计算，保证页面永不溢出
+const { tableMaxHeight } = useTableAutoHeight()
+
 const tableData = ref([])
 
 const totalCount = ref(null)

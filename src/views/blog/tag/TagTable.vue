@@ -16,7 +16,7 @@
 
     <!-- ===== 数据表格 ===== -->
     <!-- 列宽约定：一律用 min-width 作基准，剩余宽度由表格按各列基准比例分配；新增列写个 min-width 即可自动参与 -->
-    <el-table v-loading="loading" :data="tableData" class="tt-table" empty-text="暂无标签数据">
+    <el-table v-loading="loading" :data="tableData" class="tt-table" empty-text="暂无标签数据" :max-height="tableMaxHeight">
       <el-table-column type="index" label="序号" min-width="60" align="center" />
       <el-table-column prop="name" label="标签名" min-width="150" />
       <el-table-column prop="remark" label="备注" min-width="150" />
@@ -57,6 +57,10 @@
 import { useTagTable } from './useTagTable'
 import { useTagEditor } from './useTagEditor'
 import { showPermColumn } from '@/utils/permissions'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
+
+// 表格高度自适应：按实测占位计算，保证页面永不溢出
+const { tableMaxHeight } = useTableAutoHeight()
 
 const {
   searchData, tableData, params, total, loading,

@@ -28,6 +28,7 @@
     v-loading="loading"
     :data="tableData"
     style="width: 100%"
+    :max-height="tableMaxHeight"
     @selection-change="removeMultiple"
     border stripe>
         <el-table-column type="selection" :selectable="selectable" width="55" align="center" />
@@ -113,6 +114,7 @@ import { nextTick, ref, watch, onBeforeUnmount } from 'vue';
 import { useRenderIcon } from '@/components/MyIcon/src/hook'
 import {listApi,addApi,modifyApi,removeApi,getDetailApi} from '@/api/sysrole'
 import { showPermColumn } from '@/utils/permissions'
+import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import { ElMessageBox } from 'element-plus';
 import router, { loadMenu } from '@/router';
 import msg from '@/components/msg'
@@ -122,6 +124,9 @@ import { loadPinyinMatch } from '@/utils/pinyinMatch'
 // ============================================================
 // 数据
 // ============================================================
+// 表格高度自适应：按实测占位计算，保证页面永不溢出
+const { tableMaxHeight } = useTableAutoHeight()
+
 const tableData = ref([])
 
 const searchData = ref({})
