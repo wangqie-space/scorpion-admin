@@ -229,27 +229,27 @@
 </template>
 
 <script setup>
+import { nextTick, ref, watch, onBeforeUnmount } from 'vue';
+import { getCurrentInstance } from 'vue';
+import { useRouter } from 'vue-router';
+import UserTypeSelect from '@/views/components/UserTypeSelect.vue';
+import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue';
+import SmartSelector from '@/views/components/SmartSelector.vue';
+import { useUserStore } from '@/store/user';
+import msg from '@/components/msg';
+import { dayjs } from 'element-plus';
 import {listApi,addApi,removeApi,modifyApi,statusApi,getDetailApi} from '@/api/sysuser'
 import { hasPerm, showPermColumn } from '@/utils/permissions'
 import {allocRolesApi,doAllocRolesApi} from '@/api/sysrole'
-import UserTypeSelect from '@/views/components/UserTypeSelect.vue';
-import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue';
 import { getAllRolesApi } from '@/api/business'
 import { loadPinyinMatch } from '@/utils/pinyinMatch'
-import { nextTick, ref, watch, onBeforeUnmount } from 'vue';
-import msg from '@/components/msg';
-// 按钮级别权限控制
-import { getCurrentInstance } from 'vue';
-import { useUserStore } from '@/store/user';
-const {auth} = getCurrentInstance()
 import { clearRoute } from '@/utils/remove';
 import { loadMenu } from '@/router';
-import { useRouter } from 'vue-router';
 import { useSearchCollapse } from '@/utils/useSearchCollapse';
 import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
-import SmartSelector from '@/views/components/SmartSelector.vue';
-import { dayjs } from 'element-plus';
 import avatar from '@/assets/images/avatar-square.png'
+
+const {auth} = getCurrentInstance()
 
 const handleImage = (row) => {
     if(row.id === userStore.userInfo.id){

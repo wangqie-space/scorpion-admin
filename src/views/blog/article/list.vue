@@ -158,16 +158,18 @@
 </template>
 
 <script setup>
-import { isTopApi, listApi, removeApi } from '@/api/article';
-import CateSelect from '@/views/components/CateSelect.vue';
 import { ref, watch, defineAsyncComponent, computed, onBeforeUnmount } from 'vue';
+import CateSelect from '@/views/components/CateSelect.vue';
 import SmartSelector from '@/views/components/SmartSelector.vue';
-import { dayjs, ElMessageBox } from 'element-plus';
-import msg from '@/components/msg';
 import { useUserConfigStore } from '@/store/userConfig';
 import { useArticleDraftStore } from '@/store/articleDraft';
+import { dayjs, ElMessageBox } from 'element-plus';
+import msg from '@/components/msg';
+import { isTopApi, listApi, removeApi } from '@/api/article';
 import { useSearchCollapse } from '@/utils/useSearchCollapse';
 import { useTableAutoHeight } from '@/utils/useTableAutoHeight';
+import cover from '@/assets/images/cover-rect.png'
+
 // ============================================================
 // 数据
 // ============================================================
@@ -181,8 +183,6 @@ const { searchActiveNames } = useSearchCollapse()
 
 // 表格高度自适应：扣除搜索面板与分页占位，保证页面永不溢出
 const { tableMaxHeight } = useTableAutoHeight()
-
-import cover from '@/assets/images/cover-rect.png'
 
 const handleImage = (row) => {
     if(row.cover) return row.cover

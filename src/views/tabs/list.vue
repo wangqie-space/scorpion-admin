@@ -112,15 +112,14 @@
 </template>
 
 <script setup>
-import { useTabStore } from '@/store/tabs';
 import { ref, computed, watch, onMounted, nextTick, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { cleanupTabsByCurrentRoutes } from '@/router';
-import { onClickOutside } from '@vueuse/core';
-// 导入全局事件总线对象
-import { eventBus } from '@/utils/event-bus';
+import { useTabStore } from '@/store/tabs';
 import { useUserConfigStore } from '@/store/userConfig'
 import { useSettingStore } from '@/setting'
+import { onClickOutside } from '@vueuse/core';
+import { cleanupTabsByCurrentRoutes } from '@/router';
+import { eventBus } from '@/utils/event-bus';
 
 // ============================================================
 // 标签模式

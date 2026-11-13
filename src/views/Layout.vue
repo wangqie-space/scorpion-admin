@@ -80,24 +80,24 @@
 </template>
 
 <script setup>
+import { computed, nextTick, onMounted, onUnmounted, ref,watch } from 'vue';
+import { useRoute } from 'vue-router'
 import MenuTree from '@/components/MenuTree.vue';
 import ToolBar from '@/components/ToolBar.vue';
+import Logo from '@/components/logo/index.vue';
+import Tabs from '@/views/tabs/list.vue';
+import singleIcon from '@/components/MyIcon/src/singleIcon';
+import NoticeBell from '@/views/msg/notice/NoticeBell.vue';
 import {useUserStore} from '@/store/user'
-import { computed, nextTick, onMounted, onUnmounted, ref,watch } from 'vue';
 import {useSettingStore} from '@/setting'
+import { useUserConfigStore } from '@/store/userConfig';
+import { useConfigStore } from '@/store/config';
+import { tempMenuConfig } from '@/config/menuConfig'
+import { SHOW_DEMO_PAGES } from '@/router'
+
 // ============================================================
 // 数据
 // ============================================================
-// 路由对象--获取路由参数
-import { useRoute } from 'vue-router'
-import Logo from '@/components/logo/index.vue';
-import Tabs from '@/views/tabs/list.vue';
-import { tempMenuConfig } from '@/config/menuConfig'
-import { SHOW_DEMO_PAGES } from '@/router'
-import { useUserConfigStore } from '@/store/userConfig';
-import { useConfigStore } from '@/store/config';
-import singleIcon from '@/components/MyIcon/src/singleIcon';
-import NoticeBell from '@/views/msg/notice/NoticeBell.vue';
 
 const userStore = useUserStore()
 

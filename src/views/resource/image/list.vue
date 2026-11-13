@@ -141,24 +141,15 @@
 </template>
 
 <script setup>
-// 1. 框架核心
 import { ref, onMounted, watch, onBeforeUnmount } from 'vue'
-
-// 2. 页面组件
 import SmartAutoComplete from '@/views/components/SmartAutoComplete.vue'
 import SmartSelector from '@/views/components/SmartSelector.vue'
-
-// 3. UI 库
+import { useSettingStore } from '@/setting'
 import msg from '@/components/msg'
 import { Picture, CopyDocument } from '@element-plus/icons-vue'
-
-// 4. 第三方插件
 import { loadPinyinMatch } from '@/utils/pinyinMatch'
-
-// 5. API
 import { fileMetaListApi } from '@/api/filemeta'
 import { getAllBusinessDataApi } from '@/api/business'
-import { useSettingStore } from '@/setting'
 
 // ============================================================
 // 数据

@@ -215,14 +215,15 @@
 
 <script setup>
 import { ref, reactive, onMounted, watch, computed, onBeforeUnmount } from 'vue'
-import { ElMessageBox } from 'element-plus'
-import msg from '@/components/msg'
-import { showPermColumn } from '@/utils/permissions'
-import { Plus, Edit, Delete, Check, Close, Document, Folder, RefreshRight } from '@element-plus/icons-vue'
 import SmartConfigSearch from '@/views/components/SmartConfigSearch.vue'
 import { useConfigStore } from '@/store/config'
 import { useUserConfigStore } from '@/store/userConfig'
+import { ElMessageBox } from 'element-plus'
+import msg from '@/components/msg'
+import { Plus, Edit, Delete, Check, Close, Document, Folder, RefreshRight } from '@element-plus/icons-vue'
+import { showPermColumn } from '@/utils/permissions'
 import { updateAllConfigApi, getConfigApi, updateConfigValueApi, deleteConfigValueApi } from '@/api/config'
+import { useConfigItems } from './configItems'
 
 const configStore = useConfigStore()
 const userConfigStore = useUserConfigStore()
@@ -290,7 +291,6 @@ const TOP_LEVEL_ORDER = [
 ]
 
 // 从 configItems.js 提取 desc 映射
-import { useConfigItems } from './configItems'
 const CONFIG_DESC_MAP = {}
 const buildDescMap = () => {
   if (Object.keys(CONFIG_DESC_MAP).length) return

@@ -122,33 +122,31 @@
 </template>
 
 <script setup>
-import Home from "@iconify-icons/ep/home-filled";
-import avatar from '@/assets/images/avatar-circle.png'
-import { useUserStore } from '@/store/user'
-import { useSettingStore } from '@/setting'
-import { useRoute, useRouter } from 'vue-router';
-import { useTokenStore } from '@/store/token'
-import { useUserConfigStore } from '@/store/userConfig'
-import { useUiStore } from '@/store/ui'
-import { applyTheme } from '@/assets/common/theme'
-import { adminLogoutApi } from '@/api/admin'
-import { clearRoute } from '@/utils/remove';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { useRoute, useRouter } from 'vue-router';
 import SmartMenuSearch from '@/views/components/SmartMenuSearch.vue'
 import NoticeBell from '@/views/msg/notice/NoticeBell.vue'
 import UiStyleSettings from '@/components/UiStyleSettings.vue'
 import UiSlider from '@/components/UiSlider.vue'
 import ThemeSwitcher from '@/components/theme/index.vue'
 import ThemeDots from '@/components/theme/ThemeDots.vue'
+import { useUserStore } from '@/store/user'
+import { useSettingStore } from '@/setting'
+import { useTokenStore } from '@/store/token'
+import { useUserConfigStore } from '@/store/userConfig'
+import { useUiStore } from '@/store/ui'
 import { useConfigStore } from '@/store/config'
+import { useTabStore } from "@/store/tabs";
+import msg from '@/components/msg'
+import Home from "@iconify-icons/ep/home-filled";
+import avatar from '@/assets/images/avatar-circle.png'
+import { applyTheme } from '@/assets/common/theme'
+import { adminLogoutApi } from '@/api/admin'
+import { clearRoute } from '@/utils/remove';
 import {useWebSocket} from '@/server/useWebSocket'
 
 // 初始化 WebSocket
 const { initWebSocketListener, closeWebSocket } = useWebSocket()
-
-// 导入全局事件总线对象
-import { useTabStore } from "@/store/tabs";
-import msg from '@/components/msg'
 
 // ============================================================
 // 数据

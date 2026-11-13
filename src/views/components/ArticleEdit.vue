@@ -183,32 +183,23 @@
 </template>
 
 <script setup>
-// 框架核心
 import { ref, reactive, computed, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import { useRoute } from 'vue-router'
-
-// 组件
 import Mask from './Mask.vue'
 import Markdown from '@/components/Markdown.vue'
 import CateSelect from './CateSelect.vue'
 import SmartUpload from '@/views/components/SmartUpload.vue'
 import SmartAutoComplete from './SmartAutoComplete.vue'
 import ImageReference from '@/views/components/ImageReference.vue'
-
-// Store
 import { useUserConfigStore } from '@/store/userConfig'
 import { useArticleDraftStore } from '@/store/articleDraft'
 import { useConfigStore } from '@/store/config'
-
-// 第三方
+import msg from '@/components/msg'
 import { loadPinyinMatch } from '@/utils/pinyinMatch'
-
-// API / 工具
 import { addApi, findApi, getCarouselByArticleApi, modifyApi, uploadCoverApi } from '@/api/article.js'
 import { getTagListApi, getArticleBusinessDataApi } from '@/api/business'
 import { fileMetaListApi } from '@/api/filemeta'
 import { useEditorAutoHeight } from '@/utils/useEditorAutoHeight'
-import msg from '@/components/msg'
 
 // ============================================================
 // 数据

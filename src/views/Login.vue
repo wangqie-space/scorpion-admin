@@ -30,22 +30,22 @@
 
 <script setup>
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router'; // 编程式导航需要引入 useRouter
+import {useTokenStore} from '@/store/token'
+import { useUserStore } from '@/store/user';
+import { useSettingStore } from '@/setting'
 import msg from '@/components/msg'
 import {User,Lock} from '@element-plus/icons-vue'
 import {adminLoginApi} from '@/api/admin'
 import {getAdminCaptchaConfigApi} from '@/api/captcha'
-import {useTokenStore} from '@/store/token'
 import { isCookieMode } from '@/utils/auth'
 import { PASSWORD_REGEX, PASSWORD_MESSAGE } from '@/utils/password'
-import { useUserStore } from '@/store/user';
+import { eventBus } from '@/utils/event-bus';
+
 const tokenStore = useTokenStore()
 const userStore = useUserStore()
 // 验证码组件懒加载（管理端强制按需加载，仅登录页用到）
 const SmartCaptcha = defineAsyncComponent(() => import('@/views/components/SmartCaptcha.vue'))
-import { useRoute, useRouter } from 'vue-router'; // 编程式导航需要引入 useRouter
-import { useSettingStore } from '@/setting'
-// 导入全局事件总线对象
-import { eventBus } from '@/utils/event-bus';
 
 // ============================================================
 // 数据

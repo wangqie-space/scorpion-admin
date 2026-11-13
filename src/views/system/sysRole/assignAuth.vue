@@ -34,20 +34,20 @@
 
 <script setup>
 import { computed, nextTick, ref, watch, onBeforeUnmount } from 'vue';
-import { allocMenusApi, doAllocMenusApi } from '@/api/sysmenu';
-import { useConfigStore } from '@/store/config';
+import { useRoute, useRouter } from 'vue-router'
 import SmartMenuSearch from '@/views/components/SmartMenuSearch.vue'
+import { useConfigStore } from '@/store/config';
+import { useUserStore } from '@/store/user';
+import { useSettingStore } from '@/setting'
+import msg from '@/components/msg'
+import { allocMenusApi, doAllocMenusApi } from '@/api/sysmenu';
 import { findRowById, findByName } from '@/utils/tree'
+import { clearRoute } from '@/utils/remove';
+import { loadMenu } from '@/router';
 
 const configStore = useConfigStore()
 const lineClass = computed(() => `tree-line-${configStore.getTreeAuthLineStyle()}`)
 const authChildClass = computed(() => `tree-auth-child-${configStore.getTreeAuthChildMode()}`)
-import { useRoute, useRouter } from 'vue-router'
-import { useUserStore } from '@/store/user';
-import { useSettingStore } from '@/setting'
-import { clearRoute } from '@/utils/remove';
-import { loadMenu } from '@/router';
-import msg from '@/components/msg'
 const route = useRoute()
 const router = useRouter()
 const settingStore = useSettingStore()
