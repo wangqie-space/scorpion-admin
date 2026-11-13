@@ -434,7 +434,7 @@ router.beforeEach((to, from, next) => {
     if(userStore.userMenu && userStore.userMenu.length > 0){
         // 开关关闭或非管理员直通 404（与侧边栏隐藏保持一致）
         // 此处菜单已加载，404 路由必然已注册，无需再 add404Routes
-        if ((!SHOW_DEMO_PAGES || !userStore.isAdmin) && ADMIN_ONLY_PATHS.has(normalizePath(to.path))) {
+        if ((!SHOW_DEMO_PAGES || !userStore.isSuperAdmin) && ADMIN_ONLY_PATHS.has(normalizePath(to.path))) {
             return next('/404')
         }
         // 放行

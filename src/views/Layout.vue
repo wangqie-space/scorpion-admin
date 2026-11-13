@@ -102,7 +102,7 @@ import NoticeBell from '@/views/msg/notice/NoticeBell.vue';
 const userStore = useUserStore()
 
 // 模板页面与测试页：开关开启且为管理员才显示
-const showDemoPages = computed(() => SHOW_DEMO_PAGES && userStore.isAdmin)
+const showDemoPages = computed(() => SHOW_DEMO_PAGES && userStore.isSuperAdmin)
 
 const listData = computed(()=>
   userStore.userMenu

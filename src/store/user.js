@@ -23,7 +23,7 @@ export const useUserStore = defineStore({
     // 计算属性
     // ============================================================
     getters:{
-        isAdmin: (state) => state.userInfo?.isAdmin || false,
+        isSuperAdmin: (state) => state.userInfo?.isSuperAdmin || false,
     },
 
     // ============================================================

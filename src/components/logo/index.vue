@@ -40,7 +40,7 @@ const router = useRouter()
 
 const animStyle = computed(() => {
   // 管理员：深色/主题色菜单 → 配置的动画样式；浅色 → 管理员浅色 Logo 配置
-  if (userStore.isAdmin) {
+  if (userStore.isSuperAdmin) {
     if (userConfigStore.isDarkEnabled || settingStore.menuThemeColor) return configStore.getAdminDarkLogo()
     return configStore.getAdminLightLogo()
   }
