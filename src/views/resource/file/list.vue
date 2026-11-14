@@ -11,7 +11,7 @@
             </el-form-item>
             <el-form-item label="下载模式">
                 <el-radio-group v-model="downloadMode" size="small">
-                    <el-radio label="uuid">UUID模式</el-radio>
+                    <el-radio label="uuid">UUID 模式</el-radio>
                     <el-radio label="name">原始名称</el-radio>
                 </el-radio-group>
             </el-form-item>

@@ -99,27 +99,27 @@
         </el-form-item>
 
         <!-- Cron 表达式 -->
-        <el-form-item label="Cron表达式" prop="cronExpression">
+        <el-form-item label="Cron 表达式" prop="cronExpression">
           <el-input
             v-model="formData.cronExpression"
-            placeholder="请输入Cron表达式，如: 0 0/10 * * * ?"
+            placeholder="请输入 Cron 表达式，如: 0 0/10 * * * ?"
           />
           <div class="cron-hint">
             <span class="hint-label">常用表达式：</span>
-            <el-button link type="primary" @click="setCron('0 0/5 * * * ?')">每5分钟</el-button>
-            <el-button link type="primary" @click="setCron('0 0/10 * * * ?')">每10分钟</el-button>
-            <el-button link type="primary" @click="setCron('0 0/15 * * * ?')">每15分钟</el-button>
-            <el-button link type="primary" @click="setCron('0 0/30 * * * ?')">每30分钟</el-button>
+            <el-button link type="primary" @click="setCron('0 0/5 * * * ?')">每 5 分钟</el-button>
+            <el-button link type="primary" @click="setCron('0 0/10 * * * ?')">每 10 分钟</el-button>
+            <el-button link type="primary" @click="setCron('0 0/15 * * * ?')">每 15 分钟</el-button>
+            <el-button link type="primary" @click="setCron('0 0/30 * * * ?')">每 30 分钟</el-button>
             <el-button link type="primary" @click="setCron('0 0 0/1 * * ?')">每小时</el-button>
-            <el-button link type="primary" @click="setCron('0 0 2 * * ?')">每天凌晨2点</el-button>
+            <el-button link type="primary" @click="setCron('0 0 2 * * ?')">每天凌晨 2 点</el-button>
 
             <div class="test-hint">
               <span class="hint-label">测试表达式：</span>
-              <el-button link type="warning" @click="setCron('0/5 * * * * ?')">每5秒</el-button>
-              <el-button link type="warning" @click="setCron('0/10 * * * * ?')">每10秒</el-button>
-              <el-button link type="warning" @click="setCron('0/15 * * * * ?')">每15秒</el-button>
-              <el-button link type="warning" @click="setCron('0/30 * * * * ?')">每30秒</el-button>
-              <el-button link type="warning" @click="setCron('0 0/1 * * * ?')">每1分钟</el-button>
+              <el-button link type="warning" @click="setCron('0/5 * * * * ?')">每 5 秒</el-button>
+              <el-button link type="warning" @click="setCron('0/10 * * * * ?')">每 10 秒</el-button>
+              <el-button link type="warning" @click="setCron('0/15 * * * * ?')">每 15 秒</el-button>
+              <el-button link type="warning" @click="setCron('0/30 * * * * ?')">每 30 秒</el-button>
+              <el-button link type="warning" @click="setCron('0 0/1 * * * ?')">每 1 分钟</el-button>
             </div>
           </div>
         </el-form-item>
@@ -192,7 +192,7 @@ const formRules = {
     { required: true, message: '请输入任务名称', trigger: 'blur' }
   ],
   cronExpression: [
-    { required: true, message: '请输入Cron表达式', trigger: 'blur' }
+    { required: true, message: '请输入 Cron 表达式', trigger: 'blur' }
   ]
 }
 
@@ -459,7 +459,7 @@ const translateCron = (cronExpression) => {
 
     return result
   } catch (error) {
-    console.warn('Cron翻译失败:', cronExpression, error)
+    console.warn('Cron 翻译失败:', cronExpression, error)
     return '无效表达式'
   }
 }

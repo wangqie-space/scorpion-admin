@@ -195,7 +195,7 @@ export const loadMenu = async(loadUserInfo = true,to,from,next) => {
 
         // 无菜单权限拦截
         if (menuData.routers.length === 0 ) {
-            console.log('情况2拦截')
+            console.log('情况 2 拦截')
         add403Routes(router) // 确保 403 路由存在
         return Promise.reject({
             noMenuPermission: true,

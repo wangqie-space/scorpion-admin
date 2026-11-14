@@ -368,11 +368,11 @@ const editDialog = async (row) => {
     const rules = {
         roleName : [
         { required: true, message: '请输入角色名称', trigger: 'blur' },
-        {pattern:/^\S{1,7}$/, message: '角色名必须是 1- 7 位非空字符', trigger: 'blur' },
+        {pattern:/^\S{1,7}$/, message: '角色名必须是 1-7 位非空字符', trigger: 'blur' },
     ],
         roleCode : [
         { required: false, message: '请输入角色编码', trigger: 'blur' },
-        { pattern:/^[a-zA-Z0-9]{1,10}$/,message:'角色编码 必须是 1-10 位的字母或数字',trigger:'blur'}
+        { pattern:/^[a-zA-Z0-9]{1,10}$/,message:'角色编码必须是 1-10 位的字母或数字',trigger:'blur'}
         ],
     }
 

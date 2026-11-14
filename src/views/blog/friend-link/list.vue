@@ -77,7 +77,7 @@
             </el-form-item>
 
             <el-form-item prop="logo">
-                <el-input :prefix-icon="User" placeholder="请输入logo地址" v-model="formModel.logo" />
+                <el-input :prefix-icon="User" placeholder="请输入 logo 地址" v-model="formModel.logo" />
             </el-form-item>
 
             <el-form-item prop="address">
@@ -287,7 +287,7 @@ const rules = {
         { pattern: /^\S{2,50}$/, message: '描述必须是 2-50 位的非空字符', trigger: 'blur' },
     ],
     logo:[
-        { required: true, message: '请输入logo地址', trigger: 'blur' },
+        { required: true, message: '请输入 logo 地址', trigger: 'blur' },
         {pattern:/^(((ht|f)tps?):\/\/)?([^!@#$%^&*?.\s-]([^!@#$%^&*?.\s]{0,63}[^!@#$%^&*?.\s])?\.)+[a-z]{2,6}\/?/,
             message:'非法网址',
             trigger: 'blur'

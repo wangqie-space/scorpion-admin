@@ -48,7 +48,7 @@
         v-model="copyFormat"
         :data="copyFormatOptions"
         style="width: 160px; margin-left: 12px;"
-        placeholder="复制格式（默认md）"
+        placeholder="复制格式（默认 md）"
       />
 
       <!-- 排序 -->
@@ -177,7 +177,7 @@ const sortField = ref('create_time')
 const sortOrder = ref('DESC')
 const softFields = ref([
     { label: '请选择排序', value: '', disabled: true },
-    { label: '业务主键ID', value: 'target_id' },
+    { label: '业务主键 ID', value: 'target_id' },
     { label: '创建时间', value: 'create_time' },
     { label: '修改时间', value: 'update_time' }
 ])
@@ -444,9 +444,9 @@ const handleSetBackground = (img) => {
 
 // 复制格式选项
 const copyFormatOptions = [
-  { label: '复制格式（默认md）', value: '' },
+  { label: '复制格式（默认 md）', value: '' },
   { label: 'UUID', value: 'uuid' },
-  { label: 'OSS路径', value: 'ossPath' },
+  { label: 'OSS 路径', value: 'ossPath' },
 ]
 
 const handleCopy = async (img) => {

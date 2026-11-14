@@ -359,7 +359,7 @@ const render = async () => {
     cateData.value = res.data
   /*   const originData = res.data
     cateData.value = modifyDisabled(originData,isCheckboxDisabled.value) */
-    console.log('render中...')
+    console.log('render 中...')
     console.log(res.data)
     // 同一个地址
     // nativeData = [ ...res.data ]
@@ -652,11 +652,11 @@ const handleParentBlur = (node,data) => {
       if(!isNormal.value && node.isLeaf){
         removeParentFilter(node,data)
         if(handleIsEndLeafParent(node)){
-          console.log('没有进入表达式1吗？')
+          console.log('没有进入表达式 1 吗？')
           // isChild.value = false
           isEndParent.value = true
         }else {
-          console.log('没有进入表达式2吗？')
+          console.log('没有进入表达式 2 吗？')
           handleHasChild(node)
         }
       } else {
@@ -733,7 +733,7 @@ const handleParentBlur = (node,data) => {
           handleHasChild(node)
         }
       } else {
-        console.log('filter-pop后', filterArr)
+        console.log('filter-pop 后', filterArr)
         if (handleIsEndLeafParent(node)) {
           isChild.value = false
           isEndParent.value = true
@@ -825,7 +825,7 @@ const handleBlur = (node, data) => {
    } */
 
   // 非法判断 1
-  console.log('blur事件',category[data.id])
+  console.log('blur 事件',category[data.id])
   if (category[data.id]?.trim() === '') {
     console.log('空值处理')
     if (isEdit.value) {
@@ -838,7 +838,7 @@ const handleBlur = (node, data) => {
         disabledAddParent.value = false
         isDraggable.value = true
         allShow.value = true
-        console.log('different为空了')
+        console.log('different 为空了')
         isEdit.value = false
         handleDuplicate(data)
         const arr = handleExpand(node)
@@ -962,7 +962,7 @@ const handleBlur = (node, data) => {
         if(!isNormal.value){
           removeFilter(data.id)
         }
-        console.log('filter-pop后',filterArr)
+        console.log('filter-pop 后',filterArr)
         afterCount = removeElement(node,data)
         msg.error('分类名不能重复')
         isReturn.value = true
@@ -1159,7 +1159,7 @@ if(isParentChild.value && isEnd.value || isHasChild.value) {
       return showParent(node,data) || handleLastParent(node,data)
     } else return isEnd.value === data.id
   } else {
-    console.log("表达式1.2执行......")
+    console.log("表达式 1.2 执行......")
     return (!isEdit.value && data.isSave && !data.isParent && handleChildToggle(node,data)) || (!isEdit.value && data.isSave && handleParentToggle(node, data) && nativeData.find(item => item.id != data.id))
   }
 
@@ -1823,7 +1823,7 @@ const handleParentRevert = (node,data) => {
       console.log('正常模式的删除')
     }else console.log('特殊模式的删除')
 
-  console.log('filter-pop后',filterArr)
+  console.log('filter-pop 后',filterArr)
 
   // 如果一开始的长度跟后面新增的长度一致，说明没有新增的元素，则显示全部按钮
   if (treeList.value.length === 0) {
@@ -1920,7 +1920,7 @@ const handleRevert = (e,node, data) => {
       console.log('正常模式的删除')
     }else console.log('特殊模式的删除')
 
-  console.log('filter-pop后',filterArr)
+  console.log('filter-pop 后',filterArr)
 
   // 新增还原数据的事件
   // 移除新增的子节点
@@ -1965,7 +1965,7 @@ const  removeParentFilter  = (node,data) => {
 
 const handleHasChild = (node) => {
 
-  console.log("最终filterArr",filterArr)
+  console.log("最终 filterArr",filterArr)
   const childrenIds = findPrevSubCate()
   // 先判断有没有子节点，没有的话，就给 isEnd 赋值，否则有子节点，就给 isChildId 赋值
   if (childrenIds.length === 0) {
@@ -2035,9 +2035,9 @@ const  handleIsEndLeafParent = (node,dta) => {
  for (let i = 0; i < arr.length; i++) {
   if(i === arr.length -1){
       if(arr[i].children && arr[i].children.length > 0){
-        console.log('返回false')
+        console.log('返回 false')
       }else {
-        console.log('返回true')
+        console.log('返回 true')
       }
       return arr[i].children && arr[i].children.length > 0 ? false : true
     }

@@ -251,7 +251,7 @@ const selectedIds = ref('')
 // 排序字段选项
 const fields = ref([
     { label: '请选择排序', value: '', disabled: true },
-    { label: '业务主键ID', value: 'target_id' },
+    { label: '业务主键 ID', value: 'target_id' },
     { label: '创建时间', value: 'create_time' },
     { label: '修改时间', value: 'update_time' }
 ])
@@ -437,7 +437,7 @@ const fetchBusinessData = async (params) => {
 
 // 处理多 ID 选择事件
 const handleSelectMultipleIds = (data) => {
-    console.log('选中的标题:', data.title, '对应的所有ID:', data.ids)
+    console.log('选中的标题:', data.title, '对应的所有 ID:', data.ids)
 
     // 如果 ids 为空，清空搜索条件
     if (!data.ids || data.ids.length === 0) {

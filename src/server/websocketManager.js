@@ -49,7 +49,7 @@ class WebSocketManager {
   // 初始化 WebSocket 连接
   init(userId, role = 'admin') { // 管理端默认 role='admin'
     if (!userId) {
-      console.warn('没有用户ID，无法初始化 WebSocket')
+      console.warn('没有用户 ID，无法初始化 WebSocket')
       return
     }
 

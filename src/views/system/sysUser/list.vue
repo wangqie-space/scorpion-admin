@@ -592,7 +592,7 @@ const rules = {
   ],
     nickname : [
       { required: false, trigger: 'blur' },
-      { pattern:/^\S{2,15}$/,message:'昵称必须是 2-15位 的非空字符',trigger:'blur'}
+      { pattern:/^\S{2,15}$/,message:'昵称必须是 2-15 位的非空字符',trigger:'blur'}
     ],
 
     phone : [

@@ -104,7 +104,7 @@ const beforeAvatarUpload = (rawFile) => {
     msg.error('必须为 jpg | png | jpeg 格式')
     return false
   } else if (rawFile.size / 1024 / 1024 > 2) {
-    msg.error('图片不能超过2MB')
+    msg.error('图片不能超过 2MB')
     return false
   }
    isProgressVisible.value = true

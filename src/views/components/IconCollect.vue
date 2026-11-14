@@ -309,7 +309,7 @@ const tabsList = [
     show: () => iconStore.elementIcons.length > 0
   },
   {
-    label: "svg图标",
+    label: "svg 图标",
     name: "svg",
     icons: () => iconStore.svgIcons,
   },

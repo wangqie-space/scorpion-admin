@@ -140,7 +140,7 @@
         <el-card shadow="never" @mouseenter="hoverArea = true" @mouseleave="hoverArea = false">
           <template #header>
             <div class="chart-header">
-              <span>近7天文章访问趋势</span>
+              <span>近 7 天文章访问趋势</span>
               <WeekArrows
                 :period-label="areaChart.periodLabel"
                 :left-disabled="areaOffset >= areaChart.maxOffset || !areaChart.hasPrev"
@@ -165,7 +165,7 @@
         <el-card shadow="never" @mouseenter="hoverLine = true" @mouseleave="hoverLine = false">
           <template #header>
             <div class="chart-header">
-              <span>近7天文章数据趋势</span>
+              <span>近 7 天文章数据趋势</span>
               <WeekArrows
                 :period-label="lineChart.periodLabel"
                 :left-disabled="lineOffset >= lineChart.maxOffset || !lineChart.hasPrev"

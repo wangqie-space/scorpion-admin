@@ -5,4 +5,4 @@
 // 6-20 位非空白字符
 export const PASSWORD_REGEX = /^\S{6,20}$/
 
-export const PASSWORD_MESSAGE = '密码必须是 6-20位 的非空字符'
+export const PASSWORD_MESSAGE = '密码必须是 6-20 位的非空字符'
