@@ -623,7 +623,7 @@ const renderFileMeta = async () => {
 
         if (res.code === 200) {
             tableData.value = res.data.items || []
-            console.log("==================== res ====================",res)
+            console.log("==================== res ====================", res)
             total.value = res.data.total || 0
         } else {
             msg.error(res.msg || '查询失败')

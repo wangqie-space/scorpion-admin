@@ -1,5 +1,5 @@
 <template>
-    <svg aria-hidden="true" :style="{width,height}">
+    <svg aria-hidden="true" :style="{ width, height }">
       <use :xlink:href="symbolId" :fill="fill" />
     </svg>
   </template>
@@ -22,12 +22,12 @@
         type: String,
         default: '',
       },
-      width :{
-        type:String,
+      width: {
+        type: String,
         default: '18px'
       },
-      height :{
-        type:String,
+      height: {
+        type: String,
         default: '18px'
       }
     })

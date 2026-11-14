@@ -143,7 +143,7 @@ import avatar from '@/assets/images/avatar-circle.png'
 import { applyTheme } from '@/assets/common/theme'
 import { adminLogoutApi } from '@/api/admin'
 import { clearRoute } from '@/utils/remove'
-import {useWebSocket} from '@/server/useWebSocket'
+import { useWebSocket } from '@/server/useWebSocket'
 
 // 初始化 WebSocket
 const { initWebSocketListener, closeWebSocket } = useWebSocket()

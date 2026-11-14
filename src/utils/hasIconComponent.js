@@ -138,7 +138,7 @@ function isValidElementIconName(name) {
 
   if (!isValid) {
     if (isValidFormat) {
-      console.log(`图标不在白名单中: ${name}`)
+      console.log(`图标不在白名单中: ${name }`)
     } else {
       console.log(`图标格式无效: ${name}`)
     }

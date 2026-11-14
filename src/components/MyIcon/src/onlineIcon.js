@@ -11,7 +11,7 @@ export default defineComponent({
       type: String,
       default: ""
     },
-    isCollect:{
+    isCollect: {
       type: Boolean,
       default: true
     }

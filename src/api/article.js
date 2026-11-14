@@ -1,13 +1,13 @@
 import http from '@/utils/request'
 
 const API = {
-    ARTICLE_URL : '/admin/blog/article',
-    ARTICLE_BY_ID_URL : '/admin/blog/article/find',
-    ARTICLE_BY_ISTOP : '/admin/blog/article/isTop',
-    UPLOAD_COVER_URL : '/admin/upload/cover',
-    UPLOAD_CONTENT_URL : '/admin/upload/content',
-    CAROUSEL_URL : '/admin/blog/carousel',
-    CAROUSEL_BY_ARTICLE_URL : '/admin/blog/carousel/findByArticle'
+    ARTICLE_URL: '/admin/blog/article',
+    ARTICLE_BY_ID_URL: '/admin/blog/article/find',
+    ARTICLE_BY_ISTOP: '/admin/blog/article/isTop',
+    UPLOAD_COVER_URL: '/admin/upload/cover',
+    UPLOAD_CONTENT_URL: '/admin/upload/content',
+    CAROUSEL_URL: '/admin/blog/carousel',
+    CAROUSEL_BY_ARTICLE_URL: '/admin/blog/carousel/findByArticle'
 }
 
 /**
@@ -15,7 +15,7 @@ const API = {
  * @param {Object} params 文章数据
  * @returns {Promise}
  */
-export const addApi = (params) => http.post(`${API.ARTICLE_URL}`,params)
+export const addApi = (params) => http.post(`${API.ARTICLE_URL}`, params)
 
 /**
  * 删除文章
@@ -29,7 +29,7 @@ export const removeApi = (aId) => http.delete(`${API.ARTICLE_URL}/${aId}`)
  * @param {Object} params 文章数据
  * @returns {Promise}
  */
-export const modifyApi = (params) => http.put(`${API.ARTICLE_URL}`,params)
+export const modifyApi = (params) => http.put(`${API.ARTICLE_URL}`, params)
 
 /**
  * 根据 ID 查询文章
@@ -46,14 +46,14 @@ export const findApi = (articleId) => http.get(`${API.ARTICLE_BY_ID_URL}/${artic
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (pageNum,pageSize,searchData,signal) => http.get(`${API.ARTICLE_URL}/${pageNum}/${pageSize}`,{params:searchData,signal})
+export const listApi = (pageNum, pageSize, searchData, signal) => http.get(`${API.ARTICLE_URL}/${pageNum}/${pageSize}`, { params: searchData, signal })
 
 /**
  * 上传内容图片
  * @param {FormData} formData 图片表单
  * @returns {Promise}
  */
-export const uploadApi = (formData) => http.post(API.UPLOAD_CONTENT_URL,formData,{
+export const uploadApi = (formData) => http.post(API.UPLOAD_CONTENT_URL, formData, {
     timeout: 35000 // 本次内容图上传请求超时 35 秒
 })
 
@@ -63,11 +63,11 @@ export const uploadApi = (formData) => http.post(API.UPLOAD_CONTENT_URL,formData
  * @param {File} cover 封面文件
  * @returns {Promise}
  */
-export const uploadCoverApi = (articleId,cover) => {
+export const uploadCoverApi = (articleId, cover) => {
     const formData = new FormData()
     formData.append('articleId', articleId)
     formData.append('cover', cover)
-    return http.post(API.UPLOAD_COVER_URL,formData,{ timeout: 35000 }) // 封面上传超时 35 秒
+    return http.post(API.UPLOAD_COVER_URL, formData, { timeout: 35000 }) // 封面上传超时 35 秒
 }
 
 /**
@@ -76,7 +76,7 @@ export const uploadCoverApi = (articleId,cover) => {
  * @param {Number} isTop 是否置顶
  * @returns {Promise}
  */
-export const isTopApi = (id,isTop) => http.put(`${API.ARTICLE_BY_ISTOP}/${id}/${isTop}`)
+export const isTopApi = (id, isTop) => http.put(`${API.ARTICLE_BY_ISTOP}/${id}/${isTop}`)
 
 // ============================================================
 // 文章编辑页轮播设置

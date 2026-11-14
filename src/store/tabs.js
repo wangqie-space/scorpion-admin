@@ -6,15 +6,15 @@ export const useTabStore = defineStore({
   // 数据
   // ============================================================
   state: () => ({
-    tabList:[],
-    collapseStates:{}  // 搜索面板折叠偏好 { '/system/sysUser': ['search'], ... }
+    tabList: [],
+    collapseStates: {}  // 搜索面板折叠偏好 { '/system/sysUser': ['search'], ... }
   }),
 
   // ============================================================
   // 计算属性
   // ============================================================
-  getters:{
-    getTabs:(state) => state.tabList
+  getters: {
+    getTabs: (state) => state.tabList
   },
 
   // ============================================================

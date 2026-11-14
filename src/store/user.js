@@ -1,20 +1,20 @@
 import { defineStore } from "pinia"
-import {userInfoApi} from '@/api/admin'
+import { userInfoApi } from '@/api/admin'
 
 export const useUserStore = defineStore({
-    id:'user',
+    id: 'user',
 
     // ============================================================
     // 数据
     // ============================================================
-    state:()=>({
-        userMenu:[],
-        userPerm:[],
-        userInfo:{},
-        roleNames:[],
-        menuData:{
-            routers:[],
-            permissions:[]
+    state: ()=>({
+        userMenu: [],
+        userPerm: [],
+        userInfo: {},
+        roleNames: [],
+        menuData: {
+            routers: [],
+            permissions: []
         },
         hasUserInfo: false
     }),
@@ -22,20 +22,20 @@ export const useUserStore = defineStore({
     // ============================================================
     // 计算属性
     // ============================================================
-    getters:{
+    getters: {
         isSuperAdmin: (state) => state.userInfo?.isSuperAdmin || false,
     },
 
     // ============================================================
     // 方法
     // ============================================================
-    actions:{
+    actions: {
         async getUserInfo(forceRefreshMenu = false){
 
             // 已有基础信息且不强制刷新 → 仅返回菜单数据
             if (this.hasUserInfo && !forceRefreshMenu) {
                 console.log('==================== 请求菜单，懒加载用户信息 ====================')
-                return {data: this.menuData}
+                return { data: this.menuData }
             }
 
             if(forceRefreshMenu == false){
@@ -47,8 +47,8 @@ export const useUserStore = defineStore({
                 this.roleNames = res.data.roleNames
                 this.userId = res.data.userInfo.id
                 this.menuData = {
-                    routers:res.data.routers,
-                    permissions:res.data.permissions
+                    routers: res.data.routers,
+                    permissions: res.data.permissions
                 }
                     this.hasUserInfo = true // 设置标志位
                     return res

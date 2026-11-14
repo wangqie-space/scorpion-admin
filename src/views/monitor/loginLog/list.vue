@@ -70,12 +70,12 @@
         <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="username" label="用户名" min-width="110" />
         <el-table-column  label="用户类型" min-width="100" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 {{ row.type === 0 ? '后台用户':'前台用户' }}
             </template>
         </el-table-column>
         <el-table-column prop="status" label="操作状态" min-width="100" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-tag type="success" size="small" v-if="row.status === 0">{{ statusMap[row.status] || '未知状态' }}</el-tag>
                 <el-tag type="primary" size="small" v-if="row.status === 1">{{ statusMap[row.status] || '未知状态' }}</el-tag>
                 <el-tag type="danger" size="small" v-if="row.status === 2">{{ statusMap[row.status] || '未知状态' }}</el-tag>
@@ -87,7 +87,7 @@
         <el-table-column prop="browser" label="浏览器" min-width="100" show-overflow-tooltip />
         <el-table-column prop="location" label="操作地点" min-width="120" show-overflow-tooltip />
         <el-table-column label="Token" min-width="150" show-overflow-tooltip>
-            <template #default="{row}">
+            <template #default="{ row }">
                 <div style="display: flex; align-items: center; gap: 8px">
                     <span style="overflow: hidden; text-overflow: ellipsis">
                         {{ row.token ? `${row.token.substring(0, 6)}...${row.token.substring(row.token.length - 4)}` : '' }}
@@ -105,7 +105,7 @@
         </el-table-column>
         <el-table-column prop="createTime" label="操作时间" min-width="200" align="center" />
         <el-table-column label="操作" width="150" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-popconfirm :title="`你确定要删除这条数据吗`" @confirm="handleDelete(row.id)" width="250px" icon="WarnTriangleFilled">
                     <template #reference>
                         <el-button size="small" type="danger" icon="Delete" circle plain />
@@ -170,8 +170,8 @@ const statusOptions = [
 const tableData = ref([])
 
 const params = ref({
-    pageNum:1,
-    pageSize:10
+    pageNum: 1,
+    pageSize: 10
 })
 
 const total = ref(null)
@@ -214,7 +214,7 @@ const fetchLoginLogList = async() => {
     // 开启 loading 动效
     loading.value = true
     try {
-        const res = await loginLogListApi(params.value.pageNum,params.value.pageSize,queryParams.value,signal)
+        const res = await loginLogListApi(params.value.pageNum, params.value.pageSize, queryParams.value, signal)
         tableData.value = res.data.items
         total.value = res.data.total
     } catch (e) {
@@ -296,7 +296,7 @@ const handleSearch = () => {
 
 const handleReset = () => {
     params.value.pageNum = 1
-    Object.assign(searchData,{username:'',type:null,status:null,ip:'',os:'',browser:'',location:'',createTimeBegin:'',createTimeEnd:''})
+    Object.assign(searchData, { username: '', type: null, status: null, ip: '', os: '', browser: '', location: '', createTimeBegin: '', createTimeEnd: '' })
     fetchLoginLogList()
 }
 
@@ -318,7 +318,7 @@ const handleBatchDelete = async() => {
         return
     }
 
-    await ElMessageBox.confirm('你确认要进行删除么','温馨提示', {
+    await ElMessageBox.confirm('你确认要进行删除么', '温馨提示', {
         type: 'warning',
         confirmButtonText: '确认',
         cancelButtonText: '取消'

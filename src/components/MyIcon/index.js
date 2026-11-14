@@ -11,4 +11,4 @@ import IconSelect from "./src/Select.vue"
 // svg 图标
 import SvgIcon from './src/SvgIcon.vue'
 
-export {OfflineIcon,OnlineIcon,SingleIcon,IconFont,IconSelect,SvgIcon}
+export { OfflineIcon, OnlineIcon, SingleIcon, IconFont, IconSelect, SvgIcon }

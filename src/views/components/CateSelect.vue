@@ -20,7 +20,7 @@ import { ref } from 'vue'
 const defaultProps = {
   children: 'children',
   label: 'name',
-  value:'id'
+  value: 'id'
 }
 
 const modelValue = defineModel()
@@ -38,7 +38,7 @@ const render = async() => {
     /* cateData.value = res.data.map(item => {
         return {
             ...item,
-            value:item.id+''
+            value: item.id+''
 
         }
     }) */

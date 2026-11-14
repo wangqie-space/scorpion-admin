@@ -1,7 +1,7 @@
 import http from '@/utils/request'
 
 const API = {
-    CATEGORY_URL : '/admin/blog/category',
+    CATEGORY_URL: '/admin/blog/category',
 }
 
 /**
@@ -9,7 +9,7 @@ const API = {
  * @param {Object} params 分类数据
  * @returns {Promise}
  */
-export const addApi = (params) => http.post(API.CATEGORY_URL,params)
+export const addApi = (params) => http.post(API.CATEGORY_URL, params)
 
 /**
  * 删除分类
@@ -23,7 +23,7 @@ export const removeApi = (params) => http.delete(`${API.CATEGORY_URL}/${params}`
  * @param {Object} params 分类数据
  * @returns {Promise}
  */
-export const modifyApi = (params) => http.put(API.CATEGORY_URL,params)
+export const modifyApi = (params) => http.put(API.CATEGORY_URL, params)
 
 /**
  * 查询分类列表
@@ -31,4 +31,4 @@ export const modifyApi = (params) => http.put(API.CATEGORY_URL,params)
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (params,signal) => http.get(`${API.CATEGORY_URL}`,{params:{cateIds:params},signal})
+export const listApi = (params, signal) => http.get(`${API.CATEGORY_URL}`, { params: { cateIds: params }, signal })

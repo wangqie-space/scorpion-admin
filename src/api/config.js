@@ -1,7 +1,7 @@
 import http from '@/utils/request'
 
 const API = {
-    CONFIG_URL:'/admin/config'
+    CONFIG_URL: '/admin/config'
 }
 
 /**
@@ -9,7 +9,7 @@ const API = {
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const getConfigApi = (signal) => http.get(`${API.CONFIG_URL}`,{signal})
+export const getConfigApi = (signal) => http.get(`${API.CONFIG_URL}`, { signal })
 
 /**
  * 修改单个配置
@@ -24,7 +24,7 @@ export const updateConfigValueApi = (key, value) => http.put(`${API.CONFIG_URL}/
  * @param {Object} params 配置集合
  * @returns {Promise}
  */
-export const updateAllConfigApi = (params) => http.put(`${API.CONFIG_URL}/updateAll`,params)
+export const updateAllConfigApi = (params) => http.put(`${API.CONFIG_URL}/updateAll`, params)
 
 /**
  * 删除配置项

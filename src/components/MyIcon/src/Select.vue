@@ -100,7 +100,7 @@ const tabNames = tabsList.map(item => {
 // ============================================================
 // 把 inputValue.value 的值赋值给 currentActiveType.value 和 icon.value
 function setVal() {
-  if(startsWithAnyPrefix(inputValue.value,tabNames)){
+  if(startsWithAnyPrefix(inputValue.value, tabNames)){
     // 提取：号之前的字符串
     currentActiveType.value = inputValue.value.substring(
         0,

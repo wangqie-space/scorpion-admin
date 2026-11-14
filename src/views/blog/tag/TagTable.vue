@@ -23,7 +23,7 @@
       <el-table-column prop="articleCount" label="文章数量" min-width="80" align="center" />
       <!-- 操作列用固定宽度：两个 24px 圆钮 + 12px 间距 + 左右各 12px 内边距 = 84px 打底，90px 留 6px 余量 -->
       <el-table-column v-if="showPermColumn(['btn.tag.update', 'btn.tag.remove'])" label="操作" width="90" align="center">
-        <template #default="{row}">
+        <template #default="{ row }">
           <el-button size="small" type="warning" v-perm="'btn.tag.update'" @click="handleEdit(row)" icon="Edit" circle plain />
           <el-popconfirm :title="`你确定要删除${row.name}吗`" @confirm="removeRole(row.id)" width="250px" icon="WarnTriangleFilled">
             <template #reference>

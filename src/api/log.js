@@ -1,9 +1,9 @@
 import http from '@/utils/request'
 
 const API = {
-    LOGIN_LOG_URL : '/admin/msg/loginLogs',
+    LOGIN_LOG_URL: '/admin/msg/loginLogs',
 
-    OPER_LOG_URL  : '/admin/msg/operLogs',
+    OPER_LOG_URL: '/admin/msg/operLogs',
     OPER_LOG_ENUMS_URL: '/admin/msg/operLogs/enums'
 }
 
@@ -16,7 +16,7 @@ const API = {
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const loginLogListApi = (pageNum,pageSize,searchData,signal) => http.get(`${API.LOGIN_LOG_URL}/${pageNum}/${pageSize}`,{params:searchData,signal})
+export const loginLogListApi = (pageNum, pageSize, searchData, signal) => http.get(`${API.LOGIN_LOG_URL}/${pageNum}/${pageSize}`, { params: searchData, signal })
 
 /**
  * 删除登录日志
@@ -34,7 +34,7 @@ export const loginLogRemoveApi = (params) => http.delete(`${API.LOGIN_LOG_URL}/$
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const operlogListApi = (pageNum,pageSize,searchData,signal) => http.get(`${API.OPER_LOG_URL}/${pageNum}/${pageSize}`,{params:searchData,signal})
+export const operlogListApi = (pageNum, pageSize, searchData, signal) => http.get(`${API.OPER_LOG_URL}/${pageNum}/${pageSize}`, { params: searchData, signal })
 
 /**
  * 删除操作日志

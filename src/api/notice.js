@@ -8,7 +8,7 @@ import http from '@/utils/request'
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const noticeListApi = (pageNum,pageSize,searchData,signal) => http.get(`/admin/msg/notice/list/${pageNum}/${pageSize}`,{params:searchData,signal})
+export const noticeListApi = (pageNum, pageSize, searchData, signal) => http.get(`/admin/msg/notice/list/${pageNum}/${pageSize}`, { params: searchData, signal })
 
 /**
  * 新增公告

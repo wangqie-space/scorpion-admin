@@ -124,18 +124,18 @@
         <el-table-column type="selection" :selectable="selectable" width="55" align="center" />
         <el-table-column prop="title" label="标题" min-width="140" show-overflow-tooltip />
         <el-table-column label="评论类型" min-width="100" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 {{ row.type === '0' ? '文章评论':'友链评论' }}
             </template>
         </el-table-column>
         <el-table-column label="评论层级" min-width="100" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 {{ row.rootId === -1 ? '根评论':'子评论' }}
             </template>
         </el-table-column>
         <el-table-column prop="content" label="评论内容" min-width="150" show-overflow-tooltip />
         <el-table-column prop ="status" label="评论状态" min-width="100" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-button size="small" type="success" v-if="row.status === 0" plain>已通过</el-button>
                 <!-- 已驳回按来源区分：rejectSource=1 是用户在提交时被敏感词自动拦截的，其余是人工审核驳回 -->
                 <el-button size="small" type="danger" v-if="row.status === 1 && row.rejectSource === 1" plain>自动驳回</el-button>
@@ -355,8 +355,8 @@ const currentPickComment = ref(null)
 const tableData = ref([])
 
 const params = reactive({
-    pageNum:1,
-    pageSize:10
+    pageNum: 1,
+    pageSize: 10
 })
 
 const total = ref(null)
@@ -365,8 +365,8 @@ const loading = ref(false)
 
 const searchData = reactive({
     rootId: -1,
-    sortOrder:'DESC',
-    sortField:'create_time',
+    sortOrder: 'DESC',
+    sortField: 'create_time',
 
 })
 
@@ -936,10 +936,10 @@ const batchDeleteRows = async() => {
         `你选择了${rootIds.length}个根评论，你确认要删除吗？
         删除后，子评论也一律删除
         `
-        console.log('rootIds',rootIds)
+        console.log('rootIds', rootIds)
     }else title = '你确认要进行删除么'
 
-    await ElMessageBox.confirm(title,'温馨提示', {
+    await ElMessageBox.confirm(title, '温馨提示', {
       type: 'warning',
       confirmButtonText: '确认',
       cancelButtonText: '取消'
@@ -981,12 +981,12 @@ const setSortOrder = (order) => {
 }
 
 const fields = computed(() => [
-    {label:'请选择排序（默认创建时间）', value:''},
-    {label:'评论内容', value:'content'},
-    {label:'评论状态', value:'status'},
-    {label:'创建时间', value:'create_time'},
-    {label:'修改时间', value:'update_time'},
-    {label:'自定义分组', value:'group', disabled: viewMode.value != 'pick'},
+    { label: '请选择排序（默认创建时间）', value: '' },
+    { label: '评论内容', value: 'content' },
+    { label: '评论状态', value: 'status' },
+    { label: '创建时间', value: 'create_time' },
+    { label: '修改时间', value: 'update_time' },
+    { label: '自定义分组', value: 'group', disabled: viewMode.value != 'pick' },
 ])
 
 const statistics = reactive({

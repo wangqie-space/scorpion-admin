@@ -37,7 +37,7 @@
         <el-table-column prop="roleCode" label="角色编码" />
         <el-table-column prop="createTime" label="创建时间" align="center" />
         <el-table-column v-if="showPermColumn(['btn.sysRole.update', 'btn.sysRole.remove', 'btn.sysRole.assignAuth'])" label="操作" width="200" fixed="right" align="center">
-            <template #default="{row,$index}">
+            <template #default="{ row, $index }">
                 <el-button size="small" type="warning" v-perm="'btn.sysRole.update'" @click="editDialog(row)" plain>编辑</el-button>
                 <el-popconfirm :title="`你确定要删除${row.roleName}吗`" @confirm="removeRole(row.id)" width="250px" icon="WarnTriangleFilled">
                     <template #reference>
@@ -112,7 +112,7 @@
 <script setup>
 import { nextTick, ref, watch, onBeforeUnmount } from 'vue'
 import { useRenderIcon } from '@/components/MyIcon/src/hook'
-import {listApi, addApi, modifyApi, removeApi, getDetailApi} from '@/api/sysrole'
+import { listApi, addApi, modifyApi, removeApi, getDetailApi } from '@/api/sysrole'
 import { showPermColumn } from '@/utils/permissions'
 import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import { ElMessageBox } from 'element-plus'
@@ -132,8 +132,8 @@ const tableData = ref([])
 const searchData = ref({})
 // 分页相关
 const params = ref({
-    pageNum:1,
-    pageSize:5,
+    pageNum: 1,
+    pageSize: 5,
 })
 
 const total = ref(null)
@@ -155,7 +155,7 @@ const render = async(pager = 1) => {
     loading.value = true
     params.value.pageNum =  pager
     try {
-        const res = await listApi(params.value.pageNum,params.value.pageSize,searchData.value,signal)
+        const res = await listApi(params.value.pageNum, params.value.pageSize, searchData.value, signal)
         tableData.value = res.data.items
         console.log(res.data.items)
         console.log('表格数据')
@@ -253,7 +253,7 @@ const deleteSelectRows = async() => {
         msg.error('请先勾选要删除的行')
         return
     }
-    await ElMessageBox.confirm('你确认要进行删除么','温馨提示', {
+    await ElMessageBox.confirm('你确认要进行删除么', '温馨提示', {
       type: 'warning',
       confirmButtonText: '确认',
       cancelButtonText: '取消'
@@ -366,13 +366,13 @@ const editDialog = async (row) => {
 // 表单校验
 // ============================================================
     const rules = {
-        roleName : [
+        roleName: [
         { required: true, message: '请输入角色名称', trigger: 'blur' },
-        {pattern:/^\S{1,7}$/, message: '角色名必须是 1-7 位非空字符', trigger: 'blur' },
+        { pattern: /^\S{1,7}$/, message: '角色名必须是 1-7 位非空字符', trigger: 'blur' },
     ],
-        roleCode : [
+        roleCode: [
         { required: false, message: '请输入角色编码', trigger: 'blur' },
-        { pattern:/^[a-zA-Z0-9]{1,10}$/,message:'角色编码必须是 1-10 位的字母或数字',trigger:'blur'}
+        { pattern: /^[a-zA-Z0-9]{1,10}$/, message: '角色编码必须是 1-10 位的字母或数字', trigger: 'blur' }
         ],
     }
 

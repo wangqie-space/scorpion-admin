@@ -1,42 +1,42 @@
 import { defineStore } from "pinia"
 
 export const useIconStore = defineStore({
-    id:'icon',
+    id: 'icon',
 
     // ============================================================
     // 数据
     // ============================================================
-    state:()=>({
+    state: ()=>({
         // ===== iconify =====
         // 在线图标收集
-        onlineIcons:[],
+        onlineIcons: [],
         // 批量收集
-        batchIcons:[],
+        batchIcons: [],
         // 批量收集（已使用）
-        batchUsedIcons:[],
+        batchUsedIcons: [],
         // 单个图标收集
-        singleIcons:[],
+        singleIcons: [],
         // 自定义图标收集
-        customIcons:[],
+        customIcons: [],
         // 是否排除在线图标
-        isExcludeInline:false,
+        isExcludeInline: false,
         // 仅显示已使用的离线图标
-        showBatchUsedIcons:false,
+        showBatchUsedIcons: false,
 
         // ===== elementplus 图标 =====
-        elementIcons:[],
+        elementIcons: [],
 
         // ===== svg 图标 =====
-        svgIcons:[],
+        svgIcons: [],
 
         // ===== alibaba 图标 =====
-        alibabaIcons:[],
+        alibabaIcons: [],
     }),
 
     // ============================================================
     // 方法
     // ============================================================
-    actions:{
+    actions: {
         setOnlineIcons(data){
             this.onlineIcons = data
         },

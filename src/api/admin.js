@@ -6,7 +6,7 @@ import http from '@/utils/request'
  * @returns {Promise}
  */
 export const adminLoginApi = (params) =>{
-    return http.post('/admin/login',params)
+    return http.post('/admin/login', params)
 }
 
 /**
@@ -34,10 +34,10 @@ export const userUpdateInfoApi = (params) => {
     const formData = new FormData()
     for(const k in params){
         if(params[k] != null){
-        formData.append(k,params[k])
+        formData.append(k, params[k])
         }
     }
-    return http.put('/admin/updateUserDetailInfo',formData,{ timeout: 35000 }) // 资料/头像上传超时 35 秒
+    return http.put('/admin/updateUserDetailInfo', formData, { timeout: 35000 }) // 资料/头像上传超时 35 秒
 }
 
 /**
@@ -46,7 +46,7 @@ export const userUpdateInfoApi = (params) => {
  * @returns {Promise}
  */
 export const userUpdatePwdApi = (params) => {
-    return http.patch('/admin/updateUserPwd',params)
+    return http.patch('/admin/updateUserPwd', params)
 }
 
 /**

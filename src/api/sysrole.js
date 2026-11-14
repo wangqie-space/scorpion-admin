@@ -5,7 +5,7 @@ import http from '@/utils/request'
  * @param {Object} params 角色数据
  * @returns {Promise}
  */
-export const addApi = (params) => http.post('/admin/system/roles',params)
+export const addApi = (params) => http.post('/admin/system/roles', params)
 
 /**
  * 删除角色
@@ -19,7 +19,7 @@ export const removeApi  = (ids) => http.delete(`/admin/system/roles/${ids}`)
  * @param {Object} params 角色数据
  * @returns {Promise}
  */
-export const modifyApi = (params) => http.put('/admin/system/roles',params)
+export const modifyApi = (params) => http.put('/admin/system/roles', params)
 
 /**
  * 分页查询角色列表
@@ -29,7 +29,7 @@ export const modifyApi = (params) => http.put('/admin/system/roles',params)
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (pageNum,pageSize,searchData,signal) => http.get(`/admin/system/roles/${pageNum}/${pageSize}`,{params:searchData,signal})
+export const listApi = (pageNum, pageSize, searchData, signal) => http.get(`/admin/system/roles/${pageNum}/${pageSize}`, { params: searchData, signal })
 
 /**
  * 获取用户角色数据
@@ -43,7 +43,7 @@ export const allocRolesApi = (userId) => http.get(`/admin/system/roles/assign/${
  * @param {Object} userRoleData 用户角色数据
  * @returns {Promise}
  */
-export const doAllocRolesApi = (userRoleData) => http.post(`/admin/system/roles/assign`,userRoleData)
+export const doAllocRolesApi = (userRoleData) => http.post(`/admin/system/roles/assign`, userRoleData)
 
 /**
  * 获取角色详情（含用户 ID 列表）

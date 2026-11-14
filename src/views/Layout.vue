@@ -1,7 +1,7 @@
 <template>
   <div class="common-layout">
     <el-container>
-      <el-aside :style="{backgroundColor: 'var(--sidebar-bg)'}" :class="{ 'menu-theme-off': !settingStore.menuThemeColor, 'mobile-sidebar': isMobile, 'is-collapsed': userConfigStore.collapse_enabled }">
+      <el-aside :style="{ backgroundColor: 'var(--sidebar-bg)' }" :class="{ 'menu-theme-off': !settingStore.menuThemeColor, 'mobile-sidebar': isMobile, 'is-collapsed': userConfigStore.collapse_enabled }">
           <Logo></Logo>
           <el-scrollbar class=scrollbar>
         <el-menu router
@@ -88,8 +88,8 @@ import Logo from '@/components/logo/index.vue'
 import Tabs from '@/views/tabs/list.vue'
 import singleIcon from '@/components/MyIcon/src/singleIcon'
 import NoticeBell from '@/views/msg/notice/NoticeBell.vue'
-import {useUserStore} from '@/store/user'
-import {useSettingStore} from '@/setting'
+import { useUserStore } from '@/store/user'
+import { useSettingStore } from '@/setting'
 import { useUserConfigStore } from '@/store/userConfig'
 import { useConfigStore } from '@/store/config'
 import { tempMenuConfig } from '@/config/menuConfig'
@@ -141,7 +141,7 @@ const isConfigRoute = computed(() => route.path.startsWith('/config'))
 const isDestroy = ref(true)
 
 const settingStore =  useSettingStore()
-watch(()=>settingStore.refresh,()=>{
+watch(()=>settingStore.refresh, ()=>{
   isDestroy.value = false
   nextTick(()=>{
     isDestroy.value = true

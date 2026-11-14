@@ -5,7 +5,7 @@ import http from '@/utils/request'
  * @param {Object} params 菜单数据
  * @returns {Promise}
  */
-export const addApi = (params) => http.post('/admin/system/menus',params)
+export const addApi = (params) => http.post('/admin/system/menus', params)
 
 /**
  * 删除菜单
@@ -19,14 +19,14 @@ export const removeApi  = (ids) => http.delete(`/admin/system/menus/${ids}`)
  * @param {Object} params 菜单数据
  * @returns {Promise}
  */
-export const modifyApi = (params) => http.put('/admin/system/menus',params)
+export const modifyApi = (params) => http.put('/admin/system/menus', params)
 
 /**
  * 查询全部菜单
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (signal) => http.get(`/admin/system/menus`,{signal})
+export const listApi = (signal) => http.get(`/admin/system/menus`, { signal })
 
 /**
  * 修改菜单状态
@@ -34,7 +34,7 @@ export const listApi = (signal) => http.get(`/admin/system/menus`,{signal})
  * @param {Number} status 状态
  * @returns {Promise}
  */
-export const statusApi = (id,status) => http.get(`/admin/system/menus/${id}`,{params:{status}})
+export const statusApi = (id, status) => http.get(`/admin/system/menus/${id}`, { params: { status } })
 
 /**
  * 获取角色菜单数据
@@ -42,11 +42,11 @@ export const statusApi = (id,status) => http.get(`/admin/system/menus/${id}`,{pa
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const allocMenusApi = (roleId,signal) => http.get(`/admin/system/menus/assign/${roleId}`,{signal})
+export const allocMenusApi = (roleId, signal) => http.get(`/admin/system/menus/assign/${roleId}`, { signal })
 
 /**
  * 给角色分配菜单
  * @param {Object} roleMenuData 角色菜单数据
  * @returns {Promise}
  */
-export const doAllocMenusApi = (roleMenuData) => http.post(`/admin/system/menus/assign`,roleMenuData)
+export const doAllocMenusApi = (roleMenuData) => http.post(`/admin/system/menus/assign`, roleMenuData)

@@ -73,7 +73,7 @@
                   <SvgIcon v-else-if="currentActiveType === 'svg'"
                   :name="item.name" :color="item.color?item.color:''" />
                   <template v-else-if="currentActiveType ===  'alibaba'">
-                    <IconFont v-if="item.type == 'iconfont'" :icon="item.icon" :style="{color:item.color?item.color:''}" />
+                    <IconFont v-if="item.type == 'iconfont'" :icon="item.icon" :style="{ color: item.color?item.color:'' }" />
                     <IconFont v-else-if="item.type == 'uni'" :icon="item.icon" :fill="item.color?item.color:''"  uni />
                     <IconFont v-else  :icon="item.icon" :fill="item.color?item.color:''" />
                   </template>
@@ -127,7 +127,7 @@ import { useIconStore } from '@/store/icon'
 import { ref, computed, onMounted, nextTick } from 'vue'
 import { getDynamicRouteComponents, getLocalRouteComponents } from '@/utils/RouteHandler'
 import { useLoadStore } from '@/store/load'
-import { analyzeComponent, getComponentImportPath} from '@/utils/hasIconComponent'
+import { analyzeComponent, getComponentImportPath } from '@/utils/hasIconComponent'
 import { plainComData } from '@/data/plainComponent'
 import { IconFont } from '@/components/MyIcon'
 import SvgIcon from '@/components/MyIcon/src/SvgIcon.vue'
@@ -159,9 +159,9 @@ onMounted(async () => {
     const localComponents = getLocalRouteComponents(loadStore.excludeLocalComponents)
     const dynamicComponents = getDynamicRouteComponents(loadStore.excludeDynamicComponents)
 
-    const allComponents = [...plainComData,...localComponents,...dynamicComponents]
+    const allComponents = [...plainComData, ...localComponents, ...dynamicComponents]
     /* allComponents.forEach((item)=>{
-      console.log('打印每个元素的 component',item.component)
+      console.log('打印每个元素的 component', item.component)
     }) */
     // console.log('All route components:', allComponents);
 
@@ -202,7 +202,7 @@ onMounted(async () => {
             ? await route.component()
             : route.component
 
-          console.log('module',module)
+          console.log('module', module)
           preloadedComponents.value[index].component = module.default || module
           preloadedComponents.value[index].loaded = true
           preloadedComponents.value[index].hasIcon = true

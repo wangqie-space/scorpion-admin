@@ -1,13 +1,13 @@
 import { defineStore } from "pinia"
 
 export const useSettingStore = defineStore({
-    id:'setting',
-    state:()=>({
-        refresh:false,
-        menuTextColor:'rgba(19, 206, 102, 0.8)',
+    id: 'setting',
+    state: ()=>({
+        refresh: false,
+        menuTextColor: 'rgba(19, 206, 102, 0.8)',
         // 项目标题
-        title:'SCORPIONCODE',
-        isManualTo403:false,
+        title: 'SCORPIONCODE',
+        isManualTo403: false,
         /** 退出/401 时是否保留标签页（默认保留） */
         keepTabs: true,
         /** 退出标记：登录后忽略 redirect，直接进仪表盘 */
@@ -27,7 +27,7 @@ export const useSettingStore = defineStore({
         /** 登录页动态背景（图片预览 URL，空则回退 $login-bg 默认背景） */
         loginBgUrl: '',
     }),
-    actions:{
+    actions: {
         setMenuTextColor(data){
             this.menuTextColor = data
         },

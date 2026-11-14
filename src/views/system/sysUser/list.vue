@@ -86,7 +86,7 @@
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column type="index" label="序号" width="55" align="center" />
         <el-table-column label="头像" min-width="80" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-image style="width: 50px; height: 50px; border-radius: 50%" :src="handleImage(row)" :fit="'cover'" preview-teleported :preview-src-list="[handleImage(row)]" />
             </template>
         </el-table-column>
@@ -95,12 +95,12 @@
         <el-table-column prop="roleNames" label="用户角色" align="center" width="85" show-overflow-tooltip />
         <el-table-column prop="phone" label="手机"  width="130" align="center" />
         <el-table-column label="类型" min-width="80" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 {{ row.type === 0 ? '后台':'前台' }}
             </template>
         </el-table-column>
         <el-table-column prop="status" label="状态" min-width="90" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-switch v-model="row.status" size="small" :active-value="0" :inactive-value="1" @change="modifySwitch(row)" />
             </template>
         </el-table-column>
@@ -108,7 +108,7 @@
         <el-table-column prop="createTime" label="创建时间" align="center" width="185" />
         <el-table-column prop="updateTime" label="修改时间" align="center" width="185" />
         <el-table-column v-if="showPermColumn(['btn.sysUser.update', 'btn.sysUser.remove', 'btn.sysUser.assignRole'])" label="操作" width="200" align="center" fixed="right">
-            <template #default="{row,$index}">
+            <template #default="{ row, $index }">
                 <el-button size="small" type="warning" v-perm="'btn.sysUser.update'" @click="editDialog(row)" plain>编辑</el-button>
                 <el-popconfirm :title="`你确定要删除${row.username}吗`" @confirm="removeUsers(row.id)" width="250px" icon="WarnTriangleFilled">
                     <template #reference>
@@ -238,9 +238,9 @@ import SmartSelector from '@/views/components/SmartSelector.vue'
 import { useUserStore } from '@/store/user'
 import msg from '@/components/msg'
 import { dayjs } from 'element-plus'
-import {listApi, addApi, removeApi, modifyApi, statusApi, getDetailApi} from '@/api/sysuser'
+import { listApi, addApi, removeApi, modifyApi, statusApi, getDetailApi } from '@/api/sysuser'
 import { hasPerm, showPermColumn } from '@/utils/permissions'
-import {allocRolesApi, doAllocRolesApi} from '@/api/sysrole'
+import { allocRolesApi, doAllocRolesApi } from '@/api/sysrole'
 import { getAllRolesApi } from '@/api/business'
 import { loadPinyinMatch } from '@/utils/pinyinMatch'
 import { clearRoute } from '@/utils/remove'
@@ -249,7 +249,7 @@ import { useSearchCollapse } from '@/utils/useSearchCollapse'
 import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import avatar from '@/assets/images/avatar-square.png'
 
-const {auth} = getCurrentInstance()
+const { auth } = getCurrentInstance()
 
 const handleImage = (row) => {
     if(row.id === userStore.userInfo.id){
@@ -263,8 +263,8 @@ const handleImage = (row) => {
 // 数据
 // ============================================================
 const params = ref({
-    pageNum :1,
-    pageSize : 10
+    pageNum: 1,
+    pageSize: 10
 })
 
 const total = ref(null)
@@ -314,7 +314,7 @@ const render = async(pager = 1) =>{
     loading.value = true
     params.value.pageNum =  pager
     try {
-        const res =  await listApi(params.value.pageNum,params.value.pageSize,searchData.value,signal)
+        const res =  await listApi(params.value.pageNum, params.value.pageSize, searchData.value, signal)
         console.log('请求用户列表-------------------------------------------')
         console.log(res.data)
         tableData.value = res.data.items
@@ -377,7 +377,7 @@ const deleteSelectRows = async() => {
         return
     }
 
-    await ElMessageBox.confirm('你确认要进行删除么','温馨提示', {
+    await ElMessageBox.confirm('你确认要进行删除么', '温馨提示', {
       type: 'warning',
       confirmButtonText: '确认',
       cancelButtonText: '取消'
@@ -399,7 +399,7 @@ const removeUsers = async(ids) =>{
 
 // t_user_request：更改用户状态请求
 const modifySwitch = async(row) =>{
-    await statusApi(row.id,row.status)
+    await statusApi(row.id, row.status)
     row.status === 0 ? msg.primary('用户已激活'):msg.error('用户已禁用')
     render(params.value.pageNum)
 }
@@ -410,12 +410,12 @@ const modifySwitch = async(row) =>{
 const dialogVisible = ref(false)
 
 const defaultData = {
-    username:'',
-    nickname:'',
-    phone:'',
-    email:'',
-    type:"0",
-    remark:''
+    username: '',
+    nickname: '',
+    phone: '',
+    email: '',
+    type: "0",
+    remark: ''
 }
 
 const formData = ref({
@@ -482,7 +482,7 @@ const ruleFormRef = ref(null)
 const addDialog = () =>{
     dialogVisible.value = true
     title.value = '新增用户'
-    formData.value = {...defaultData}
+    formData.value = { ...defaultData }
     selectedRoleName.value = []
     selectedRoleIds.value = []
     hiddenRoleIds.value = []
@@ -585,25 +585,25 @@ const modifyUser = async() => {
 // 表单校验
 // ============================================================
 const rules = {
-    username : [
+    username: [
       { required: true, message: '请输入用户名', trigger: 'blur' },
       // 与后端 SysUser 的 ^\S{4,20}$ 保持一致，避免前端放行后被后端拒绝
       { pattern: /^\S{4,20}$/, message: '用户名必须是 4-20 位非空字符', trigger: 'blur' },
   ],
-    nickname : [
+    nickname: [
       { required: false, trigger: 'blur' },
-      { pattern:/^\S{2,15}$/,message:'昵称必须是 2-15 位的非空字符',trigger:'blur'}
+      { pattern: /^\S{2,15}$/, message: '昵称必须是 2-15 位的非空字符', trigger: 'blur' }
     ],
 
-    phone : [
+    phone: [
       { required: false, trigger: 'blur' },
       // 与后端 SysUser 的 ^(1[3-9]\d{9})?$ 保持一致（空值允许）
-      { pattern:/^(1[3-9]\d{9})?$/,message:'手机号码格式错误',trigger:'blur'}
+      { pattern: /^(1[3-9]\d{9})?$/, message: '手机号码格式错误', trigger: 'blur' }
     ],
 
-    email : [
+    email: [
       { required: false, trigger: 'blur' },
-      { pattern:/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,message:'邮箱格式错误',trigger:'blur'}
+      { pattern: /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/, message: '邮箱格式错误', trigger: 'blur' }
     ],
   }
 
@@ -676,7 +676,7 @@ const router =  useRouter()
 // t_user_request：为用户分配角色请求
 const doAllocRoles = async() => {
     let userRoleData = {
-        userId:formData.value.id,
+        userId: formData.value.id,
         roleIdList: checkedCities.value
     }
 

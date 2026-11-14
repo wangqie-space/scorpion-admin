@@ -8,7 +8,7 @@
 
 <script setup>
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
-import {useWebSocket} from '@/server/useWebSocket'
+import { useWebSocket } from '@/server/useWebSocket'
 import { onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useUserConfigStore } from '@/store/userConfig'

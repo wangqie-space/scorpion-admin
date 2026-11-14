@@ -39,7 +39,7 @@ export const createLineChart = (props = {}) => {
       trigger: 'axis',
       axisPointer: { type: 'cross' },
       backgroundColor: cssVar('--el-bg-color-overlay'),
-      textStyle:{
+      textStyle: {
         color: cssVar('--el-text-color-regular'),
         fontSize: "12px",
         fontWeight: '400'

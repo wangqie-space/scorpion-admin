@@ -22,7 +22,7 @@
         >
         <el-table-column prop="name" label="菜单名称" min-width="160" />
         <el-table-column label="图标" width="60" align="center">
-          <template #default="{row}">
+          <template #default="{ row }">
             <!-- <Icon icon="row.icon == null ? 'ep:user':row.icon" /> -->
              <el-icon><SingleIcon :icon="row.icon"></SingleIcon></el-icon>
           </template>
@@ -32,7 +32,7 @@
         <el-table-column prop="component" label="组件路径" min-width="180" show-overflow-tooltip />
         <el-table-column prop="sortValue" label="排序" width="60" align="center" />
         <el-table-column label="状态" width="80" align="center" >
-            <template #default="{row}">
+            <template #default="{ row }">
                 <!-- <el-switch v-model="row.status"  :active-value="1" :inactive-value="0" @change="modifySwitch(row)" /> -->
                  <el-button size="small" type="success" v-if="row.status === 0" plain>启用</el-button>
                  <el-button size="small" type="danger" v-else plain>禁用</el-button>
@@ -40,7 +40,7 @@
         </el-table-column>
         <el-table-column prop="createTime" label="创建时间" width="200" align="center" />
         <el-table-column label="操作" width="200" fixed="right" align="center">
-          <template #default="{row}">
+          <template #default="{ row }">
             <el-button size="small" type="primary" v-if="row.type !== 2" @click="addMenuButton(row)" v-perm="'btn.sysMenu.add'" plain>新增</el-button>
             <el-button size="small" type="warning" @click="editMenu(row)" v-perm="'btn.sysMenu.update'" plain>编辑</el-button>
             <el-popconfirm :title="`你确定要删除 ${row.name} 吗`" @confirm="removeMenu(row.id)" width="250px" icon="WarnTriangleFilled">
@@ -133,7 +133,7 @@
 
 <script setup>
 import { IconSelect } from "@/components/MyIcon"
-import {listApi, addApi, modifyApi, removeApi} from '@/api/sysmenu'
+import { listApi, addApi, modifyApi, removeApi } from '@/api/sysmenu'
 // ============================================================
 // 数据
 // ============================================================
@@ -142,7 +142,7 @@ import { isAllEmpty } from "@pureadmin/utils"
 import { nextTick, ref, watch, onBeforeUnmount } from 'vue'
 const iconRef = ref()
 const multipleTableRef = ref(null)
-import {useUserStore} from '@/store/user'
+import { useUserStore } from '@/store/user'
 import { loadMenu } from '@/router'
 import msg from '@/components/msg'
 import SmartMenuSearch from '@/views/components/SmartMenuSearch.vue'
@@ -321,7 +321,7 @@ const highlightTarget = (targetName) => {
 // ============================================================
 // t_menu_request：删除菜单请求
 const removeMenu = async(id) =>{
-    await ElMessageBox.confirm('你确认要进行删除么','温馨提示', {
+    await ElMessageBox.confirm('你确认要进行删除么', '温馨提示', {
       type: 'warning',
       confirmButtonText: '确认',
       cancelButtonText: '取消'
@@ -363,7 +363,7 @@ const formModel = ref({
     ...defaultForm
 })
 
-const AuthFields = ['Layout','ParentView','list']
+const AuthFields = ['Layout', 'ParentView', 'list']
 
 const isComponentDisabled  = ref(false)
 
@@ -374,7 +374,7 @@ const addDir = () =>{
     dialogVisible.value = true
 
     // 重置数据
-    formModel.value = {...defaultForm}
+    formModel.value = { ...defaultForm }
     formModel.value.parentId = 0
     formModel.value.parentName = ''
 
@@ -410,7 +410,7 @@ watch(
 const addMenuButton = (row) => {
     console.log(row)
     // 重置数据
-    formModel.value = {...defaultForm}
+    formModel.value = { ...defaultForm }
 
     formModel.value.parentName = row.name
     formModel.value.parentId = row.id
@@ -473,7 +473,7 @@ const editMenu = (row) =>{
     })
     console.log(row.icon)
     // baseIcon =  row.icon
-    formModel.value =  {...row}
+    formModel.value =  { ...row }
     typeDisabled.value = true
 }
 

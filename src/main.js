@@ -7,7 +7,7 @@ import App from './App.vue'
 // 导入路由
 import router from './router'
 // 导入 pinia
-import {createPinia} from 'pinia'
+import { createPinia } from 'pinia'
 // 导入持久化插件
 import persist from 'pinia-plugin-persistedstate'
 
@@ -42,14 +42,14 @@ import {
   IconFont,
   SvgIcon
   } from "./components/MyIcon"
-  app.component("OfflineIcon",OfflineIcon)
+  app.component("OfflineIcon", OfflineIcon)
   app.component("OnlineIcon", OnlineIcon)
   app.component("SingleIcon", SingleIcon)
   app.component("IconFont", IconFont)
   app.component("SvgIcon", SvgIcon)
 
 // 按钮权限指令：按 configStore.buttonPermissionMode 动态隐藏/禁用无权限按钮
-import {directiveList} from '@/directives'
+import { directiveList } from '@/directives'
 directiveList(app)
 
 // 注册图标组件

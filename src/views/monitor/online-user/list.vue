@@ -28,7 +28,7 @@
             </el-table-column>
             <el-table-column prop="username" label="用户名" min-width="120" />
             <el-table-column prop="roleName" label="用户类型" min-width="100" align="center">
-                <template #default="{row}">
+                <template #default="{ row }">
                     <el-button size="small" :type="row.role === 'admin' ? 'danger' : 'primary'" plain>
                         {{row.userId === "1" && row.role === "admin" ? '超级管理员' : row.roleName }}
                     </el-button>
@@ -40,7 +40,7 @@
             <el-table-column prop="location" label="登录地点" min-width="100" />
             <el-table-column prop="loginTime" label="登录时间" min-width="160" align="center" />
             <el-table-column v-if="showPermColumn(['btn.onlineuser.execute'])" label="操作" fixed="right" align="center">
-                <template #default="{row}">
+                <template #default="{ row }">
                     <el-popconfirm :title="`确定要强制踢出 ${row.username} 吗？`" @confirm="handleKick(row)">
                         <template #reference>
                             <el-button

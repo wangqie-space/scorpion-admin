@@ -731,7 +731,7 @@ const clearInput = () => {
 
 // 处理标签移除
 const handleTagRemove = (tag, index) => {
-  console.log("处理标签移除事件",tag)
+  console.log("处理标签移除事件", tag)
   // modelValue.value = modelValue.value.filter((_, i) => i !== index)
   modelValue.value = modelValue.value.filter(item => item !== tag)
 

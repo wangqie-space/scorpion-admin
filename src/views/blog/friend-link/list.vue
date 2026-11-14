@@ -25,14 +25,14 @@
         <el-table-column type="selection" :selectable="selectable" width="55" align="center" />
         <el-table-column prop="name" label="友链名称" min-width="80" show-overflow-tooltip />
         <el-table-column label="Logo" min-width="80" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-image style="width: 50px; height: 50px; border-radius: 50%" :src="handleImage(row)" :fit="'cover'" />
             </template>
         </el-table-column>
         <el-table-column prop="description" label="友链描述" min-width="150" show-overflow-tooltip />
         <el-table-column prop="address" label="友链地址" min-width="190" show-overflow-tooltip />
         <el-table-column label="友链状态" min-width="100" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-button size="small" type="primary" plain v-if="row.status === '0'">已通过</el-button>
                 <el-button size="small" type="danger"  plain v-if="row.status === '1'">已驳回</el-button>
                 <el-button size="small" type="warning" plain v-if="row.status === '2'">待审核</el-button>
@@ -40,7 +40,7 @@
         </el-table-column>
 
         <el-table-column v-if="showPermColumn(['btn.friendlink.update', 'btn.friendlink.remove'])" label="操作" width="150" fixed="right" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-button v-perm="'btn.friendlink.update'" @click="handleEdit(row)" size="small" type="warning" icon="Edit" circle plain ></el-button>
                 <el-popconfirm :title="`你确定要删除${row.name}吗`" @confirm="handleDelete(row.id)" width="250px" icon="WarnTriangleFilled">
                     <template #reference>
@@ -123,8 +123,8 @@ const totalCount = ref(null)
 const loading = ref(false)
 
 const pagination = reactive({
-    pageNum:1,
-    pageSize:5
+    pageNum: 1,
+    pageSize: 5
 })
 
 const searchModel = reactive({})
@@ -137,10 +137,10 @@ const ruleFormRef = ref(null)
 
 // 审核状态选项
 const statusOptions = [
-    {label:'请选择审核状态', value:''},
-    {label:'已通过', value:'0'},
-    {label:'已驳回', value:'1'},
-    {label:'待审核', value:'2'},
+    { label: '请选择审核状态', value: '' },
+    { label: '已通过', value: '0' },
+    { label: '已驳回', value: '1' },
+    { label: '待审核', value: '2' },
 ]
 
 const selectedRows = ref([])
@@ -166,7 +166,7 @@ const fetchFriendLinks = async() => {
     // 开启 loading 动效
     loading.value = true
     try {
-        const res = await friendLinkListApi(pagination.pageNum,pagination.pageSize,searchModel,signal)
+        const res = await friendLinkListApi(pagination.pageNum, pagination.pageSize, searchModel, signal)
         tableData.value = res.data.items
         totalCount.value = res.data.total
     } catch (e) {
@@ -225,7 +225,7 @@ const handleSearch = () =>{
  */
 const handleReset = () => {
     pagination.pageNum = 1
-    Object.assign(searchModel,{id:null,keyword:'',status:''})
+    Object.assign(searchModel, { id: null, keyword: '', status: '' })
     fetchFriendLinks()
 }
 
@@ -242,13 +242,13 @@ const handleAdd = async() => {
     // 等待对话框渲染完成，否则 resetFields 可能不生效
     await nextTick()
     ruleFormRef.value?.resetFields()
-    Object.assign(formModel,{
-        id:null,
-        name:'',
-        description:'',
-        logo:'',
-        address:'',
-        status:'0'
+    Object.assign(formModel, {
+        id: null,
+        name: '',
+        description: '',
+        logo: '',
+        address: '',
+        status: '0'
     })
 }
 
@@ -267,7 +267,7 @@ const handleEdit = async(row) => {
     await nextTick()
     // 重置后再回填，避免残留上一次的校验状态
     ruleFormRef.value?.resetFields()
-    Object.assign(formModel,row)
+    Object.assign(formModel, row)
 }
 
 // ============================================================
@@ -278,25 +278,25 @@ const handleEdit = async(row) => {
  * 表单校验规则
  */
 const rules = {
-    name:[
+    name: [
       { required: true, message: '请输入名字', trigger: 'blur' },
-      {pattern:/^\S{2,20}$/,message:'名字必须是 2-20 位的非空字符',trigger:'blur' },
+      { pattern: /^\S{2,20}$/, message: '名字必须是 2-20 位的非空字符', trigger: 'blur' },
     ],
-    description:[
+    description: [
         { required: true, message: '请输入描述', trigger: 'blur' },
         { pattern: /^\S{2,50}$/, message: '描述必须是 2-50 位的非空字符', trigger: 'blur' },
     ],
-    logo:[
+    logo: [
         { required: true, message: '请输入 logo 地址', trigger: 'blur' },
-        {pattern:/^(((ht|f)tps?):\/\/)?([^!@#$%^&*?.\s-]([^!@#$%^&*?.\s]{0,63}[^!@#$%^&*?.\s])?\.)+[a-z]{2,6}\/?/,
-            message:'非法网址',
+        { pattern: /^(((ht|f)tps?):\/\/)?([^!@#$%^&*?.\s-]([^!@#$%^&*?.\s]{0,63}[^!@#$%^&*?.\s])?\.)+[a-z]{2,6}\/?/,
+            message: '非法网址',
             trigger: 'blur'
         }
     ],
-    address:[
+    address: [
         { required: true, message: '请输入网站地址', trigger: 'blur' },
-        {pattern:/^(((ht|f)tps?):\/\/)?([^!@#$%^&*?.\s-]([^!@#$%^&*?.\s]{0,63}[^!@#$%^&*?.\s])?\.)+[a-z]{2,6}\/?/,
-            message:'非法网址',
+        { pattern: /^(((ht|f)tps?):\/\/)?([^!@#$%^&*?.\s-]([^!@#$%^&*?.\s]{0,63}[^!@#$%^&*?.\s])?\.)+[a-z]{2,6}\/?/,
+            message: '非法网址',
             trigger: 'blur'
         }
     ]
@@ -338,7 +338,7 @@ const handleBatchDelete = async() => {
         msg.error('请先勾选要删除的行')
         return
     }
-    await ElMessageBox.confirm('你确认要进行删除么','温馨提示', {
+    await ElMessageBox.confirm('你确认要进行删除么', '温馨提示', {
         type: 'warning',
         confirmButtonText: '确认',
         cancelButtonText: '取消'

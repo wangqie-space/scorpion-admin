@@ -1,13 +1,13 @@
 import request from '@/utils/request'
 
 const API = {
-    FILE_PAGE : '/resource/file/page',
-    FILE_UPDATE:'/resource/file',
-    FILE_DELETE:'/resource/file',
-    FILE_EXTS:'/resource/file/exts',
-    FILE_DOWNLOAD:'/resource/file/download',
-    FILE_SYNC_DELETE:'/resource/file/sync/delete',
-    FILE_UPDATE_RECORDS:'/resource/file/update/records'
+    FILE_PAGE: '/resource/file/page',
+    FILE_UPDATE: '/resource/file',
+    FILE_DELETE: '/resource/file',
+    FILE_EXTS: '/resource/file/exts',
+    FILE_DOWNLOAD: '/resource/file/download',
+    FILE_SYNC_DELETE: '/resource/file/sync/delete',
+    FILE_UPDATE_RECORDS: '/resource/file/update/records'
 }
 
 /**
@@ -18,7 +18,7 @@ const API = {
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (pageNum,pageSize,searchData,signal) => request.get(`${API.FILE_PAGE}/${pageNum}/${pageSize}`,{params:searchData,signal})
+export const listApi = (pageNum, pageSize, searchData, signal) => request.get(`${API.FILE_PAGE}/${pageNum}/${pageSize}`, { params: searchData, signal })
 
 /**
  * 查询文件扩展名选项
@@ -58,7 +58,7 @@ export const updateRecordApi = () => request.post(API.FILE_UPDATE_RECORDS)
  * @param {String} name 新文件名
  * @returns {Promise}
  */
-export const modifyApi = (id,name) => {
+export const modifyApi = (id, name) => {
     const params = new URLSearchParams()
     params.append('id', id)
     params.append('name', name)

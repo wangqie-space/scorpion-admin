@@ -175,7 +175,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted} from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { useUserStore } from '@/store/user'
 import avatar from '@/assets/images/avatar-circle.png'
 import { userInfoApi, userStatsApi, userUpdateInfoApi } from '@/api/admin'

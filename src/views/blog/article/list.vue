@@ -100,18 +100,18 @@
         <el-table-column type="index" label="序号" width="55" align="center" />
         <el-table-column prop="title" label="标题" min-width="140" show-overflow-tooltip />
         <el-table-column label="封面" width="124">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-image style="width: 100px; height: 56px; border-radius: 4px;"  :src="handleImage(row)" :fit="'cover'" preview-teleported :preview-src-list="[handleImage(row)]" />
             </template>
         </el-table-column>
         <el-table-column prop="cateName" label="分类" min-width="100" align="center" />
         <el-table-column label="置顶" min-width="90" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-switch v-model="row.isTop" size="small" active-value="1" inactive-value="0" @change="modifySwitch(row)" />
             </template>
         </el-table-column>
         <el-table-column label="状态" min-width="90" align="center">
-              <template #default="{row}">
+              <template #default="{ row }">
                  <el-button size="small" type="success" v-if="row.status === '0'" plain>已发布</el-button>
                  <el-button size="small" type="info" v-else plain>草稿</el-button>
               </template>
@@ -119,7 +119,7 @@
         <el-table-column prop="createTime" label="创建时间" width="185" align="center" />
         <el-table-column prop="updateTime" label="修改时间" width="185" align="center" />
         <el-table-column label="操作" width="270" fixed="right" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-button size="small" type="info" @click="handlePreview(row)" plain>预览</el-button>
                 <el-button size="small" type="warning" v-perm="'btn.article.update'" @click="handleEdit(row)" plain>编辑</el-button>
                 <el-popconfirm :title="`你确定要删除 ${row.title} 吗`" @confirm="handleDelete(row.id)" width="250px" icon="WarnTriangleFilled">
@@ -197,8 +197,8 @@ const searchData = ref({
 })
 
 const params = ref({
-    pageNum :1,
-    pageSize : 10
+    pageNum: 1,
+    pageSize: 10
 })
 
 const total = ref(null)
@@ -227,7 +227,7 @@ const render = async() => {
     // 开启 loading 动效
     loading.value = true
     try {
-        const res = await listApi(params.value.pageNum,params.value.pageSize,searchData.value,signal)
+        const res = await listApi(params.value.pageNum, params.value.pageSize, searchData.value, signal)
         console.log(res)
         tableData.value = res.data.items
         total.value = res.data.total
@@ -335,7 +335,7 @@ const handleDelete = async(id) => {
 // t_article_request：更改文章状态请求
 const modifySwitch = async(row) =>{
     try {
-        const res = await isTopApi(row.id,row.isTop)
+        const res = await isTopApi(row.id, row.isTop)
         // row.isTop === "1" ? msg.primary('已置顶'):msg.error('已取消置顶')
         // 根据返回的 message 显示不同的提示
         if (res.message && res.message.includes("自动取消")) {
@@ -359,10 +359,10 @@ const setSortOrder = (order) => {
 }
 
 const fields = ref([
-    {label:'请选择排序（默认置顶 + 创建时间）',value:''},
-    {label:'文章标题',value:'title'},
-    {label:'创建时间',value:'create_time'},
-    {label:'修改时间',value:'update_time'},
+    { label: '请选择排序（默认置顶 + 创建时间）', value: '' },
+    { label: '文章标题', value: 'title' },
+    { label: '创建时间', value: 'create_time' },
+    { label: '修改时间', value: 'update_time' },
 ])
 
 // 监听 timeField 变化，重新生成时间参数

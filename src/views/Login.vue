@@ -31,13 +31,13 @@
 <script setup>
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router' // 编程式导航需要引入 useRouter
-import {useTokenStore} from '@/store/token'
+import { useTokenStore } from '@/store/token'
 import { useUserStore } from '@/store/user'
 import { useSettingStore } from '@/setting'
 import msg from '@/components/msg'
-import {User, Lock} from '@element-plus/icons-vue'
-import {adminLoginApi} from '@/api/admin'
-import {getAdminCaptchaConfigApi} from '@/api/captcha'
+import { User, Lock } from '@element-plus/icons-vue'
+import { adminLoginApi } from '@/api/admin'
+import { getAdminCaptchaConfigApi } from '@/api/captcha'
 import { isCookieMode } from '@/utils/auth'
 import { PASSWORD_REGEX, PASSWORD_MESSAGE } from '@/utils/password'
 import { eventBus } from '@/utils/event-bus'
@@ -87,18 +87,18 @@ function handleMediaChange(e) {
 // ============================================================
   // 绑定表单数据
   const formModel = ref({
-    username:'',
-    password:'',
-    checkPwd:false
+    username: '',
+    password: '',
+    checkPwd: false
 })
 
   // 绑定表单校验规则
   const rules = {
-      username : [
+      username: [
         { required: true, message: '请输入用户名', trigger: 'blur' },
         { min: 4, max: 20, message: '用户名必须是 4-20 位的字符', trigger: 'blur' },
     ],
-      password : [
+      password: [
         { required: true, message: '请输入密码', trigger: 'blur' },
         { pattern: PASSWORD_REGEX, message: PASSWORD_MESSAGE, trigger: 'blur' }
       ],

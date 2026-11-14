@@ -57,7 +57,7 @@ function animateDots(dir) {
 
     if (dir === 'in') {
       dot.animate([
-        { transform: `translateX(${sx}px) scale(0) translateY(10px)`, opacity: 0 },
+        { transform: `translateX(${sx }px) scale(0) translateY(10px)`, opacity: 0 },
         { transform: 'translateX(0) scale(1.1) translateY(-3px)', opacity: 1, offset: 0.35 },
         { transform: 'translateX(0) scale(0.95) translateY(1px)', offset: 0.65 },
         { transform: 'translateX(0) scale(1) translateY(0)', opacity: 1 },

@@ -547,8 +547,8 @@ const rules = {
     articleTitle: [
         { required: true, validator: validateArticleTitle, trigger: 'blur' }
     ],
-    link:[
-        { required: true, message:'请填写外链', trigger: 'blur' }
+    link: [
+        { required: true, message: '请填写外链', trigger: 'blur' }
     ],
     img: [
         { required: true, validator: validateImg, trigger: 'change' }
@@ -949,7 +949,7 @@ const handleCarouselProgress = (event) => {
 
 // 轮播图上传完成回调
 const handleCarouselUploadComplete = (event) => {
-    const {message} = event.detail
+    const { message } = event.detail
     renderCarouselList()
     msg.primary({
         message,
@@ -958,7 +958,7 @@ const handleCarouselUploadComplete = (event) => {
 }
 
 const handleCarouselUploadFailed = (event) => {
-    const { message,businessId } = event.detail
+    const { message, businessId } = event.detail
     // 刷新列表，显示占位图或提示
     renderCarouselList()
         msg.error({

@@ -1,4 +1,4 @@
-import { h, defineComponent} from "vue"
+import { h, defineComponent } from "vue"
 import { OnlineIcon, SingleIcon, IconFont } from "../index"
 
 /**
@@ -8,7 +8,7 @@ import { OnlineIcon, SingleIcon, IconFont } from "../index"
  * @param attrs 可选 iconType 属性
  * @returns Component
  */
-export function useRenderIcon(icon,offline=true,attrs) {
+export function useRenderIcon(icon, offline=true, attrs) {
   // IconFont
   const ifReg = /^IF-/
   // typeof icon === "function" 属于 SVG

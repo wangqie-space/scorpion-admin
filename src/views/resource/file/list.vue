@@ -91,7 +91,7 @@
         </el-table-column>
         <el-table-column prop="createTime" label="创建时间" min-width="180" align="center" />
         <el-table-column label="操作" width="190" fixed="right" align="center">
-            <template #default="{row}">
+            <template #default="{ row }">
                 <el-button size="small" type="warning" v-perm="'btn.file.update'" @click="handleEdit(row)" icon="Edit" circle plain></el-button>
                 <el-popconfirm :title="`你确定要删除${row.name}吗`" @confirm="handleRemove(row.id)" width="250px"
                     icon="WarnTriangleFilled">
@@ -140,7 +140,7 @@
 
 <script setup>
 import { nextTick, onMounted, reactive, ref, onBeforeUnmount } from 'vue'
-import {extsApi, listApi, removeApi, syncDeleteApi, modifyApi, updateRecordApi, downloadApi} from '@/api/file'
+import { extsApi, listApi, removeApi, syncDeleteApi, modifyApi, updateRecordApi, downloadApi } from '@/api/file'
 import msg from '@/components/msg'
 import SmartSelector from '@/views/components/SmartSelector.vue'
 import { useTokenStore } from '@/store/token'
@@ -168,8 +168,8 @@ onMounted(()=>{
 const tableData = ref([])
 
 const params = reactive({
-    pageNum:1,
-    pageSize:10
+    pageNum: 1,
+    pageSize: 10
 })
 
 const total = ref(null)
@@ -178,10 +178,10 @@ const total = ref(null)
 const loading = ref(false)
 
 const fields = ref([
-    {label:'请选择排序',value:'',disabled: true},
-    {label:'文件名',value:'name'},
-    {label:'文件大小',value:'size'},
-    {label:'创建时间',value:'create_time'},
+    { label: '请选择排序', value: '', disabled: true },
+    { label: '文件名', value: 'name' },
+    { label: '文件大小', value: 'size' },
+    { label: '创建时间', value: 'create_time' },
 ])
 
 // 设置排序方向
@@ -209,7 +209,7 @@ const render = async() => {
     // 开启 loading 动效
     loading.value = true
     try {
-        const res = await listApi(params.pageNum,params.pageSize,searchData,signal)
+        const res = await listApi(params.pageNum, params.pageSize, searchData, signal)
         tableData.value = res.data.items
         console.log(res.data.items)
         total.value = res.data.total
@@ -228,8 +228,8 @@ onBeforeUnmount(() => listController?.abort())
 const renderExts = async() => {
     const res = await extsApi()
     exts.value =res.data.map(item => ({
-        label:item,
-        value:item
+        label: item,
+        value: item
     }))
 }
 renderExts()
@@ -263,7 +263,7 @@ const onSearch = () => {
 
 const onReset = () => {
     params.pageNum = 1
-    Object.assign(searchData,{name:'',ext:'',sortField:'create_time',sortOrder:'DESC'})
+    Object.assign(searchData, { name: '', ext: '', sortField: 'create_time', sortOrder: 'DESC' })
     render()
 }
 
@@ -326,7 +326,7 @@ const beforeUpload = (file) => {
   return true
 }
 
-const onSuccess = (res,file) => {
+const onSuccess = (res, file) => {
     // 文件存在重复上传或者大小超出限制
     if(res.code === 0){
         msg.error(res.message)
@@ -390,8 +390,8 @@ const ruleFormRef = ref()
 // 表单校验
 // ============================================================
 const rules = reactive({
-   name:[
-        {required:true,message:'请输入文件名',trigger:'blur'}
+   name: [
+        { required: true, message: '请输入文件名', trigger: 'blur' }
     ]
 })
 
@@ -415,7 +415,7 @@ const handleEdit = async(row) => {
 const handleConfirm = async() => {
     await ruleFormRef.value.validate()
     // 等接口成功再关窗提示，避免请求失败也显示“修改成功”
-    await modifyApi(formModel.id,formModel.name)
+    await modifyApi(formModel.id, formModel.name)
     dialogVisible.value = false
     msg.primary('修改成功')
     render()
@@ -445,7 +445,7 @@ const deleteSelectRows = async() => {
         msg.error('请先勾选要删除的行')
         return
     }
-	await ElMessageBox.confirm('你确认要进行删除么','温馨提示', {
+	await ElMessageBox.confirm('你确认要进行删除么', '温馨提示', {
         type: 'warning',
         confirmButtonText: '确认',
         cancelButtonText: '取消'

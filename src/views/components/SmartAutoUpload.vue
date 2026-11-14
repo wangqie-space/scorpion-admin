@@ -24,7 +24,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import {Plus} from '@element-plus/icons-vue'
+import { Plus } from '@element-plus/icons-vue'
 import { useTokenStore } from '@/store/token'
 import { isCookieMode } from '@/utils/auth'
 import msg from '@/components/msg'
@@ -66,7 +66,7 @@ const handleAction = computed(()=>{
 // 上传回调
 // ============================================================
 // 图片上传成功之后的回调
-const onSuccess = (res,uploadFile) => {
+const onSuccess = (res, uploadFile) => {
     console.log(res)
     // 用 URL 来做图片的本地预览
     imageUrl.value = URL.createObjectURL(uploadFile.raw)

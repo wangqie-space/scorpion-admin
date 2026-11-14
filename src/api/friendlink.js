@@ -16,14 +16,14 @@ export const friendLinkListApi = (pageNum, pageSize, searchData, signal) =>
  * @param {Object} params 友链数据
  * @returns {Promise}
  */
-export const friendLinkAddApi = (params) => http.post('/admin/blog/friendLink',params)
+export const friendLinkAddApi = (params) => http.post('/admin/blog/friendLink', params)
 
 /**
  * 修改友链
  * @param {Object} params 友链数据（含 id）
  * @returns {Promise}
  */
-export const friendLinkModifyApi = (params) => http.put('/admin/blog/friendLink',params)
+export const friendLinkModifyApi = (params) => http.put('/admin/blog/friendLink', params)
 
 /**
  * 删除友链

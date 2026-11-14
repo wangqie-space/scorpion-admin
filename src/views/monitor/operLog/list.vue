@@ -80,25 +80,25 @@
             <el-table-column type="index" label="序号"  width="60" align="center" />
             <el-table-column prop="username" label="操作用户" min-width="110" />
             <el-table-column  label="操作模块" min-width="110" align="center">
-                <template #default="{row}">
+                <template #default="{ row }">
                   {{ displayMode === 'label' ? row.moduleLabel : row.module }}
                 </template>
             </el-table-column>
             <el-table-column label="操作类型" min-width="100" align="center">
-                <template #default="{row}">
+                <template #default="{ row }">
                     <el-tag :type="getTagType(row.type)" size="small">
                       {{ displayMode === 'label' ? row.typeLabel : row.type  }}
                     </el-tag>
                 </template>
             </el-table-column>
             <el-table-column  label="请求方式" min-width="100" align="center">
-                <template #default="{row}">
+                <template #default="{ row }">
                   <el-tag :type="getTagType(row.reqMode)" size="small">{{ row.reqMode }}</el-tag>
                 </template>
             </el-table-column>
             <el-table-column prop="createTime" label="操作时间" min-width="180"  align="center" />
             <el-table-column width="150" label="操作" fixed="right"  align="center">
-                <template #default="{row}">
+                <template #default="{ row }">
                     <el-button size="small" type="info" @click="onDetail(row)" icon="MoreFilled" circle plain />
                     <el-popconfirm :title="`你确定要删除这条数据吗`" @confirm="removeRow(row.id)" width="250px" icon="WarnTriangleFilled">
                         <template #reference>
@@ -224,7 +224,7 @@ const render = async() => {
     // 开启 loading 动效
     loading.value = true
     try {
-        const res = await operlogListApi(params.pageNum,params.pageSize,queryParams.value,signal)
+        const res = await operlogListApi(params.pageNum, params.pageSize, queryParams.value, signal)
         tableData.value = res.data.items
         total.value = res.data.total
     } catch (e) {
@@ -287,7 +287,7 @@ const onSearch = () => {
 
 const onReset = () => {
     params.pageNum = 1
-    Object.assign(searchData,{username:'',module:'',type:'',reqMode:'',ip:'',createTimeBegin:'',createTimeEnd:''})
+    Object.assign(searchData, { username: '', module: '', type: '', reqMode: '', ip: '', createTimeBegin: '', createTimeEnd: '' })
     render()
 }
 
@@ -299,7 +299,7 @@ const formModel = reactive({})
 
 const onDetail = (row) => {
     dialogVisible.value = true
-    Object.assign(formModel,{...row})
+    Object.assign(formModel, { ...row })
 }
 
 // JSON 格式化（添加 Markdown 代码块语法）
@@ -331,7 +331,7 @@ const getTagType = (type) => {
     INSERT: 'primary',
     UPDATE: 'warning',
     DELETE: 'danger',
-    POST:'primary',
+    POST: 'primary',
     PUT: 'warning'
 
   }
@@ -362,7 +362,7 @@ const deleteSelectRows = async() => {
         msg.error('请先勾选要删除的行')
         return
     }
-	await ElMessageBox.confirm('你确认要进行删除么','温馨提示', {
+	await ElMessageBox.confirm('你确认要进行删除么', '温馨提示', {
         type: 'warning',
         confirmButtonText: '确认',
         cancelButtonText: '取消'
@@ -403,7 +403,7 @@ const disabledTypes = computed(() => {
     case 'CAROUSEL': // 轮播管理
       return ['ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'META': // 元数据管理
-      return ['INSERT', 'DELETE','ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
+      return ['INSERT', 'DELETE', 'ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'CONFIG': // 配置管理
       return ['ROLE_AUTH', 'USER_AUTH', 'BATCH_INSERT', 'BATCH_UPDATE',  'BATCH_DELETE', 'AUDIT', 'BATCH_AUDIT', 'PUSH']
     case 'NOTICE': // 公告管理

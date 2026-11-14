@@ -11,13 +11,13 @@
 const text = defineModel()
 
 defineProps({
-    placeholder:{
-        type:String,
-        required:true
+    placeholder: {
+        type: String,
+        required: true
     },
-    data:{
-        type:Array,
-        required:true
+    data: {
+        type: Array,
+        required: true
     }
 })
 </script>

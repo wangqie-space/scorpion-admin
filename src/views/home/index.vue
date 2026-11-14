@@ -223,7 +223,7 @@ import websocketManager from '@/server/websocketManager'
 // ============================================================
 const userStore = useUserStore()
 const configStore = useConfigStore()
-const dashboard = reactive({})
+const dashboard = reactive({ })
 const onlineTotal = ref(0)
 const onlineTodayCount = ref(0)
 const onlineGrowth = ref(null)

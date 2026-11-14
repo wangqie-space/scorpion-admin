@@ -1,8 +1,8 @@
-import {createRouter, createWebHistory} from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import { nextTick } from 'vue'
 import Layout from '@/views/Layout.vue'
-import {useUserStore} from '@/store/user'
-import {useTokenStore} from '@/store/token'
+import { useUserStore } from '@/store/user'
+import { useTokenStore } from '@/store/token'
 // 引入进度条
 import nprogress from 'nprogress'
 // 引入进度条样式
@@ -17,38 +17,38 @@ import { isCookieMode, hasAdminAuthFlag } from '@/utils/auth'
 
 // 路由规则
 export const routes = [
-    {path:'/login',component:() => import('@/views/Login.vue')},
-    { path:'/',redirect:'/index',name:'parentNode',
-        meta:{
-        hidden:true
+    { path: '/login', component: () => import('@/views/Login.vue') },
+    { path: '/', redirect: '/index', name: 'parentNode',
+        meta: {
+        hidden: true
         },
-    component:Layout,
-    children:[
-        {path:'/index',component:() => import('@/views/home/index.vue'),
-            meta:{
-               title:'仪表盘',
+    component: Layout,
+    children: [
+        { path: '/index', component: () => import('@/views/home/index.vue'),
+            meta: {
+               title: '仪表盘',
                icon: 'ri:dashboard-3-line'
             }
         },
-        {path:'/user/profile',component:() =>import('@/views/user/UserProfile.vue'),
-            meta:{
-                title:'基本资料',
+        { path: '/user/profile', component: () =>import('@/views/user/UserProfile.vue'),
+            meta: {
+                title: '基本资料',
                 icon: 'ri:file-user-fill'
             }
         },
-        {path:'/user/rePassword',component:() =>import('@/views/user/UserRePassword.vue'),
-            meta:{
-                title:'重置密码',
+        { path: '/user/rePassword', component: () =>import('@/views/user/UserRePassword.vue'),
+            meta: {
+                title: '重置密码',
                 icon: 'ep:lock'
             }
         },
-        {path:'/test',component:() => import('@/views/Test.vue'),
+        { path: '/test', component: () => import('@/views/Test.vue'),
             meta: {
                 title: '测试',
                 icon: 'ri:bard-line'
             }
         }
-    ]}
+    ] }
 ]
 
 const sysModules = import.meta.glob('../views/system/**/*.vue')
@@ -65,7 +65,7 @@ const taskModules = import.meta.glob('../views/task/*.vue')
 const writeModules = import.meta.glob('../views/write/*.vue')
 
 // 处理前端需要的路由规则格式
-function routesHandler(router,parentType=null){
+function routesHandler(router, parentType=null){
     return router.map(route => {
         // 处理顶层路由：为顶层路由设置 type 属性
         if(route.component === 'Layout'){
@@ -151,13 +151,13 @@ function routesHandler(router,parentType=null){
 
         // 处理 children
         if(route.children && route.children.length > 0){
-            route.children = routesHandler(route.children,route.type)
+            route.children = routesHandler(route.children, route.type)
         }
         return route
     })
 }
 
-export const loadMenu = async(loadUserInfo = true,to,from,next) => {
+export const loadMenu = async(loadUserInfo = true, to, from, next) => {
     const userStore = useUserStore()
     const configStore = useConfigStore()
     const userConfigStore = useUserConfigStore()
@@ -210,8 +210,8 @@ export const loadMenu = async(loadUserInfo = true,to,from,next) => {
 
     // 处理新路由
     const asyncRoutes = routesHandler(menuData.routers)
-    // console.log('后端返回',menuData.routers)
-    // console.log('路由数据',asyncRoutes)
+    // console.log('后端返回', menuData.routers)
+    // console.log('路由数据', asyncRoutes)
     asyncRoutes.forEach(route => {
         if (route._addToParentNode) {
             // 配置管理类菜单添加到 parentNode 下
@@ -252,7 +252,7 @@ export const loadMenu = async(loadUserInfo = true,to,from,next) => {
     if(!hasRouteByPath(to.path)){
         const menuRoutes = previousMenuRoutes || getStoredMenuRoutes()
         if (hasMenuRoute(menuRoutes, to.path)) {
-            // console.log('router.getRoutes()',router.getRoutes())
+            // console.log('router.getRoutes()', router.getRoutes())
             // console.log('用户菜单权限不足')
             return Promise.reject({
                 noMenuAccess: true,
@@ -262,11 +262,11 @@ export const loadMenu = async(loadUserInfo = true,to,from,next) => {
         // 交回守卫统一 next('/404')，这里再调 next 会触发「next 被调用两次」
         return Promise.reject({ notFound: true })
     }
-// console.log('router.getRoutes()',router.getRoutes())
+// console.log('router.getRoutes()', router.getRoutes())
 // console.log('用户菜单权限充足')
     return true
     } catch (error) {
-        console.log('error,',error)
+        console.log('error,', error)
     // 请求失败（如网络错误或 API 错误）
     return Promise.reject(error)
     }
@@ -290,7 +290,7 @@ const hasRouteByPath = (path) => {
 
 const router = createRouter({
     // t_env：router
-    history:createWebHistory(import.meta.env.VITE_ROUTER_URL), // 采用 html5 路由模式
+    history: createWebHistory(import.meta.env.VITE_ROUTER_URL), // 采用 html5 路由模式
     routes
 })
 
@@ -298,8 +298,8 @@ let count = 1
 
 function addDynamicRoutes(routerData){
     routerData.forEach(r => {
-        // router.addRoute('/',r) // 错误写法
-        router.addRoute('parentNode',r) // 此处必须填写的父路由名字（name）
+        // router.addRoute('/', r) // 错误写法
+        router.addRoute('parentNode', r) // 此处必须填写的父路由名字（name）
     })
 }
 
@@ -313,7 +313,7 @@ export const tempRoutes = Object.entries(modules).map(([filePath, component]) =>
         path: `/${fileName.toLowerCase()}`, // 路径，如：/temp1
         name: fileName, // 路由名称，如：temp1
         component: component, // 组件
-        meta: { title: `${fileName}页面`,icon: 'ri:zzz-fill' } // 可选的元信息
+        meta: { title: `${fileName}页面`, icon: 'ri:zzz-fill' } // 可选的元信息
     }
 })
 
@@ -350,7 +350,7 @@ export const cleanupTabsByCurrentRoutes = () => {
   })
 }
 
-const whiteList = ['/login','/register','/401']
+const whiteList = ['/login', '/register', '/401']
 
 // 中止导航：next(false) 后 vue-router 不触发 afterEach，进度条需手动收尾
 const abortNavigation = (next) => {
@@ -373,7 +373,7 @@ router.beforeEach((to, from, next) => {
     // console.log(to.fullPath)
     const userStore = useUserStore()
     const tokenStore = useTokenStore()
-    // console.log('userStore.userMenu.length',userStore.userMenu.length )
+    // console.log('userStore.userMenu.length', userStore.userMenu.length )
 
     if(normalizePath(to.path) === '/403' && settings.isManualTo403){
         settings.isManualTo403 = false
@@ -461,9 +461,9 @@ router.beforeEach((to, from, next) => {
     }
 
     // 已登录，无菜单 => 按需加载菜单
-    loadMenu(true,to,from,next).then(
+    loadMenu(true, to, from, next).then(
         ()=>{
-            next({...to,replace:true})
+            next({ ...to, replace: true })
             // 路由注册后，清理不在路由表中的标签页
             cleanupTabsByCurrentRoutes()
     }).catch((error) =>

@@ -16,7 +16,7 @@ export default defineComponent({
     icon: {
       default: null
     },
-    isCollect:{
+    isCollect: {
       type: Boolean,
       default: true
     }

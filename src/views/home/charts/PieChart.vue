@@ -46,7 +46,7 @@ const buildOption = () => {
       borderRadius: 8,
       padding: [8, 12],
       backgroundColor: cssVar('--el-bg-color-overlay'),
-      textStyle:{
+      textStyle: {
         color: cssVar('--el-text-color-regular'),
       },
       extraCssText: 'font-size:12px;',

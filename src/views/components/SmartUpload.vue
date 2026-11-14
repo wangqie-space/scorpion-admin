@@ -17,7 +17,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import {Plus} from '@element-plus/icons-vue'
+import { Plus } from '@element-plus/icons-vue'
 import msg from '@/components/msg'
 
 // ============================================================

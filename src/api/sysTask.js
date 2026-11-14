@@ -7,7 +7,7 @@ const commonApi = 'admin/system/task'
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (signal) => request.get(`${commonApi}/list`,{signal})
+export const listApi = (signal) => request.get(`${commonApi}/list`, { signal })
 
 /**
  * 根据 ID 查询任务

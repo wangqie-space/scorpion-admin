@@ -5,8 +5,8 @@
             <el-form-item prop="title">
                     <el-input
                     ref="titleInputRef"
-                    :style="{backgroundColor:userConfigStore.isDarkEnabled?'#000':'#fff'}"
-                    :class="{'dark-mode':userConfigStore.isDarkEnabled}"
+                    :style="{ backgroundColor: userConfigStore.isDarkEnabled?'#000':'#fff' }"
+                    :class="{ 'dark-mode': userConfigStore.isDarkEnabled }"
                     placeholder="请输入标题" v-model="blogData.title" />
             </el-form-item>
 

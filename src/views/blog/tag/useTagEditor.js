@@ -13,7 +13,7 @@ import msg from '@/components/msg'
 // ============================================================
 const dialogVisible = ref(false)
 const title = ref('')
-const formModel = ref({})
+const formModel = ref({ })
 const ruleFormRef = ref(null)
 
 const rules = {

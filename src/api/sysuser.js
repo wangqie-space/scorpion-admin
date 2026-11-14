@@ -5,7 +5,7 @@ import http from '@/utils/request'
  * @param {Object} params 用户数据
  * @returns {Promise}
  */
-export const addApi = (params) => http.post('/admin/system/users',params)
+export const addApi = (params) => http.post('/admin/system/users', params)
 
 /**
  * 删除用户
@@ -19,7 +19,7 @@ export const removeApi  = (ids) => http.delete(`/admin/system/users/${ids}`)
  * @param {Object} params 用户数据
  * @returns {Promise}
  */
-export const modifyApi = (params) => http.put('/admin/system/users',params)
+export const modifyApi = (params) => http.put('/admin/system/users', params)
 
 /**
  * 分页查询用户列表
@@ -29,8 +29,8 @@ export const modifyApi = (params) => http.put('/admin/system/users',params)
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (pageNum,pageSize,searchData,signal) => http.get(`/admin/system/users/${pageNum}/${pageSize}`,{params:searchData,signal})
-// export const listApi = (params) => http.get(`/admin/system/users/${params.pageNum}/${params.pageSize}`,{params:{roleName:params.roleName}})
+export const listApi = (pageNum, pageSize, searchData, signal) => http.get(`/admin/system/users/${pageNum}/${pageSize}`, { params: searchData, signal })
+// export const listApi = (params) => http.get(`/admin/system/users/${params.pageNum}/${params.pageSize}`, { params: { roleName: params.roleName } })
 
 /**
  * 修改用户状态
@@ -38,7 +38,7 @@ export const listApi = (pageNum,pageSize,searchData,signal) => http.get(`/admin/
  * @param {Number} status 状态
  * @returns {Promise}
  */
-export const statusApi = (id,status) => http.get(`/admin/system/users/${id}`,{params:{status}})
+export const statusApi = (id, status) => http.get(`/admin/system/users/${id}`, { params: { status } })
 
 /**
  * 获取用户详情（含角色 ID 列表）

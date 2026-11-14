@@ -1,11 +1,11 @@
 <template>
-    <div :class="{'dark-mode': userConfigStore.isDarkEnabled}" style="width: 100%;">
+    <div :class="{ 'dark-mode': userConfigStore.isDarkEnabled }" style="width: 100%;">
         <component
         :is="MarkdownPreview"
         :modelValue="modelValue"
         :height="height + 'px'" :include-level="[1, 2, 3, 4, 5, 6]" :disabled-menus="[]"
         @change="onChange"
-        :config="{mode:'markdown'}"
+        :config="{ mode: 'markdown' }"
         @upload-image="handleUploadImage"
         :key="userConfigStore.isDarkEnabled"
         />
@@ -44,14 +44,14 @@ const props = defineProps({
     }
 })
 
-const emit = defineEmits(['update:modelValue','htmlContent'])
+const emit = defineEmits(['update:modelValue', 'htmlContent'])
 
 // ============================================================
 // 方法
 // ============================================================
-const onChange = (markdownContent,htmlContent) =>{
-    emit('update:modelValue',markdownContent)
-    // emit('htmlContent',htmlContent)
+const onChange = (markdownContent, htmlContent) =>{
+    emit('update:modelValue', markdownContent)
+    // emit('htmlContent', htmlContent)
 }
 
 // 默认上传处理器（文章内容图片）
