@@ -284,7 +284,7 @@ const stringStore = useSettingStore()
 const handleToggleCollapse = async () => {
     // 调用 userConfigStore 的 toggleCollapse 方法
     // 该方法会：
-    // 1. 切换本地 isCollapse 状态（0: 折叠, 1: 展开）
+    // 1. 切换本地 isCollapse 状态（0: 折叠，1: 展开）
     // 2. 调用后端 API 更新配置
     // 3. 显示成功/失败提示
     await userConfigStore.toggleCollapse()

@@ -74,7 +74,7 @@
         <el-form-item label="任务编码" prop="taskCode">
           <el-input
             v-model="formData.taskCode"
-            placeholder="请输入任务编码，如: SYNC_COMMENT"
+            placeholder="请输入任务编码，如：SYNC_COMMENT"
             :disabled="isEditMode"
           />
           <div class="form-hint">任务编码一旦创建不可修改</div>
@@ -84,7 +84,7 @@
         <el-form-item label="任务名称" prop="taskName">
           <el-input
             v-model="formData.taskName"
-            placeholder="请输入任务名称，如: 评论同步任务"
+            placeholder="请输入任务名称，如：评论同步任务"
           />
         </el-form-item>
 
@@ -102,7 +102,7 @@
         <el-form-item label="Cron 表达式" prop="cronExpression">
           <el-input
             v-model="formData.cronExpression"
-            placeholder="请输入 Cron 表达式，如: 0 0/10 * * * ?"
+            placeholder="请输入 Cron 表达式，如：0 0/10 * * * ?"
           />
           <div class="cron-hint">
             <span class="hint-label">常用表达式：</span>

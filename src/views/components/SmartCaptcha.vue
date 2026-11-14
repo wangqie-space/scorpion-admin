@@ -92,7 +92,7 @@
                 <div v-if="backgroundLoaded" class="captcha-slider-track">
                     <div class="captcha-slider-fill" :style="{ width: fillWidth + 'px' }"></div>
                     <span class="captcha-slider-hint" :class="{ 'is-success': verified }">
-                        {{ verified ? '验证成功!' : (isDragging ? '' : '拖动滑块完成拼图') }}
+                        {{ verified ? '验证成功！' : (isDragging ? '' : '拖动滑块完成拼图') }}
                     </span>
                     <div class="captcha-slider-btn" :style="{ left: btnLeft + 'px' }" @pointerdown="onPointerDown">
                         <el-icon><Right /></el-icon>

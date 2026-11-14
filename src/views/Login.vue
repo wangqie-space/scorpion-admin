@@ -13,7 +13,7 @@
             </el-form-item>
             <div class="remember-row">
                 <el-checkbox v-model="formModel.checkPwd" @click="handleCheckbox">记住密码</el-checkbox>
-                <span v-if="showAdminHint" class="admin-hint">管理员账号：admin，密码: 123456</span>
+                <span v-if="showAdminHint" class="admin-hint">管理员账号：admin，密码：123456</span>
             </div>
             <el-form-item style="width:100%;">
                 <el-button :loading="loading" size="large" type="primary" style="width:100%;" @click.prevent="handleLogin">

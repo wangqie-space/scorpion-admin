@@ -90,7 +90,7 @@
             {{ displayField === 'id' ? `ID: ${img.id}` : '' }}
             {{ displayField === 'uuid' ? `UUID: ${img.uuid}` : '' }}
             {{ displayField === 'businessId' ? `BusinessID: ${img.targetId || '-'}` : '' }}
-            {{ displayField === 'title' ? `标题: ${img.title || '-'}` : '' }}
+            {{ displayField === 'title' ? `标题：${img.title || '-'}` : '' }}
           </span>
           <!-- 操作按钮组（悬浮显示，方便以后新增/删改） -->
           <div v-show="hoveredId === img.id" class="image-footer-actions">

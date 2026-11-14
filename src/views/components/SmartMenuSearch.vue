@@ -78,7 +78,7 @@ async function ensurePinyinMatch() {
 // Props
 // ============================================================
 const props = defineProps({
-  /** 回车行为：navigate=跳转路由, expand=展开菜单 emit('expand-menu', item) */
+  /** 回车行为：navigate=跳转路由，expand=展开菜单 emit('expand-menu', item) */
   actionMode: {
     type: String,
     default: 'navigate',

@@ -444,13 +444,13 @@ const selectedArticles = ref([])
 // 表单默认值
 const defaultForm = {
     id: null,
-    carouselType: 0,        // 0=关联文章, 1=外链
+    carouselType: 0,        // 0=关联文章，1=外链
     articleId: null,
     articleTitle: '',
     title: '',              // 轮播标题
     hasCustomTitle: false,  // 是否自定义标题
     sort: null,
-    imgOption: 0,           // 图片选项 0=使用文章封面/默认, 1=使用专用图, 2=自定义链接
+    imgOption: 0,           // 图片选项 0=使用文章封面/默认，1=使用专用图，2=自定义链接
     img: '',
     customImgLink: '',      // 自定义图片链接
     link: '',
