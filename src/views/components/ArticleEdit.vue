@@ -88,6 +88,8 @@
             :max="10"
             :debounce-delay="100"
             :min-search-length="1"
+            :allow-custom="customTagEnabled"
+            :auto-search-on-enter="!customTagEnabled"
           />
         </el-form-item>
 
@@ -256,6 +258,9 @@ const coverArticleCache = ref([]) // 缓存文章搜索结果
 
 // 标签
 const tagList = ref([])
+
+// 自定义标签开关：关闭后只能从已有标签中选择
+const customTagEnabled = computed(() => configStore.getArticleCustomTagEnabled())
 
 // 文章
 const blogData = ref({

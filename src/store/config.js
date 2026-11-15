@@ -143,7 +143,8 @@ export const useConfigStore = defineStore({
         top_limit: 3,
         carousel_limit: 3,
         tag_limit: 16,
-        save_edit: false
+        save_edit: false,
+        custom_tag_enabled: false
       },
       code_block: {
         line_number_enabled: true,
@@ -627,6 +628,13 @@ export const useConfigStore = defineStore({
       this.updateConfig('article.save_edit', !this.getValue('article.save_edit'))
     },
 
+    getArticleCustomTagEnabled() {
+      return this.getValue('article.custom_tag_enabled') === true
+    },
+    toggleArticleCustomTagEnabled() {
+      this.updateConfig('article.custom_tag_enabled', !this.getValue('article.custom_tag_enabled'))
+    },
+
     // ===== code_block =====
 
     getCodeBlockLineNumberEnabled() {
@@ -1059,6 +1067,9 @@ export const useConfigStore = defineStore({
     },
     isArticleSaveEdit() {
       return this.getValue('article.save_edit') === true
+    },
+    isArticleCustomTagEnabled() {
+      return this.getValue('article.custom_tag_enabled') === true
     },
 
     // ===== code_block (admin 组) =====

@@ -436,6 +436,15 @@ export function useConfigItems() {
           get: () => config.getValue('article.save_edit'),
           set: (v) => config.updateConfig('article.save_edit', v)
         },
+        {
+          key: 'article.custom_tag_enabled',
+          type: 'switch',
+          label: '自定义标签',
+          desc: '允许在文章编辑时输入标签表之外的标签',
+          icon: CollectionTag,
+          get: () => config.getValue('article.custom_tag_enabled'),
+          set: (v) => config.updateConfig('article.custom_tag_enabled', v)
+        },
         // ===== code_block =====
         {
           key: 'code_block.line_number_enabled',
