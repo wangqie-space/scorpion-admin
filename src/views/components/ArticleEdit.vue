@@ -203,6 +203,9 @@
         </span>
       </template>
     </el-dialog>
+
+    <!-- 规范校验：不通过时先列条目，由用户决定继续还是返回修改 -->
+    <SmartArticleLint v-model="lintVisible" :result="lintResult" @confirm="handleLintConfirm" />
   </Mask>
 </template>
 
@@ -215,6 +218,7 @@ import CateSelect from './CateSelect.vue'
 import SmartUpload from '@/views/components/SmartUpload.vue'
 import SmartAutoComplete from './SmartAutoComplete.vue'
 import ImageReference from '@/views/components/ImageReference.vue'
+import SmartArticleLint from '@/components/SmartArticleLint.vue'
 import { useUserConfigStore } from '@/store/userConfig'
 import { useArticleDraftStore } from '@/store/articleDraft'
 import { useConfigStore } from '@/store/config'
@@ -224,6 +228,7 @@ import { addApi, findApi, getCarouselByArticleApi, modifyApi, uploadCoverApi } f
 import { getTagListApi, getArticleBusinessDataApi } from '@/api/business'
 import { fileMetaListApi } from '@/api/filemeta'
 import { useEditorAutoHeight } from '@/utils/useEditorAutoHeight'
+import { lintArticle, normalizeContentTail } from '@/utils/articleLint'
 
 // ============================================================
 // 数据
@@ -304,6 +309,10 @@ const dialogTitle = ref('')
 const maskVisible = ref(false)
 // 提交中标记：双击发布/草稿时阻止重复请求
 const submitting = ref(false)
+
+// 规范校验弹窗
+const lintVisible = ref(false)
+const lintResult = ref({ errors: [], warnings: [], total: 0 })
 
 // Markdown 编辑器高度按遮罩窗口可用空间自适应（非全屏/全屏都撑满）
 const { editorHeight } = useEditorAutoHeight(maskVisible)
@@ -406,10 +415,8 @@ const openMask = () => {
   maskVisible.value = !maskVisible.value
 }
 
-const handleOpen = async () => {
-  const valid = await blogFormRef.value.validate().catch(() => false)
-  if (!valid) return
-
+/** 打开文章信息弹窗 — 规范校验通过或用户选择继续后调用 */
+const openArticleDialog = async () => {
   hasSelectedArticle.value = false
   dialogVisible.value = true
 
@@ -422,6 +429,26 @@ const handleOpen = async () => {
     console.log('对话框打开后调用 handleImage:', imageUrl)
     uploadRef.value.handleImage(imageUrl)
   }
+}
+
+const handleOpen = async () => {
+  const valid = await blogFormRef.value.validate().catch(() => false)
+  if (!valid) return
+
+  // 标题/正文不合规时先弹条目列表，不直接进文章信息弹窗
+  const result = lintArticle({ title: blogData.value.title, content: blogData.value.content })
+  if (result.total) {
+    lintResult.value = result
+    lintVisible.value = true
+    return
+  }
+  openArticleDialog()
+}
+
+/** 校验弹窗点继续 — 放行并正常打开文章信息弹窗 */
+const handleLintConfirm = () => {
+  lintVisible.value = false
+  openArticleDialog()
 }
 
 /**
@@ -590,6 +617,8 @@ const handlePublish = async (status) => {
   const data = {
     article: {
       ...blogData.value,
+      // 断行 R5：末尾恰好一个换行，落库前静默补齐
+      content: normalizeContentTail(blogData.value.content),
       ...formModel,
       cover: cover
     },
@@ -913,9 +942,9 @@ const handleImageRemoveArticle = () => {
 const handleImageInsert = (data) => {
   console.log('插入图片:', data)
 
-  // 将图片插入到 Markdown 内容中
-  const currentContent = blogData.value.content || ''
-  blogData.value.content = currentContent + '\n' + data.markdown
+  // 图片按块级元素处理，插入前留一个空行；文档开头不加
+  const head = (blogData.value.content || '').replace(/\s+$/, '')
+  blogData.value.content = head ? `${head}\n\n${data.markdown}` : data.markdown
 
   msg.primary(`图片 "${data.title || '图片'}" 已插入到内容末尾`)
 
