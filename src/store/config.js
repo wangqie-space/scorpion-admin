@@ -1,9 +1,9 @@
 // ============================================================
 // 依赖导入
 // ============================================================
-import { defineStore } from "pinia"
-import { getConfigApi, updateConfigValueApi } from "@/api/config"
-import { useIconStore } from "./icon"
+import { defineStore } from 'pinia'
+import { getConfigApi, updateConfigValueApi } from '@/api/config'
+import { useIconStore } from './icon'
 import msg from '@/components/msg'
 
 // ============================================================
@@ -19,31 +19,33 @@ const _itemMap = {}
  * @param {string} groupKey — 所属分组 key（client / admin / user）
  */
 export function registerItems(items, groupKey) {
-  for (const it of (items || [])) {
+  for (const it of items || []) {
     _itemMap[it.key] = { type: it.type, label: it.label, options: it.options, sys: it.sys, group: groupKey }
   }
 }
 
-function _item(key) { return _itemMap[key] || {} }
+function _item(key) {
+  return _itemMap[key] || {}
+}
 
 // ============================================================
 // number 型配置项的默认 min/max
 // ============================================================
 const DEFAULT_NUMBER_LIMITS = {
-  'comment.child_comment_limit':              { min: 0, max: 20 },
-  'comment.child_page_size':                  { min: 5, max: 50 },
-  'comment.parent_page_size':                 { min: 5, max: 15 },
-  'article.top_limit':                        { min: 1, max: 99 },
-  'article.carousel_limit':                   { min: 0, max: 99 },
-  'article.tag_limit':                        { min: 0, max: 99 },
-  'article_list.scroll_page_size':            { min: 5, max: 15 },
-  'article_list.pagination_page_size':        { min: 5, max: 15 },
-  'article_list.title_bone_count':            { min: 1, max: 2 },
-  'storage.data_retention_days':              { min: 0, max: 99 },
-  'storage.file_retention_days':              { min: 0, max: 99 },
-  'storage.login_log_retention_days':         { min: 0, max: 99 },
-  'storage.oper_log_retention_days':          { min: 0, max: 99 },
-  'tree.cate.parent_width':                   { min: 12, max: 200 },
+  'comment.child_comment_limit': { min: 0, max: 20 },
+  'comment.child_page_size': { min: 5, max: 50 },
+  'comment.parent_page_size': { min: 5, max: 15 },
+  'article.top_limit': { min: 1, max: 99 },
+  'article.carousel_limit': { min: 0, max: 99 },
+  'article.tag_limit': { min: 0, max: 99 },
+  'article_list.scroll_page_size': { min: 5, max: 15 },
+  'article_list.pagination_page_size': { min: 5, max: 15 },
+  'article_list.title_bone_count': { min: 1, max: 2 },
+  'storage.data_retention_days': { min: 0, max: 99 },
+  'storage.file_retention_days': { min: 0, max: 99 },
+  'storage.login_log_retention_days': { min: 0, max: 99 },
+  'storage.oper_log_retention_days': { min: 0, max: 99 },
+  'tree.cate.parent_width': { min: 12, max: 200 }
 }
 
 // ============================================================
@@ -93,21 +95,21 @@ export const useConfigStore = defineStore({
         child_comment_limit: 3,
         child_page_size: 10,
         parent_page_size: 10,
-        emoji_enabled: true,
+        emoji_enabled: true
       },
       nav: {
         friend_link_enabled: false,
-        about_enabled: false,
+        about_enabled: false
       },
       user: {
         login_enabled: true,
-        other_login_enabled: false,
+        other_login_enabled: false
       },
       profile: {
         my_feedback_enabled: false,
         my_publishes_enabled: false,
         my_comments_enabled: true,
-        my_favorites_enabled: true,
+        my_favorites_enabled: true
       },
       article_detail: {
         theme: 0,
@@ -122,17 +124,17 @@ export const useConfigStore = defineStore({
         load_mode: 'scroll',
         scroll_page_size: 10,
         pagination_page_size: 7,
-        title_bone_count: 1,
+        title_bone_count: 1
       },
       websocket: {
         enabled: true,
-        backend_enabled: false,
+        backend_enabled: false
       },
       notice: {
         enabled: false,
         sse_enabled: false,
-        dismissed_level: 'session',
-      },
+        dismissed_level: 'session'
+      }
     },
 
     // ===== admin 后台 =====
@@ -141,11 +143,11 @@ export const useConfigStore = defineStore({
         top_limit: 3,
         carousel_limit: 3,
         tag_limit: 16,
-        save_edit: false,
+        save_edit: false
       },
       code_block: {
         line_number_enabled: true,
-        scrollbar_enabled: false,
+        scrollbar_enabled: false
       },
       icon_enabled: true,
       button_permission_mode: 'hide',
@@ -157,71 +159,70 @@ export const useConfigStore = defineStore({
       tree: {
         auth: {
           line_style: 'dashed',
-          child_mode: 'fill',
+          child_mode: 'fill'
         },
         cate: {
           line_style: 'dashed',
           parent_mode: 'custom',
           parent_width: 75,
-          child_mode: 'fill',
-        },
+          child_mode: 'fill'
+        }
       },
       notification: {
         online_enabled: true,
-        comment_enabled: true,
+        comment_enabled: true
       },
       comment: {
-        reply_emoji_enabled: true,
+        reply_emoji_enabled: true
       },
       storage: {
         data_retention_days: 30,
         file_retention_days: 7,
         login_log_retention_days: 7,
-        oper_log_retention_days: 7,
+        oper_log_retention_days: 7
       },
       logo: {
         admin_dark_logo: 'neon',
         hide_image: false,
         user_light_logo: 'stroke-scan',
-        admin_light_logo: 'stroke-scan',
+        admin_light_logo: 'stroke-scan'
       },
       dashboard: {
         top_card_enabled: false,
         line_chart: {
           y_valid_field: 'all',
           priority: 'data',
-          week_offset: 12,
+          week_offset: 12
         },
         pie_chart: {
-          mode: 'category',
-        },
+          mode: 'category'
+        }
       },
       notice: {
         load_mode: 'scroll',
-        bell_position: 'top',
+        bell_position: 'top'
       },
       captcha: {
         client_enabled: true,
         admin_enabled: true,
         client_register_type: 'default',
         client_login_type: 'slider',
-        admin_login_type: 'slider',
-      },
+        admin_login_type: 'slider'
+      }
     },
 
     // ===== user_config 用户配置 =====
     user_config: {
-        collapse_enabled: false,
-        dark_enabled: false,
-        theme: 'default',
-    },
+      collapse_enabled: false,
+      dark_enabled: false,
+      theme: 'default'
+    }
   }),
 
   // ============================================================
   // 方法
   // ============================================================
   actions: {
-
     // ===== 元数据 & 工具 =====
 
     /** 判断是否为系统字段 */
@@ -406,7 +407,7 @@ export const useConfigStore = defineStore({
       if (item.type === 'switch') {
         message = value ? `${item.label}已开启` : `${item.label}已禁用`
       } else if (item.type === 'radio' || item.type === 'string') {
-        const opt = item.options?.find(o => o.value === value)
+        const opt = item.options?.find((o) => o.value === value)
         message = opt ? `${item.label}已切换为 ${opt.label}` : `${item.label}已切换`
       } else if (item.type === 'number') {
         message = `${item.label}已设为 ${value}`
@@ -442,262 +443,545 @@ export const useConfigStore = defineStore({
     // ===== 专用 getter / setter / toggle（thin wrapper） =====
 
     // -- icon_enabled --
-    getIconEnabled()               { return this.getValue('icon_enabled') === true },
-    toggleIconEnabled()            { this.updateConfig('icon_enabled', !this.getValue('icon_enabled')) },
+    getIconEnabled() {
+      return this.getValue('icon_enabled') === true
+    },
+    toggleIconEnabled() {
+      this.updateConfig('icon_enabled', !this.getValue('icon_enabled'))
+    },
 
     // -- button_permission_mode --
-    getButtonPermissionMode()      { return this.getValue('button_permission_mode') || 'hide' },
-    setButtonPermissionMode(v)     { this.updateConfig('button_permission_mode', v) },
+    getButtonPermissionMode() {
+      return this.getValue('button_permission_mode') || 'hide'
+    },
+    setButtonPermissionMode(v) {
+      this.updateConfig('button_permission_mode', v)
+    },
 
     // -- config_view_mode --
-    getConfigViewMode()            { return this.getValue('config_view_mode') || 'card' },
-    setConfigViewMode(v)           { this.updateConfig('config_view_mode', v) },
+    getConfigViewMode() {
+      return this.getValue('config_view_mode') || 'card'
+    },
+    setConfigViewMode(v) {
+      this.updateConfig('config_view_mode', v)
+    },
 
     // -- tag_view_mode --
-    getTagViewMode()               { return this.getValue('tag_view_mode') || 'card' },
-    setTagViewMode(v)              { this.updateConfig('tag_view_mode', v) },
+    getTagViewMode() {
+      return this.getValue('tag_view_mode') || 'card'
+    },
+    setTagViewMode(v) {
+      this.updateConfig('tag_view_mode', v)
+    },
 
     // ===== websocket =====
 
-    getWebsocketEnabled()          { return this.getValue('websocket.enabled') ?? true },
-    toggleWebsocketEnabled()       { this.updateConfig('websocket.enabled', !this.getValue('websocket.enabled')) },
+    getWebsocketEnabled() {
+      return this.getValue('websocket.enabled') ?? true
+    },
+    toggleWebsocketEnabled() {
+      this.updateConfig('websocket.enabled', !this.getValue('websocket.enabled'))
+    },
 
-    getWebsocketBackendEnabled()   { return this.getValue('websocket.backend_enabled') === true },
-    setWebsocketBackendEnabled(v)  { this.updateConfig('websocket.backend_enabled', v) },
+    getWebsocketBackendEnabled() {
+      return this.getValue('websocket.backend_enabled') === true
+    },
+    setWebsocketBackendEnabled(v) {
+      this.updateConfig('websocket.backend_enabled', v)
+    },
 
     // ===== notice =====
 
-    getNoticeEnabled()             { return this.getValue('notice.enabled') === true },
-    toggleNoticeEnabled()          { this.updateConfig('notice.enabled', !this.getValue('notice.enabled')) },
+    getNoticeEnabled() {
+      return this.getValue('notice.enabled') === true
+    },
+    toggleNoticeEnabled() {
+      this.updateConfig('notice.enabled', !this.getValue('notice.enabled'))
+    },
 
-    getNoticeSseEnabled()          { return this.getValue('notice.sse_enabled') === true },
-    toggleNoticeSseEnabled()       { this.updateConfig('notice.sse_enabled', !this.getValue('notice.sse_enabled')) },
+    getNoticeSseEnabled() {
+      return this.getValue('notice.sse_enabled') === true
+    },
+    toggleNoticeSseEnabled() {
+      this.updateConfig('notice.sse_enabled', !this.getValue('notice.sse_enabled'))
+    },
 
-    getNoticeDismissedLevel()      { return this.getValue('notice.dismissed_level') || 'session' },
-    setNoticeDismissedLevel(v)     { this.updateConfig('notice.dismissed_level', v) },
+    getNoticeDismissedLevel() {
+      return this.getValue('notice.dismissed_level') || 'session'
+    },
+    setNoticeDismissedLevel(v) {
+      this.updateConfig('notice.dismissed_level', v)
+    },
 
     // -- search_menu_focus --
-    getSearchMenuFocus()           { return this.getValue('search_menu_focus') === true },
-    toggleSearchMenuFocus()        { this.updateConfig('search_menu_focus', !this.getValue('search_menu_focus')) },
+    getSearchMenuFocus() {
+      return this.getValue('search_menu_focus') === true
+    },
+    toggleSearchMenuFocus() {
+      this.updateConfig('search_menu_focus', !this.getValue('search_menu_focus'))
+    },
 
     // -- theme_layout_mode --
-    getThemeLayoutMode()           { return this.getValue('theme_layout_mode') || 'float' },
-    setThemeLayoutMode(v)          { this.updateConfig('theme_layout_mode', v) },
+    getThemeLayoutMode() {
+      return this.getValue('theme_layout_mode') || 'float'
+    },
+    setThemeLayoutMode(v) {
+      this.updateConfig('theme_layout_mode', v)
+    },
 
     // -- theme_dot_shape --
-    getThemeDotShape()             { return this.getValue('theme_dot_shape') || 'circle' },
-    setThemeDotShape(v)            { this.updateConfig('theme_dot_shape', v) },
+    getThemeDotShape() {
+      return this.getValue('theme_dot_shape') || 'circle'
+    },
+    setThemeDotShape(v) {
+      this.updateConfig('theme_dot_shape', v)
+    },
 
     // -- notice.load_mode --
-    getNoticeLoadMode()            { return this.getValue('notice.load_mode') || 'scroll' },
-    setNoticeLoadMode(v)           { this.updateConfig('notice.load_mode', v) },
+    getNoticeLoadMode() {
+      return this.getValue('notice.load_mode') || 'scroll'
+    },
+    setNoticeLoadMode(v) {
+      this.updateConfig('notice.load_mode', v)
+    },
 
     // -- notice.bell_position --
-    getNoticeBellPosition()        { return this.getValue('notice.bell_position') || 'top' },
-    setNoticeBellPosition(v)       { this.updateConfig('notice.bell_position', v) },
+    getNoticeBellPosition() {
+      return this.getValue('notice.bell_position') || 'top'
+    },
+    setNoticeBellPosition(v) {
+      this.updateConfig('notice.bell_position', v)
+    },
 
     // ===== tree =====
 
-    getTreeAuthLineStyle()         { return this.getValue('tree.auth.line_style') || 'dashed' },
-    setTreeAuthLineStyle(v)        { this.updateConfig('tree.auth.line_style', v) },
+    getTreeAuthLineStyle() {
+      return this.getValue('tree.auth.line_style') || 'dashed'
+    },
+    setTreeAuthLineStyle(v) {
+      this.updateConfig('tree.auth.line_style', v)
+    },
 
-    getTreeAuthChildMode()         { return this.getValue('tree.auth.child_mode') || 'fill' },
-    setTreeAuthChildMode(v)        { this.updateConfig('tree.auth.child_mode', v) },
+    getTreeAuthChildMode() {
+      return this.getValue('tree.auth.child_mode') || 'fill'
+    },
+    setTreeAuthChildMode(v) {
+      this.updateConfig('tree.auth.child_mode', v)
+    },
 
-    getTreeCateLineStyle()         { return this.getValue('tree.cate.line_style') || 'dashed' },
-    setTreeCateLineStyle(v)        { this.updateConfig('tree.cate.line_style', v) },
+    getTreeCateLineStyle() {
+      return this.getValue('tree.cate.line_style') || 'dashed'
+    },
+    setTreeCateLineStyle(v) {
+      this.updateConfig('tree.cate.line_style', v)
+    },
 
-    getTreeCateParentMode()        { return this.getValue('tree.cate.parent_mode') || 'custom' },
-    setTreeCateParentMode(v)       { this.updateConfig('tree.cate.parent_mode', v) },
+    getTreeCateParentMode() {
+      return this.getValue('tree.cate.parent_mode') || 'custom'
+    },
+    setTreeCateParentMode(v) {
+      this.updateConfig('tree.cate.parent_mode', v)
+    },
 
-    getTreeCateParentWidth()       { return this.getValue('tree.cate.parent_width') ?? 75 },
-    setTreeCateParentWidth(v)      { this.updateConfig('tree.cate.parent_width', v) },
+    getTreeCateParentWidth() {
+      return this.getValue('tree.cate.parent_width') ?? 75
+    },
+    setTreeCateParentWidth(v) {
+      this.updateConfig('tree.cate.parent_width', v)
+    },
 
-    getTreeCateChildMode()         { return this.getValue('tree.cate.child_mode') || 'fill' },
-    setTreeCateChildMode(v)        { this.updateConfig('tree.cate.child_mode', v) },
+    getTreeCateChildMode() {
+      return this.getValue('tree.cate.child_mode') || 'fill'
+    },
+    setTreeCateChildMode(v) {
+      this.updateConfig('tree.cate.child_mode', v)
+    },
 
     // ===== article =====
 
-    getArticleTopLimit()           { return this.getValue('article.top_limit') ?? 3 },
-    setArticleTopLimit(v)          { this.updateConfig('article.top_limit', v) },
+    getArticleTopLimit() {
+      return this.getValue('article.top_limit') ?? 3
+    },
+    setArticleTopLimit(v) {
+      this.updateConfig('article.top_limit', v)
+    },
 
-    getArticleCarouselLimit()      { return this.getValue('article.carousel_limit') ?? 3 },
-    setArticleCarouselLimit(v)     { this.updateConfig('article.carousel_limit', v) },
+    getArticleCarouselLimit() {
+      return this.getValue('article.carousel_limit') ?? 3
+    },
+    setArticleCarouselLimit(v) {
+      this.updateConfig('article.carousel_limit', v)
+    },
 
-    getArticleTagLimit()           { return this.getValue('article.tag_limit') ?? 16 },
-    setArticleTagLimit(v)          { this.updateConfig('article.tag_limit', v) },
+    getArticleTagLimit() {
+      return this.getValue('article.tag_limit') ?? 16
+    },
+    setArticleTagLimit(v) {
+      this.updateConfig('article.tag_limit', v)
+    },
 
-    getArticleSaveEdit()           { return this.getValue('article.save_edit') === true },
-    toggleArticleSaveEdit()        { this.updateConfig('article.save_edit', !this.getValue('article.save_edit')) },
+    getArticleSaveEdit() {
+      return this.getValue('article.save_edit') === true
+    },
+    toggleArticleSaveEdit() {
+      this.updateConfig('article.save_edit', !this.getValue('article.save_edit'))
+    },
 
     // ===== code_block =====
 
-    getCodeBlockLineNumberEnabled()    { return this.getValue('code_block.line_number_enabled') ?? true },
-    toggleCodeBlockLineNumberEnabled() { this.updateConfig('code_block.line_number_enabled', !(this.getValue('code_block.line_number_enabled') ?? true)) },
+    getCodeBlockLineNumberEnabled() {
+      return this.getValue('code_block.line_number_enabled') ?? true
+    },
+    toggleCodeBlockLineNumberEnabled() {
+      this.updateConfig('code_block.line_number_enabled', !(this.getValue('code_block.line_number_enabled') ?? true))
+    },
 
-    getCodeBlockScrollbarEnabled()     { return this.getValue('code_block.scrollbar_enabled') ?? false },
-    toggleCodeBlockScrollbarEnabled()  { this.updateConfig('code_block.scrollbar_enabled', !(this.getValue('code_block.scrollbar_enabled') ?? false)) },
+    getCodeBlockScrollbarEnabled() {
+      return this.getValue('code_block.scrollbar_enabled') ?? false
+    },
+    toggleCodeBlockScrollbarEnabled() {
+      this.updateConfig('code_block.scrollbar_enabled', !(this.getValue('code_block.scrollbar_enabled') ?? false))
+    },
 
     // ===== comment =====
 
-    getArticleCommentEnabled()     { return this.getValue('comment.article_comment_enabled') ?? true },
-    toggleArticleCommentEnabled()  { this.updateConfig('comment.article_comment_enabled', !this.getValue('comment.article_comment_enabled')) },
+    getArticleCommentEnabled() {
+      return this.getValue('comment.article_comment_enabled') ?? true
+    },
+    toggleArticleCommentEnabled() {
+      this.updateConfig('comment.article_comment_enabled', !this.getValue('comment.article_comment_enabled'))
+    },
 
-    getFriendLinkCommentEnabled()  { return this.getValue('comment.friend_link_comment_enabled') ?? true },
-    toggleFriendLinkCommentEnabled() { this.updateConfig('comment.friend_link_comment_enabled', !this.getValue('comment.friend_link_comment_enabled')) },
+    getFriendLinkCommentEnabled() {
+      return this.getValue('comment.friend_link_comment_enabled') ?? true
+    },
+    toggleFriendLinkCommentEnabled() {
+      this.updateConfig('comment.friend_link_comment_enabled', !this.getValue('comment.friend_link_comment_enabled'))
+    },
 
-    getChildCommentLimit()         { return this.getValue('comment.child_comment_limit') ?? 3 },
-    setChildCommentLimit(v)        { this.updateConfig('comment.child_comment_limit', v) },
+    getChildCommentLimit() {
+      return this.getValue('comment.child_comment_limit') ?? 3
+    },
+    setChildCommentLimit(v) {
+      this.updateConfig('comment.child_comment_limit', v)
+    },
 
-    getChildPageSize()             { return this.getValue('comment.child_page_size') ?? 7 },
-    setChildPageSize(v)            { this.updateConfig('comment.child_page_size', v) },
+    getChildPageSize() {
+      return this.getValue('comment.child_page_size') ?? 7
+    },
+    setChildPageSize(v) {
+      this.updateConfig('comment.child_page_size', v)
+    },
 
-    getParentPageSize()            { return this.getValue('comment.parent_page_size') ?? 10 },
-    setParentPageSize(v)           { this.updateConfig('comment.parent_page_size', v) },
+    getParentPageSize() {
+      return this.getValue('comment.parent_page_size') ?? 10
+    },
+    setParentPageSize(v) {
+      this.updateConfig('comment.parent_page_size', v)
+    },
 
-    getCommentEmojiEnabled()       { return this.getValue('comment.emoji_enabled') ?? true },
-    toggleCommentEmojiEnabled()    { this.updateConfig('comment.emoji_enabled', !this.getValue('comment.emoji_enabled')) },
+    getCommentEmojiEnabled() {
+      return this.getValue('comment.emoji_enabled') ?? true
+    },
+    toggleCommentEmojiEnabled() {
+      this.updateConfig('comment.emoji_enabled', !this.getValue('comment.emoji_enabled'))
+    },
 
     // ===== nav =====
 
-    getFriendLinkEnabled()         { return this.getValue('nav.friend_link_enabled') === true },
-    toggleFriendLinkEnabled()      { this.updateConfig('nav.friend_link_enabled', !this.getValue('nav.friend_link_enabled')) },
+    getFriendLinkEnabled() {
+      return this.getValue('nav.friend_link_enabled') === true
+    },
+    toggleFriendLinkEnabled() {
+      this.updateConfig('nav.friend_link_enabled', !this.getValue('nav.friend_link_enabled'))
+    },
 
-    getAboutEnabled()              { return this.getValue('nav.about_enabled') === true },
-    toggleAboutEnabled()           { this.updateConfig('nav.about_enabled', !this.getValue('nav.about_enabled')) },
+    getAboutEnabled() {
+      return this.getValue('nav.about_enabled') === true
+    },
+    toggleAboutEnabled() {
+      this.updateConfig('nav.about_enabled', !this.getValue('nav.about_enabled'))
+    },
 
     // ===== user（前台认证） =====
 
-    getUserLoginEnabled()          { return this.getValue('user.login_enabled') === true },
-    toggleUserLoginEnabled()       { this.updateConfig('user.login_enabled', !this.getValue('user.login_enabled')) },
+    getUserLoginEnabled() {
+      return this.getValue('user.login_enabled') === true
+    },
+    toggleUserLoginEnabled() {
+      this.updateConfig('user.login_enabled', !this.getValue('user.login_enabled'))
+    },
 
-    getUserOtherLoginEnabled()     { return this.getValue('user.other_login_enabled') === true },
-    toggleUserOtherLoginEnabled()  { this.updateConfig('user.other_login_enabled', !this.getValue('user.other_login_enabled')) },
+    getUserOtherLoginEnabled() {
+      return this.getValue('user.other_login_enabled') === true
+    },
+    toggleUserOtherLoginEnabled() {
+      this.updateConfig('user.other_login_enabled', !this.getValue('user.other_login_enabled'))
+    },
 
     // ===== profile =====
 
-    getMyFeedbackEnabled()         { return this.getValue('profile.my_feedback_enabled') ?? true },
-    toggleMyFeedbackEnabled()      { this.updateConfig('profile.my_feedback_enabled', !this.getValue('profile.my_feedback_enabled')) },
+    getMyFeedbackEnabled() {
+      return this.getValue('profile.my_feedback_enabled') ?? true
+    },
+    toggleMyFeedbackEnabled() {
+      this.updateConfig('profile.my_feedback_enabled', !this.getValue('profile.my_feedback_enabled'))
+    },
 
-    getMyPublishesEnabled()        { return this.getValue('profile.my_publishes_enabled') ?? true },
-    toggleMyPublishesEnabled()     { this.updateConfig('profile.my_publishes_enabled', !this.getValue('profile.my_publishes_enabled')) },
+    getMyPublishesEnabled() {
+      return this.getValue('profile.my_publishes_enabled') ?? true
+    },
+    toggleMyPublishesEnabled() {
+      this.updateConfig('profile.my_publishes_enabled', !this.getValue('profile.my_publishes_enabled'))
+    },
 
-    getMyCommentsEnabled()         { return this.getValue('profile.my_comments_enabled') ?? true },
-    toggleMyCommentsEnabled()      { this.updateConfig('profile.my_comments_enabled', !this.getValue('profile.my_comments_enabled')) },
+    getMyCommentsEnabled() {
+      return this.getValue('profile.my_comments_enabled') ?? true
+    },
+    toggleMyCommentsEnabled() {
+      this.updateConfig('profile.my_comments_enabled', !this.getValue('profile.my_comments_enabled'))
+    },
 
-    getMyFavoritesEnabled()        { return this.getValue('profile.my_favorites_enabled') ?? true },
-    toggleMyFavoritesEnabled()     { this.updateConfig('profile.my_favorites_enabled', !this.getValue('profile.my_favorites_enabled')) },
+    getMyFavoritesEnabled() {
+      return this.getValue('profile.my_favorites_enabled') ?? true
+    },
+    toggleMyFavoritesEnabled() {
+      this.updateConfig('profile.my_favorites_enabled', !this.getValue('profile.my_favorites_enabled'))
+    },
 
     // ===== article_detail =====
 
-    getArticleTheme()              { return this.getValue('article_detail.theme') },
-    setArticleTheme(v)             { this.updateConfig('article_detail.theme', v) },
+    getArticleTheme() {
+      return this.getValue('article_detail.theme')
+    },
+    setArticleTheme(v) {
+      this.updateConfig('article_detail.theme', v)
+    },
 
-    getAnchorEnabled()             { return this.getValue('article_detail.anchor_enabled') ?? true },
-    toggleAnchorEnabled()          { this.updateConfig('article_detail.anchor_enabled', !this.getValue('article_detail.anchor_enabled')) },
+    getAnchorEnabled() {
+      return this.getValue('article_detail.anchor_enabled') ?? true
+    },
+    toggleAnchorEnabled() {
+      this.updateConfig('article_detail.anchor_enabled', !this.getValue('article_detail.anchor_enabled'))
+    },
 
-    getFavoriteCountEnabled()      { return this.getValue('article_detail.favorite_count_enabled') ?? true },
-    toggleFavoriteCountEnabled()   { this.updateConfig('article_detail.favorite_count_enabled', !this.getValue('article_detail.favorite_count_enabled')) },
+    getFavoriteCountEnabled() {
+      return this.getValue('article_detail.favorite_count_enabled') ?? true
+    },
+    toggleFavoriteCountEnabled() {
+      this.updateConfig(
+        'article_detail.favorite_count_enabled',
+        !this.getValue('article_detail.favorite_count_enabled')
+      )
+    },
 
-    getTocPosition()               { return this.getValue('article_detail.toc_position') || 'outer'},
-    setTocPosition(v)              { this.updateConfig('article_detail.toc_position', v) },
+    getTocPosition() {
+      return this.getValue('article_detail.toc_position') || 'outer'
+    },
+    setTocPosition(v) {
+      this.updateConfig('article_detail.toc_position', v)
+    },
 
     // ===== article_list =====
 
-    getListViewEnabled()           { return this.getValue('article_list.view_enabled') ?? true },
-    toggleListViewEnabled()        { this.updateConfig('article_list.view_enabled', !this.getValue('article_list.view_enabled')) },
+    getListViewEnabled() {
+      return this.getValue('article_list.view_enabled') ?? true
+    },
+    toggleListViewEnabled() {
+      this.updateConfig('article_list.view_enabled', !this.getValue('article_list.view_enabled'))
+    },
 
-    getListFavoriteEnabled()       { return this.getValue('article_list.favorite_enabled') ?? true },
-    toggleListFavoriteEnabled()    { this.updateConfig('article_list.favorite_enabled', !this.getValue('article_list.favorite_enabled')) },
+    getListFavoriteEnabled() {
+      return this.getValue('article_list.favorite_enabled') ?? true
+    },
+    toggleListFavoriteEnabled() {
+      this.updateConfig('article_list.favorite_enabled', !this.getValue('article_list.favorite_enabled'))
+    },
 
-    getListCommentEnabled()        { return this.getValue('article_list.comment_enabled') ?? true },
-    toggleListCommentEnabled()     { this.updateConfig('article_list.comment_enabled', !this.getValue('article_list.comment_enabled')) },
+    getListCommentEnabled() {
+      return this.getValue('article_list.comment_enabled') ?? true
+    },
+    toggleListCommentEnabled() {
+      this.updateConfig('article_list.comment_enabled', !this.getValue('article_list.comment_enabled'))
+    },
 
-    getListLoadMode()              { return this.getValue('article_list.load_mode') },
-    setListLoadMode(v)             { this.updateConfig('article_list.load_mode', v) },
+    getListLoadMode() {
+      return this.getValue('article_list.load_mode')
+    },
+    setListLoadMode(v) {
+      this.updateConfig('article_list.load_mode', v)
+    },
 
-    getListScrollPageSize()        { return this.getValue('article_list.scroll_page_size') ?? 10 },
-    setListScrollPageSize(v)       { this.updateConfig('article_list.scroll_page_size', v) },
+    getListScrollPageSize() {
+      return this.getValue('article_list.scroll_page_size') ?? 10
+    },
+    setListScrollPageSize(v) {
+      this.updateConfig('article_list.scroll_page_size', v)
+    },
 
-    getListPaginationPageSize()    { return this.getValue('article_list.pagination_page_size') ?? 7 },
-    setListPaginationPageSize(v)   { this.updateConfig('article_list.pagination_page_size', v) },
+    getListPaginationPageSize() {
+      return this.getValue('article_list.pagination_page_size') ?? 7
+    },
+    setListPaginationPageSize(v) {
+      this.updateConfig('article_list.pagination_page_size', v)
+    },
 
-    getListTitleBoneCount()        { return this.getValue('article_list.title_bone_count') ?? 1 },
-    setListTitleBoneCount(v)       { this.updateConfig('article_list.title_bone_count', v) },
+    getListTitleBoneCount() {
+      return this.getValue('article_list.title_bone_count') ?? 1
+    },
+    setListTitleBoneCount(v) {
+      this.updateConfig('article_list.title_bone_count', v)
+    },
 
     // ===== notification =====
 
-    getNotificationOnlineEnabled()    { return this.getValue('notification.online_enabled') ?? true },
-    toggleNotificationOnlineEnabled() { this.updateConfig('notification.online_enabled', !this.getValue('notification.online_enabled')) },
+    getNotificationOnlineEnabled() {
+      return this.getValue('notification.online_enabled') ?? true
+    },
+    toggleNotificationOnlineEnabled() {
+      this.updateConfig('notification.online_enabled', !this.getValue('notification.online_enabled'))
+    },
 
-    getNotificationCommentEnabled()   { return this.getValue('notification.comment_enabled') ?? true },
-    toggleNotificationCommentEnabled(){ this.updateConfig('notification.comment_enabled', !this.getValue('notification.comment_enabled')) },
+    getNotificationCommentEnabled() {
+      return this.getValue('notification.comment_enabled') ?? true
+    },
+    toggleNotificationCommentEnabled() {
+      this.updateConfig('notification.comment_enabled', !this.getValue('notification.comment_enabled'))
+    },
 
     // ===== comment（admin 组） =====
 
-    getCommentReplyEmojiEnabled()          { return this.getValue('comment.reply_emoji_enabled') ?? true },
-    toggleCommentReplyEmojiEnabled()       { this.updateConfig('comment.reply_emoji_enabled', !this.getValue('comment.reply_emoji_enabled')) },
+    getCommentReplyEmojiEnabled() {
+      return this.getValue('comment.reply_emoji_enabled') ?? true
+    },
+    toggleCommentReplyEmojiEnabled() {
+      this.updateConfig('comment.reply_emoji_enabled', !this.getValue('comment.reply_emoji_enabled'))
+    },
 
     // ===== user_config =====
 
-    getUserCollapseEnabled()       { return this.getValue('collapse_enabled') ?? true },
-    toggleUserCollapseEnabled()    { this.updateConfig('collapse_enabled', !this.getValue('collapse_enabled')) },
+    getUserCollapseEnabled() {
+      return this.getValue('collapse_enabled') ?? true
+    },
+    toggleUserCollapseEnabled() {
+      this.updateConfig('collapse_enabled', !this.getValue('collapse_enabled'))
+    },
 
-    getUserDarkEnabled()           { return this.getValue('dark_enabled') ?? true },
-    toggleUserDarkEnabled()        { this.updateConfig('dark_enabled', !this.getValue('dark_enabled')) },
+    getUserDarkEnabled() {
+      return this.getValue('dark_enabled') ?? true
+    },
+    toggleUserDarkEnabled() {
+      this.updateConfig('dark_enabled', !this.getValue('dark_enabled'))
+    },
 
-    getUserConfigTheme()           { return this.getValue('theme') || 'default' },
-    setUserConfigTheme(v)          { this.updateConfig('theme', v) },
+    getUserConfigTheme() {
+      return this.getValue('theme') || 'default'
+    },
+    setUserConfigTheme(v) {
+      this.updateConfig('theme', v)
+    },
 
     // ===== storage =====
 
-    getStorageDataRetentionDays()  { return this.getValue('storage.data_retention_days') ?? 30 },
-    setStorageDataRetentionDays(v) { this.updateConfig('storage.data_retention_days', v) },
+    getStorageDataRetentionDays() {
+      return this.getValue('storage.data_retention_days') ?? 30
+    },
+    setStorageDataRetentionDays(v) {
+      this.updateConfig('storage.data_retention_days', v)
+    },
 
-    getStorageFileRetentionDays()  { return this.getValue('storage.file_retention_days') ?? 7 },
-    setStorageFileRetentionDays(v) { this.updateConfig('storage.file_retention_days', v) },
+    getStorageFileRetentionDays() {
+      return this.getValue('storage.file_retention_days') ?? 7
+    },
+    setStorageFileRetentionDays(v) {
+      this.updateConfig('storage.file_retention_days', v)
+    },
 
-    getStorageLoginLogRetentionDays()  { return this.getValue('storage.login_log_retention_days') ?? 7 },
-    setStorageLoginLogRetentionDays(v) { this.updateConfig('storage.login_log_retention_days', v) },
+    getStorageLoginLogRetentionDays() {
+      return this.getValue('storage.login_log_retention_days') ?? 7
+    },
+    setStorageLoginLogRetentionDays(v) {
+      this.updateConfig('storage.login_log_retention_days', v)
+    },
 
-    getStorageOperLogRetentionDays()   { return this.getValue('storage.oper_log_retention_days') ?? 7 },
-    setStorageOperLogRetentionDays(v)  { this.updateConfig('storage.oper_log_retention_days', v) },
+    getStorageOperLogRetentionDays() {
+      return this.getValue('storage.oper_log_retention_days') ?? 7
+    },
+    setStorageOperLogRetentionDays(v) {
+      this.updateConfig('storage.oper_log_retention_days', v)
+    },
 
     // ===== logo =====
 
-    getAdminDarkLogo()             { return this.getValue('logo.admin_dark_logo') || 'neon' },
-    setAdminDarkLogo(v, silent = false) { this.updateConfig('logo.admin_dark_logo', v, silent) },
+    getAdminDarkLogo() {
+      return this.getValue('logo.admin_dark_logo') || 'neon'
+    },
+    setAdminDarkLogo(v, silent = false) {
+      this.updateConfig('logo.admin_dark_logo', v, silent)
+    },
 
-    getLogoHideImage()             { return this.getValue('logo.hide_image') === true },
-    toggleLogoHideImage()          { this.updateConfig('logo.hide_image', !this.getValue('logo.hide_image')) },
+    getLogoHideImage() {
+      return this.getValue('logo.hide_image') === true
+    },
+    toggleLogoHideImage() {
+      this.updateConfig('logo.hide_image', !this.getValue('logo.hide_image'))
+    },
 
-    getUserLightLogo()             { return this.getValue('logo.user_light_logo') || 'stroke-scan' },
-    setUserLightLogo(v)            { this.updateConfig('logo.user_light_logo', v) },
+    getUserLightLogo() {
+      return this.getValue('logo.user_light_logo') || 'stroke-scan'
+    },
+    setUserLightLogo(v) {
+      this.updateConfig('logo.user_light_logo', v)
+    },
 
-    getAdminLightLogo()            { return this.getValue('logo.admin_light_logo') || 'stroke-scan' },
-    setAdminLightLogo(v)           { this.updateConfig('logo.admin_light_logo', v) },
+    getAdminLightLogo() {
+      return this.getValue('logo.admin_light_logo') || 'stroke-scan'
+    },
+    setAdminLightLogo(v) {
+      this.updateConfig('logo.admin_light_logo', v)
+    },
 
     // ===== dashboard.line_chart =====
 
-    getDashboardLineChartYValidField()  { return this.getValue('dashboard.line_chart.y_valid_field') },
-    setDashboardLineChartYValidField(v) { this.updateConfig('dashboard.line_chart.y_valid_field', v) },
+    getDashboardLineChartYValidField() {
+      return this.getValue('dashboard.line_chart.y_valid_field')
+    },
+    setDashboardLineChartYValidField(v) {
+      this.updateConfig('dashboard.line_chart.y_valid_field', v)
+    },
 
-    getDashboardLineChartPriority()     { return this.getValue('dashboard.line_chart.priority') },
-    setDashboardLineChartPriority(v)    { this.updateConfig('dashboard.line_chart.priority', v) },
+    getDashboardLineChartPriority() {
+      return this.getValue('dashboard.line_chart.priority')
+    },
+    setDashboardLineChartPriority(v) {
+      this.updateConfig('dashboard.line_chart.priority', v)
+    },
 
-    getDashboardLineChartWeekOffset()   { return this.getValue('dashboard.line_chart.week_offset') },
-    setDashboardLineChartWeekOffset(v)  { this.updateConfig('dashboard.line_chart.week_offset', v) },
+    getDashboardLineChartWeekOffset() {
+      return this.getValue('dashboard.line_chart.week_offset')
+    },
+    setDashboardLineChartWeekOffset(v) {
+      this.updateConfig('dashboard.line_chart.week_offset', v)
+    },
 
     // ===== dashboard =====
 
-    getDashboardTopCardEnabled()   { return this.getValue('dashboard.top_card_enabled') === true },
-    toggleDashboardTopCardEnabled(){ this.updateConfig('dashboard.top_card_enabled', !this.getValue('dashboard.top_card_enabled')) },
+    getDashboardTopCardEnabled() {
+      return this.getValue('dashboard.top_card_enabled') === true
+    },
+    toggleDashboardTopCardEnabled() {
+      this.updateConfig('dashboard.top_card_enabled', !this.getValue('dashboard.top_card_enabled'))
+    },
 
     // ===== dashboard.pie_chart =====
 
-    getDashboardPieChartMode()     { return this.getValue('dashboard.pie_chart.mode') || 'category' },
+    getDashboardPieChartMode() {
+      return this.getValue('dashboard.pie_chart.mode') || 'category'
+    },
     // 仪表盘下拉切换只重绘图表，静默更新；配置页改才弹提示
-    setDashboardPieChartMode(v, silent = false) { this.updateConfig('dashboard.pie_chart.mode', v, silent) },
+    setDashboardPieChartMode(v, silent = false) {
+      this.updateConfig('dashboard.pie_chart.mode', v, silent)
+    }
   },
 
   // ============================================================
@@ -705,94 +989,215 @@ export const useConfigStore = defineStore({
   // ============================================================
   getters: {
     // ===== 顶层（admin 组） =====
-    buttonPermissionMode()    { return this.getValue('button_permission_mode') || 'hide' },
-    configViewMode()          { return this.getValue('config_view_mode') || 'card' },
-    tagViewMode()             { return this.getValue('tag_view_mode') || 'card' },
-    isWebsocketEnabled()        { return this.getValue('websocket.enabled') === true },
-    isWebsocketBackendEnabled() { return this.getValue('websocket.backend_enabled') === true },
-    isNoticeEnabled()         { return this.getValue('notice.enabled') === true },
-    isNoticeSseEnabled()      { return this.getValue('notice.sse_enabled') === true },
-    noticeDismissedLevel()    { return this.getValue('notice.dismissed_level') || 'session' },
-    isSearchMenuFocus()       { return this.getValue('search_menu_focus') === true },
-    themeLayoutMode()         { return this.getValue('theme_layout_mode') || 'float' },
-    themeDotShape()           { return this.getValue('theme_dot_shape') || 'circle' },
-    noticeLoadMode()          { return this.getValue('notice.load_mode') || 'scroll' },
-    noticeBellPosition()      { return this.getValue('notice.bell_position') || 'top' },
-    treeAuthLineStyle()       { return this.getValue('tree.auth.line_style') || 'dashed' },
-    treeCateLineStyle()       { return this.getValue('tree.cate.line_style') || 'dashed' },
-    treeCateParentMode()      { return this.getValue('tree.cate.parent_mode') || 'custom' },
-    treeCateParentWidth()     { return this.getValue('tree.cate.parent_width') ?? 75 },
-    treeCateChildMode()       { return this.getValue('tree.cate.child_mode') || 'fill' },
-    treeAuthChildMode()       { return this.getValue('tree.auth.child_mode') || 'fill' },
+    buttonPermissionMode() {
+      return this.getValue('button_permission_mode') || 'hide'
+    },
+    configViewMode() {
+      return this.getValue('config_view_mode') || 'card'
+    },
+    tagViewMode() {
+      return this.getValue('tag_view_mode') || 'card'
+    },
+    isWebsocketEnabled() {
+      return this.getValue('websocket.enabled') === true
+    },
+    isWebsocketBackendEnabled() {
+      return this.getValue('websocket.backend_enabled') === true
+    },
+    isNoticeEnabled() {
+      return this.getValue('notice.enabled') === true
+    },
+    isNoticeSseEnabled() {
+      return this.getValue('notice.sse_enabled') === true
+    },
+    noticeDismissedLevel() {
+      return this.getValue('notice.dismissed_level') || 'session'
+    },
+    isSearchMenuFocus() {
+      return this.getValue('search_menu_focus') === true
+    },
+    themeLayoutMode() {
+      return this.getValue('theme_layout_mode') || 'float'
+    },
+    themeDotShape() {
+      return this.getValue('theme_dot_shape') || 'circle'
+    },
+    noticeLoadMode() {
+      return this.getValue('notice.load_mode') || 'scroll'
+    },
+    noticeBellPosition() {
+      return this.getValue('notice.bell_position') || 'top'
+    },
+    treeAuthLineStyle() {
+      return this.getValue('tree.auth.line_style') || 'dashed'
+    },
+    treeCateLineStyle() {
+      return this.getValue('tree.cate.line_style') || 'dashed'
+    },
+    treeCateParentMode() {
+      return this.getValue('tree.cate.parent_mode') || 'custom'
+    },
+    treeCateParentWidth() {
+      return this.getValue('tree.cate.parent_width') ?? 75
+    },
+    treeCateChildMode() {
+      return this.getValue('tree.cate.child_mode') || 'fill'
+    },
+    treeAuthChildMode() {
+      return this.getValue('tree.auth.child_mode') || 'fill'
+    },
 
     // ===== article (admin 组) =====
-    articleTopLimit()         { return this.getValue('article.top_limit') ?? 3 },
-    articleCarouselLimit()    { return this.getValue('article.carousel_limit') ?? 3 },
-    articleTagLimit()         { return this.getValue('article.tag_limit') ?? 16 },
-    isArticleSaveEdit()       { return this.getValue('article.save_edit') === true },
+    articleTopLimit() {
+      return this.getValue('article.top_limit') ?? 3
+    },
+    articleCarouselLimit() {
+      return this.getValue('article.carousel_limit') ?? 3
+    },
+    articleTagLimit() {
+      return this.getValue('article.tag_limit') ?? 16
+    },
+    isArticleSaveEdit() {
+      return this.getValue('article.save_edit') === true
+    },
 
     // ===== code_block (admin 组) =====
-    isCodeBlockLineNumberEnabled() { return this.getValue('code_block.line_number_enabled') ?? true },
-    isCodeBlockScrollbarEnabled()  { return this.getValue('code_block.scrollbar_enabled') ?? false },
+    isCodeBlockLineNumberEnabled() {
+      return this.getValue('code_block.line_number_enabled') ?? true
+    },
+    isCodeBlockScrollbarEnabled() {
+      return this.getValue('code_block.scrollbar_enabled') ?? false
+    },
 
     // ===== comment (client 组) =====
-    isArticleCommentEnabled()    { return this.getValue('comment.article_comment_enabled') === true },
-    isFriendLinkCommentEnabled() { return this.getValue('comment.friend_link_comment_enabled') === true },
-    isCommentEmojiEnabled()      { return this.getValue('comment.emoji_enabled') ?? true },
+    isArticleCommentEnabled() {
+      return this.getValue('comment.article_comment_enabled') === true
+    },
+    isFriendLinkCommentEnabled() {
+      return this.getValue('comment.friend_link_comment_enabled') === true
+    },
+    isCommentEmojiEnabled() {
+      return this.getValue('comment.emoji_enabled') ?? true
+    },
 
     // ===== user 前台认证（client 组） =====
-    isUserLoginEnabled()      { return this.getValue('user.login_enabled') === true },
-    isUserOtherLoginEnabled() { return this.getValue('user.other_login_enabled') === true },
+    isUserLoginEnabled() {
+      return this.getValue('user.login_enabled') === true
+    },
+    isUserOtherLoginEnabled() {
+      return this.getValue('user.other_login_enabled') === true
+    },
 
     // ===== profile (client 组) =====
-    isMyFeedbackEnabled()     { return this.getValue('profile.my_feedback_enabled') ?? true },
-    isMyPublishesEnabled()    { return this.getValue('profile.my_publishes_enabled') ?? true },
-    isMyCommentsEnabled()     { return this.getValue('profile.my_comments_enabled') ?? true },
-    isMyFavoritesEnabled()    { return this.getValue('profile.my_favorites_enabled') ?? true },
+    isMyFeedbackEnabled() {
+      return this.getValue('profile.my_feedback_enabled') ?? true
+    },
+    isMyPublishesEnabled() {
+      return this.getValue('profile.my_publishes_enabled') ?? true
+    },
+    isMyCommentsEnabled() {
+      return this.getValue('profile.my_comments_enabled') ?? true
+    },
+    isMyFavoritesEnabled() {
+      return this.getValue('profile.my_favorites_enabled') ?? true
+    },
 
     // ===== article_detail (client 组) =====
-    currentArticleTheme()     { const v = this.getValue('article_detail.theme'); return v === 0 ? 'github' : 'vuepress' },
-    isAnchorEnabled()         { return this.getValue('article_detail.anchor_enabled') ?? true },
-    isFavoriteCountEnabled()  { return this.getValue('article_detail.favorite_count_enabled') ?? true },
-    isTocPosition()           { return this.getValue('article_detail.toc_position') || 'outer'},
+    currentArticleTheme() {
+      const v = this.getValue('article_detail.theme')
+      return v === 0 ? 'github' : 'vuepress'
+    },
+    isAnchorEnabled() {
+      return this.getValue('article_detail.anchor_enabled') ?? true
+    },
+    isFavoriteCountEnabled() {
+      return this.getValue('article_detail.favorite_count_enabled') ?? true
+    },
+    isTocPosition() {
+      return this.getValue('article_detail.toc_position') || 'outer'
+    },
 
     // ===== article_list (client 组) =====
-    isListViewEnabled()       { return this.getValue('article_list.view_enabled') ?? true },
-    isListFavoriteEnabled()   { return this.getValue('article_list.favorite_enabled') ?? true },
-    isListCommentEnabled()    { return this.getValue('article_list.comment_enabled') ?? true },
-    listTitleBoneCount()      { return this.getValue('article_list.title_bone_count') ?? 1 },
+    isListViewEnabled() {
+      return this.getValue('article_list.view_enabled') ?? true
+    },
+    isListFavoriteEnabled() {
+      return this.getValue('article_list.favorite_enabled') ?? true
+    },
+    isListCommentEnabled() {
+      return this.getValue('article_list.comment_enabled') ?? true
+    },
+    listTitleBoneCount() {
+      return this.getValue('article_list.title_bone_count') ?? 1
+    },
 
     // ===== notification (admin 组) =====
-    isNotificationCommentEnabled() { return this.getValue('notification.comment_enabled') ?? true },
+    isNotificationCommentEnabled() {
+      return this.getValue('notification.comment_enabled') ?? true
+    },
 
     // ===== comment (admin 组) =====
-    isCommentReplyEmojiEnabled()          { return this.getValue('comment.reply_emoji_enabled') ?? true },
+    isCommentReplyEmojiEnabled() {
+      return this.getValue('comment.reply_emoji_enabled') ?? true
+    },
 
     // ===== user_config (user 组) =====
-    isUserCollapseEnabled()   { return this.getValue('collapse_enabled') ?? true },
-    isUserDarkEnabled()       { return this.getValue('dark_enabled') ?? true },
-    userConfigTheme()         { return this.getValue('theme') || 'default' },
+    isUserCollapseEnabled() {
+      return this.getValue('collapse_enabled') ?? true
+    },
+    isUserDarkEnabled() {
+      return this.getValue('dark_enabled') ?? true
+    },
+    userConfigTheme() {
+      return this.getValue('theme') || 'default'
+    },
 
     // ===== logo (admin 组) =====
-    adminDarkLogo()           { return this.getValue('logo.admin_dark_logo') || 'neon' },
-    isLogoImageHidden()       { return this.getValue('logo.hide_image') === true },
-    userLightLogo()           { return this.getValue('logo.user_light_logo') || 'stroke-scan' },
-    adminLightLogo()          { return this.getValue('logo.admin_light_logo') || 'stroke-scan' },
+    adminDarkLogo() {
+      return this.getValue('logo.admin_dark_logo') || 'neon'
+    },
+    isLogoImageHidden() {
+      return this.getValue('logo.hide_image') === true
+    },
+    userLightLogo() {
+      return this.getValue('logo.user_light_logo') || 'stroke-scan'
+    },
+    adminLightLogo() {
+      return this.getValue('logo.admin_light_logo') || 'stroke-scan'
+    },
 
     // ===== storage (admin 组) =====
-    storageDataRetentionDays() { return this.getValue('storage.data_retention_days') ?? 30 },
-    storageFileRetentionDays() { return this.getValue('storage.file_retention_days') ?? 7 },
-    storageLoginLogRetentionDays() { return this.getValue('storage.login_log_retention_days') ?? 7 },
-    storageOperLogRetentionDays()  { return this.getValue('storage.oper_log_retention_days') ?? 7 },
+    storageDataRetentionDays() {
+      return this.getValue('storage.data_retention_days') ?? 30
+    },
+    storageFileRetentionDays() {
+      return this.getValue('storage.file_retention_days') ?? 7
+    },
+    storageLoginLogRetentionDays() {
+      return this.getValue('storage.login_log_retention_days') ?? 7
+    },
+    storageOperLogRetentionDays() {
+      return this.getValue('storage.oper_log_retention_days') ?? 7
+    },
 
     // ===== line_config (admin 组) =====
-    dashboardLineChartYValidField() { return this.getValue('dashboard.line_chart.y_valid_field') },
-    dashboardLineChartPriority()    { return this.getValue('dashboard.line_chart.priority') },
-    dashboardLineChartWeekOffset()  { return this.getValue('dashboard.line_chart.week_offset') },
+    dashboardLineChartYValidField() {
+      return this.getValue('dashboard.line_chart.y_valid_field')
+    },
+    dashboardLineChartPriority() {
+      return this.getValue('dashboard.line_chart.priority')
+    },
+    dashboardLineChartWeekOffset() {
+      return this.getValue('dashboard.line_chart.week_offset')
+    },
 
     // ===== dashboard (admin 组) =====
-    isDashboardTopCardEnabled() { return this.getValue('dashboard.top_card_enabled') === true },
-    dashboardPieChartMode()     { return this.getValue('dashboard.pie_chart.mode') || 'category' },
+    isDashboardTopCardEnabled() {
+      return this.getValue('dashboard.top_card_enabled') === true
+    },
+    dashboardPieChartMode() {
+      return this.getValue('dashboard.pie_chart.mode') || 'category'
+    }
   },
 
   // ============================================================
@@ -801,5 +1206,5 @@ export const useConfigStore = defineStore({
   persist: {
     key: 'scorpion-config',
     paths: ['numberLimits']
-  },
+  }
 })

@@ -1,9 +1,7 @@
 <template>
-
-    <el-config-provider :locale="zhCn">
-        <router-view></router-view>
-    </el-config-provider>
-
+  <el-config-provider :locale="zhCn">
+    <router-view></router-view>
+  </el-config-provider>
 </template>
 
 <script setup>
@@ -24,9 +22,13 @@ const { initWebSocketListener, closeWebSocket } = useWebSocket()
 const settingStore = useSettingStore()
 
 // 灵动模式 class 开关
-watch(() => settingStore.dynamicMode, (val) => {
-  document.documentElement.classList.toggle('dynamic-mode', val)
-}, { immediate: true })
+watch(
+  () => settingStore.dynamicMode,
+  (val) => {
+    document.documentElement.classList.toggle('dynamic-mode', val)
+  },
+  { immediate: true }
+)
 
 // ============================================================
 // 方法
@@ -53,19 +55,23 @@ onMounted(() => {
 })
 
 // 登录成功后路由从 /login 跳走时，watch 触发 → 应用用户主题
-watch(() => route.path, () => {
-  applyInitialTheme()
-})
-
+watch(
+  () => route.path,
+  () => {
+    applyInitialTheme()
+  }
+)
 </script>
 
-<style  lang="scss">
- html,body,#app {
-    height: 100%;
- }
- .app-container {
-    padding: 20px;
- }
+<style lang="scss">
+html,
+body,
+#app {
+  height: 100%;
+}
+.app-container {
+  padding: 20px;
+}
 
 .el-dialog__title {
   font-size: 14px !important;

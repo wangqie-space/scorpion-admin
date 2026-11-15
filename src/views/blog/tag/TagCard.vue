@@ -2,12 +2,22 @@
   <!-- ===== 卡片网格：搜索栏 + 卡片网格 + 滚动加载 ===== -->
   <div class="tc-page">
     <div class="tc-toolbar">
-      <el-input size="small" v-model="searchData.keyword" placeholder="请输入标签名/备注" class="tc-search" @keyup.enter="onSearch">
-        <template #prefix><el-icon><Search /></el-icon></template>
+      <el-input
+        size="small"
+        v-model="searchData.keyword"
+        placeholder="请输入标签名/备注"
+        class="tc-search"
+        @keyup.enter="onSearch"
+      >
+        <template #prefix
+          ><el-icon><Search /></el-icon
+        ></template>
       </el-input>
       <el-button size="small" type="primary" icon="Search" @click="onSearch" plain>搜索</el-button>
       <el-button size="small" type="info" icon="Refresh" @click="onReset" plain>重置</el-button>
-      <el-button size="small" type="primary" icon="Plus" v-perm="'btn.tag.add'" @click="handleAdd({})" plain>新增</el-button>
+      <el-button size="small" type="primary" icon="Plus" v-perm="'btn.tag.add'" @click="handleAdd({})" plain
+        >新增</el-button
+      >
     </div>
 
     <div class="tc-grid">
@@ -37,8 +47,21 @@
           <div class="tc-card-footer">
             <span class="tc-card-time">{{ tag.createTime }}</span>
             <div class="tc-card-actions">
-              <el-button size="small" type="warning" v-perm="'btn.tag.update'" @click="handleEdit(tag)" icon="Edit" circle plain />
-              <el-popconfirm :title="`确定删除「${tag.name}」吗？`" @confirm="removeRole(tag.id)" width="220" icon="WarnTriangleFilled">
+              <el-button
+                size="small"
+                type="warning"
+                v-perm="'btn.tag.update'"
+                @click="handleEdit(tag)"
+                icon="Edit"
+                circle
+                plain
+              />
+              <el-popconfirm
+                :title="`确定删除「${tag.name}」吗？`"
+                @confirm="removeRole(tag.id)"
+                width="220"
+                icon="WarnTriangleFilled"
+              >
                 <template #reference>
                   <el-button size="small" type="danger" v-perm="'btn.tag.remove'" icon="Delete" circle plain />
                 </template>
@@ -66,9 +89,16 @@ import { useTagScroll } from './useTagScroll'
 import { useTagEditor } from './useTagEditor'
 
 const {
-  searchData, tableData,
-  loading, loadingMore, skeletonCount, hasMore, scrollable, loadMoreRef,
-  onSearch, onReset,
+  searchData,
+  tableData,
+  loading,
+  loadingMore,
+  skeletonCount,
+  hasMore,
+  scrollable,
+  loadMoreRef,
+  onSearch,
+  onReset
 } = useTagScroll()
 
 const { handleAdd, handleEdit, removeRole } = useTagEditor()
@@ -117,10 +147,10 @@ html.dark .main-container:not(.page-theme) .tc-toolbar {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: all .2s;
+  transition: all 0.2s;
 
   &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     border-color: var(--el-color-primary-light-5);
   }
 }

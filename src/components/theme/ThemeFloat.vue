@@ -11,7 +11,9 @@
       @show="onShow"
     >
       <template #reference>
-        <span class="tf-icon" @mouseleave="onIconLeave"><el-icon><MoreFilled /></el-icon></span>
+        <span class="tf-icon" @mouseleave="onIconLeave"
+          ><el-icon><MoreFilled /></el-icon
+        ></span>
       </template>
       <div ref="pickerRef" class="tf-picker">
         <ThemeDots />
@@ -50,36 +52,42 @@ function animateDots(dir) {
 
   dots.forEach((dot, i) => {
     // 取消该元素上仍在运行的动画（快速划入划出时避免堆积）
-    dot.getAnimations().forEach(a => a.cancel())
+    dot.getAnimations().forEach((a) => a.cancel())
 
-    const dist = Math.abs(i - 4.5)            // 距中心距离
-    const sx = (4.5 - i) * 30                 // X 偏移：左侧正→右移，右侧负→左移
+    const dist = Math.abs(i - 4.5) // 距中心距离
+    const sx = (4.5 - i) * 30 // X 偏移：左侧正→右移，右侧负→左移
 
     if (dir === 'in') {
-      dot.animate([
-        { transform: `translateX(${sx }px) scale(0) translateY(10px)`, opacity: 0 },
-        { transform: 'translateX(0) scale(1.1) translateY(-3px)', opacity: 1, offset: 0.35 },
-        { transform: 'translateX(0) scale(0.95) translateY(1px)', offset: 0.65 },
-        { transform: 'translateX(0) scale(1) translateY(0)', opacity: 1 },
-      ], {
-        duration: 450,
-        delay: dist * 30,
-        easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-        fill: 'forwards',
-      })
+      dot.animate(
+        [
+          { transform: `translateX(${sx}px) scale(0) translateY(10px)`, opacity: 0 },
+          { transform: 'translateX(0) scale(1.1) translateY(-3px)', opacity: 1, offset: 0.35 },
+          { transform: 'translateX(0) scale(0.95) translateY(1px)', offset: 0.65 },
+          { transform: 'translateX(0) scale(1) translateY(0)', opacity: 1 }
+        ],
+        {
+          duration: 450,
+          delay: dist * 30,
+          easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+          fill: 'forwards'
+        }
+      )
     } else {
       // 离开：入场动画的完全倒放 — 同时长、同缓动、同偏移，帧值反转
-      dot.animate([
-        { transform: 'translateX(0) scale(1) translateY(0)', opacity: 1 },
-        { transform: 'translateX(0) scale(0.95) translateY(1px)', opacity: 1, offset: 0.35 },
-        { transform: 'translateX(0) scale(1.1) translateY(-3px)', opacity: 1, offset: 0.65 },
-        { transform: `translateX(${sx}px) scale(0) translateY(10px)`, opacity: 0 },
-      ], {
-        duration: 450,
-        delay: (4.5 - dist) * 30,
-        easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-        fill: 'forwards',
-      })
+      dot.animate(
+        [
+          { transform: 'translateX(0) scale(1) translateY(0)', opacity: 1 },
+          { transform: 'translateX(0) scale(0.95) translateY(1px)', opacity: 1, offset: 0.35 },
+          { transform: 'translateX(0) scale(1.1) translateY(-3px)', opacity: 1, offset: 0.65 },
+          { transform: `translateX(${sx}px) scale(0) translateY(10px)`, opacity: 0 }
+        ],
+        {
+          duration: 450,
+          delay: (4.5 - dist) * 30,
+          easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+          fill: 'forwards'
+        }
+      )
     }
   })
 }
@@ -132,9 +140,11 @@ function onIconLeave() {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color .2s;
+  transition: color 0.2s;
 
-  &:hover { color: var(--el-color-primary); }
+  &:hover {
+    color: var(--el-color-primary);
+  }
 }
 
 .tf-picker {

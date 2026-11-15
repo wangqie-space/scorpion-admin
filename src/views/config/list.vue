@@ -1,11 +1,7 @@
 <template>
   <div class="config-page">
     <div class="icon-switcher">
-      <el-radio-group
-        v-model="isSearch"
-        size="small"
-        @change="toggleComponent"
-      >
+      <el-radio-group v-model="isSearch" size="small" @change="toggleComponent">
         <el-radio-button :label="true">
           <el-icon class="mr-1"><Search /></el-icon>
           配置列表
@@ -33,7 +29,6 @@ const isSearch = ref(true)
 const toggleComponent = () => {
   // 无需手动切换，v-model 已绑定
 }
-
 </script>
 
 <style scoped>

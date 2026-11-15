@@ -1,13 +1,13 @@
 import http from '@/utils/request'
 
 const API = {
-    ARTICLE_URL: '/admin/blog/article',
-    ARTICLE_BY_ID_URL: '/admin/blog/article/find',
-    ARTICLE_BY_ISTOP: '/admin/blog/article/isTop',
-    UPLOAD_COVER_URL: '/admin/upload/cover',
-    UPLOAD_CONTENT_URL: '/admin/upload/content',
-    CAROUSEL_URL: '/admin/blog/carousel',
-    CAROUSEL_BY_ARTICLE_URL: '/admin/blog/carousel/findByArticle'
+  ARTICLE_URL: '/admin/blog/article',
+  ARTICLE_BY_ID_URL: '/admin/blog/article/find',
+  ARTICLE_BY_ISTOP: '/admin/blog/article/isTop',
+  UPLOAD_COVER_URL: '/admin/upload/cover',
+  UPLOAD_CONTENT_URL: '/admin/upload/content',
+  CAROUSEL_URL: '/admin/blog/carousel',
+  CAROUSEL_BY_ARTICLE_URL: '/admin/blog/carousel/findByArticle'
 }
 
 /**
@@ -46,16 +46,18 @@ export const findApi = (articleId) => http.get(`${API.ARTICLE_BY_ID_URL}/${artic
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (pageNum, pageSize, searchData, signal) => http.get(`${API.ARTICLE_URL}/${pageNum}/${pageSize}`, { params: searchData, signal })
+export const listApi = (pageNum, pageSize, searchData, signal) =>
+  http.get(`${API.ARTICLE_URL}/${pageNum}/${pageSize}`, { params: searchData, signal })
 
 /**
  * 上传内容图片
  * @param {FormData} formData 图片表单
  * @returns {Promise}
  */
-export const uploadApi = (formData) => http.post(API.UPLOAD_CONTENT_URL, formData, {
+export const uploadApi = (formData) =>
+  http.post(API.UPLOAD_CONTENT_URL, formData, {
     timeout: 35000 // 本次内容图上传请求超时 35 秒
-})
+  })
 
 /**
  * 上传文章封面
@@ -64,10 +66,10 @@ export const uploadApi = (formData) => http.post(API.UPLOAD_CONTENT_URL, formDat
  * @returns {Promise}
  */
 export const uploadCoverApi = (articleId, cover) => {
-    const formData = new FormData()
-    formData.append('articleId', articleId)
-    formData.append('cover', cover)
-    return http.post(API.UPLOAD_COVER_URL, formData, { timeout: 35000 }) // 封面上传超时 35 秒
+  const formData = new FormData()
+  formData.append('articleId', articleId)
+  formData.append('cover', cover)
+  return http.post(API.UPLOAD_COVER_URL, formData, { timeout: 35000 }) // 封面上传超时 35 秒
 }
 
 /**
@@ -95,11 +97,11 @@ export const getCarouselByArticleApi = (articleId) => http.get(`${API.CAROUSEL_B
  * @returns {Promise}
  */
 export const removeCarouselApi = (id, articleId) => {
-    if (id) {
-        return http.delete(`${API.CAROUSEL_URL}/${id}`)
-    } else if (articleId) {
-        return http.delete(`${API.CAROUSEL_URL}/byArticle/${articleId}`)
-    }
+  if (id) {
+    return http.delete(`${API.CAROUSEL_URL}/${id}`)
+  } else if (articleId) {
+    return http.delete(`${API.CAROUSEL_URL}/byArticle/${articleId}`)
+  }
 }
 
 // ============================================================
@@ -115,27 +117,26 @@ export const removeCarouselApi = (id, articleId) => {
  * @returns {Promise}
  */
 export const getCarouselListApi = (pageNum, pageSize, searchData, signal) =>
-    http.get(`${API.CAROUSEL_URL}/${pageNum}/${pageSize}`, { params: searchData, signal })
+  http.get(`${API.CAROUSEL_URL}/${pageNum}/${pageSize}`, { params: searchData, signal })
 
 /**
  * 根据 ID 查询轮播详情
  * @param {Number} id 轮播 ID
  * @returns {Promise}
  */
-export const getCarouselByIdApi = (id) =>
-    http.get(`${API.CAROUSEL_URL}/${id}`)
+export const getCarouselByIdApi = (id) => http.get(`${API.CAROUSEL_URL}/${id}`)
 
 /**
  * 构建 FormData（通用函数）
  */
 const buildFormData = (params) => {
-    const formData = new FormData()
-    for (const key in params) {
-        if (params[key] != null && params[key] !== '') {
-            formData.append(key, params[key])
-        }
+  const formData = new FormData()
+  for (const key in params) {
+    if (params[key] != null && params[key] !== '') {
+      formData.append(key, params[key])
     }
-    return formData
+  }
+  return formData
 }
 
 /**
@@ -144,8 +145,8 @@ const buildFormData = (params) => {
  * @returns {Promise}
  */
 export const updateCarouselApi = (params) => {
-    const formData = buildFormData(params)
-    return http.put(`${API.CAROUSEL_URL}`, formData)
+  const formData = buildFormData(params)
+  return http.put(`${API.CAROUSEL_URL}`, formData)
 }
 
 /**
@@ -154,6 +155,6 @@ export const updateCarouselApi = (params) => {
  * @returns {Promise}
  */
 export const addCarouselApi = (params) => {
-    const formData = buildFormData(params)
-    return http.post(`${API.CAROUSEL_URL}/add`, formData)
+  const formData = buildFormData(params)
+  return http.post(`${API.CAROUSEL_URL}/add`, formData)
 }

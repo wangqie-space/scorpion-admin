@@ -1,7 +1,7 @@
 import http from '@/utils/request'
 
 const API = {
-    TAG_URL: '/admin/blog/tag',
+  TAG_URL: '/admin/blog/tag'
 }
 
 /**
@@ -33,4 +33,5 @@ export const modifyApi = (params) => http.put(API.TAG_URL, params)
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (pageNum, pageSize, searchData, signal) => http.get(`${API.TAG_URL}/${pageNum}/${pageSize}`, { params: searchData, signal })
+export const listApi = (pageNum, pageSize, searchData, signal) =>
+  http.get(`${API.TAG_URL}/${pageNum}/${pageSize}`, { params: searchData, signal })

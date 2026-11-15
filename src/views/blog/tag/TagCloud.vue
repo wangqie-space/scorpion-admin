@@ -2,12 +2,22 @@
   <!-- ===== 标签云：搜索栏 + 气泡云 + 分页 ===== -->
   <div class="tcl-page">
     <div class="tcl-toolbar">
-      <el-input size="small" v-model="searchData.keyword" placeholder="请输入标签名/备注" class="tcl-search" @keyup.enter="onSearch">
-        <template #prefix><el-icon><Search /></el-icon></template>
+      <el-input
+        size="small"
+        v-model="searchData.keyword"
+        placeholder="请输入标签名/备注"
+        class="tcl-search"
+        @keyup.enter="onSearch"
+      >
+        <template #prefix
+          ><el-icon><Search /></el-icon
+        ></template>
       </el-input>
       <el-button size="small" type="primary" icon="Search" @click="onSearch" plain>搜索</el-button>
       <el-button size="small" type="info" icon="Refresh" @click="onReset" plain>重置</el-button>
-      <el-button size="small" type="primary" icon="Plus" v-perm="'btn.tag.add'" @click="handleAdd({})" plain>新增</el-button>
+      <el-button size="small" type="primary" icon="Plus" v-perm="'btn.tag.add'" @click="handleAdd({})" plain
+        >新增</el-button
+      >
     </div>
 
     <div class="tcl-cloud">
@@ -20,20 +30,37 @@
         </el-skeleton>
       </template>
       <template v-else>
-        <div
-          v-for="tag in tableData"
-          :key="tag.id"
-          class="tcl-bubble"
-        >
+        <div v-for="tag in tableData" :key="tag.id" class="tcl-bubble">
           <el-tooltip :content="tag.remark || tag.name" :show-after="300" placement="top">
             <span class="tcl-bubble-name">{{ tag.name }}</span>
           </el-tooltip>
           <span class="tcl-bubble-count">{{ tag.articleCount }}</span>
           <div class="tcl-bubble-actions">
-            <el-button size="small" type="warning" v-perm="'btn.tag.update'" @click.stop="handleEdit(tag)" icon="Edit" circle plain />
-            <el-popconfirm :title="`确定删除「${tag.name}」？`" @confirm="removeRole(tag.id)" width="220" icon="WarnTriangleFilled">
+            <el-button
+              size="small"
+              type="warning"
+              v-perm="'btn.tag.update'"
+              @click.stop="handleEdit(tag)"
+              icon="Edit"
+              circle
+              plain
+            />
+            <el-popconfirm
+              :title="`确定删除「${tag.name}」？`"
+              @confirm="removeRole(tag.id)"
+              width="220"
+              icon="WarnTriangleFilled"
+            >
               <template #reference>
-                <el-button size="small" type="danger" v-perm="'btn.tag.remove'" icon="Delete" @click.stop circle plain />
+                <el-button
+                  size="small"
+                  type="danger"
+                  v-perm="'btn.tag.remove'"
+                  icon="Delete"
+                  @click.stop
+                  circle
+                  plain
+                />
               </template>
             </el-popconfirm>
           </div>
@@ -58,9 +85,16 @@ import { useTagScroll } from './useTagScroll'
 import { useTagEditor } from './useTagEditor'
 
 const {
-  searchData, tableData,
-  loading, loadingMore, skeletonCount, hasMore, scrollable, loadMoreRef,
-  onSearch, onReset,
+  searchData,
+  tableData,
+  loading,
+  loadingMore,
+  skeletonCount,
+  hasMore,
+  scrollable,
+  loadMoreRef,
+  onSearch,
+  onReset
 } = useTagScroll()
 
 const { handleAdd, handleEdit, removeRole } = useTagEditor()
@@ -121,7 +155,7 @@ html.dark .main-container:not(.page-theme) .tcl-toolbar {
   gap: 6px;
   border-radius: 50%;
   cursor: default;
-  transition: all .2s;
+  transition: all 0.2s;
   position: relative;
 
   width: 100px;
@@ -131,16 +165,20 @@ html.dark .main-container:not(.page-theme) .tcl-toolbar {
 
   &:hover {
     transform: scale(1.08);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 
-    .tcl-bubble-actions { opacity: 1; }
+    .tcl-bubble-actions {
+      opacity: 1;
+    }
   }
 
   /* full — 实心底色+白字 */
   .ui-full & {
     background: var(--el-color-primary-solid-bg);
     border-color: var(--el-color-primary-solid-bg);
-    .tcl-bubble-name { color: var(--el-color-primary-text); }
+    .tcl-bubble-name {
+      color: var(--el-color-primary-text);
+    }
     .tcl-bubble-count {
       color: var(--el-color-primary-solid-bg);
       background: var(--el-color-primary-text);
@@ -155,7 +193,9 @@ html.dark .main-container:not(.page-theme) .tcl-toolbar {
   .ui-plain & {
     background: var(--el-color-primary-plain-bg);
     border-color: var(--el-color-primary-plain);
-    .tcl-bubble-name { color: var(--el-color-primary); }
+    .tcl-bubble-name {
+      color: var(--el-color-primary);
+    }
     .tcl-bubble-count {
       color: var(--el-color-primary-text);
       background: var(--el-color-primary);
@@ -163,7 +203,9 @@ html.dark .main-container:not(.page-theme) .tcl-toolbar {
     &:hover {
       background: var(--el-color-primary);
       border-color: var(--el-color-primary);
-      .tcl-bubble-name { color: var(--el-color-primary-text); }
+      .tcl-bubble-name {
+        color: var(--el-color-primary-text);
+      }
       .tcl-bubble-count {
         color: var(--el-color-primary);
         background: var(--el-color-primary-text);
@@ -196,7 +238,7 @@ html.dark .main-container:not(.page-theme) .tcl-toolbar {
   display: flex;
   gap: 4px;
   opacity: 0;
-  transition: opacity .15s;
+  transition: opacity 0.15s;
 }
 
 .tcl-empty {

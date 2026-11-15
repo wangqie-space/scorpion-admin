@@ -25,11 +25,11 @@ import { computed } from 'vue'
 // ============================================================
 const props = defineProps({
   periodLabel: { type: String, default: '' },
-  leftDisabled:  { type: Boolean, default: false },
+  leftDisabled: { type: Boolean, default: false },
   rightDisabled: { type: Boolean, default: true },
-  loading:       { type: Boolean, default: false },
-  offset:        { type: Number, default: 0 },
-  maxOffset:     { type: Number, default: 0 },
+  loading: { type: Boolean, default: false },
+  offset: { type: Number, default: 0 },
+  maxOffset: { type: Number, default: 0 }
 })
 
 const emit = defineEmits(['prev', 'next', 'reset'])
@@ -38,7 +38,7 @@ const emit = defineEmits(['prev', 'next', 'reset'])
 // 渲染
 // ============================================================
 const progressText = computed(() => {
-  if (props.maxOffset <= 0|| props.maxOffset > 999) return ''
+  if (props.maxOffset <= 0 || props.maxOffset > 999) return ''
   return `${props.offset} / ${props.maxOffset}`
 })
 
@@ -49,14 +49,19 @@ const handleReset = () => emit('reset')
 
 <style scoped lang="scss">
 .chart-period {
-  font-size: 12px; font-weight: 400;
+  font-size: 12px;
+  font-weight: 400;
   color: var(--el-text-color-secondary);
   background: var(--el-fill-color-light);
-  padding: 2px 10px; border-radius: 4px;
+  padding: 2px 10px;
+  border-radius: 4px;
 }
 
 .chart-nav {
-  display: flex; align-items: center; gap: 2px; margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
 }
 
 .chart-progress {

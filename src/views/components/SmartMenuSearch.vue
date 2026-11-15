@@ -17,12 +17,7 @@
         @keydown="handleKeydown"
       />
       <!-- 复刻 el-input 的 clear：mousedown 阻止失焦，点击只清词不收起结果面板 -->
-      <el-icon
-        v-if="showClear"
-        class="search-input-clear"
-        @mousedown.prevent="noop"
-        @click="query = ''"
-      >
+      <el-icon v-if="showClear" class="search-input-clear" @mousedown.prevent="noop" @click="query = ''">
         <CircleClose />
       </el-icon>
     </div>
@@ -82,8 +77,8 @@ const props = defineProps({
   actionMode: {
     type: String,
     default: 'navigate',
-    validator: (v) => ['navigate', 'expand'].includes(v),
-  },
+    validator: (v) => ['navigate', 'expand'].includes(v)
+  }
 })
 
 const emit = defineEmits(['expand-menu'])
@@ -134,12 +129,7 @@ const flattenMenu = (menus, typePrefix = '', parentPath = '', breadcrumb = []) =
       const firstLeafPath = resolveFirstLeaf(menu, currentType)
       result.push({ title, icon, path: firstLeafPath, breadcrumb: currentBreadcrumb })
 
-      const childOptions = flattenMenu(
-        menu.children,
-        currentType,
-        isParentView ? menu.path : '',
-        currentBreadcrumb,
-      )
+      const childOptions = flattenMenu(menu.children, currentType, isParentView ? menu.path : '', currentBreadcrumb)
       result.push(...childOptions)
     } else {
       let fullPath
@@ -181,17 +171,15 @@ const resolveChildPath = (menu, typePrefix, parentPath) => {
 }
 
 // 本地静态路由菜单项（仪表盘/基本资料/重置密码/测试/temp1-10），扁平化后无层级，面包屑即自身标题
-const localMenuItems = getLocalRouteMenuItems().map(item => ({
+const localMenuItems = getLocalRouteMenuItems().map((item) => ({
   ...item,
-  breadcrumb: [item.title],
+  breadcrumb: [item.title]
 }))
 
 const allMenuItems = computed(() => {
   const menuItems = flattenMenu(userStore.userMenu)
   // 仅 navigate 模式补充本地路由；expand 模式只作用于后端菜单树，本地路由无对应节点
-  return props.actionMode === 'navigate'
-    ? [...menuItems, ...localMenuItems]
-    : menuItems
+  return props.actionMode === 'navigate' ? [...menuItems, ...localMenuItems] : menuItems
 })
 
 // ============================================================
@@ -203,7 +191,7 @@ const filteredItems = computed(() => {
   if (!q) return []
 
   const lowerQ = q.toLowerCase()
-  return allMenuItems.value.filter(item => {
+  return allMenuItems.value.filter((item) => {
     const text = item.title
     const lowerText = text.toLowerCase()
 
@@ -216,9 +204,7 @@ const filteredItems = computed(() => {
 
 const displayList = computed(() => {
   if (query.value.trim()) return filteredItems.value
-  return recentList.value.filter(item =>
-    allMenuItems.value.some(m => m.path === item.path),
-  )
+  return recentList.value.filter((item) => allMenuItems.value.some((m) => m.path === item.path))
 })
 
 const highlight = (text) => {
@@ -240,14 +226,18 @@ const highlight = (text) => {
   // 2. PinyinMatch（中文拼音）— 返回 [startIndex, endIndex]
   const pinyinResult = PinyinMatch.value?.match(text, q)
   if (pinyinResult && pinyinResult.length >= 2) {
-    const from = pinyinResult[0], to = pinyinResult[1] + 1
+    const from = pinyinResult[0],
+      to = pinyinResult[1] + 1
     return text.substring(0, from) + '<strong>' + text.substring(from, to) + '</strong>' + text.substring(to)
   }
 
   // 3. 复合词首字母匹配
   const words = text.split(/[\s\-_\.\/]+/)
   if (words.length > 1) {
-    const initials = words.map(w => w[0]).join('').toLowerCase()
+    const initials = words
+      .map((w) => w[0])
+      .join('')
+      .toLowerCase()
     if (initials.includes(lowerQuery)) {
       let html = ''
       let currentPos = 0
@@ -303,7 +293,7 @@ const highlight = (text) => {
 // ============================================================
 
 const navigateTo = (item) => {
-  const exists = recentList.value.findIndex(r => r.path === item.path)
+  const exists = recentList.value.findIndex((r) => r.path === item.path)
   if (exists !== -1) recentList.value.splice(exists, 1)
   recentList.value.unshift({ title: item.title, path: item.path, icon: item.icon, breadcrumb: item.breadcrumb })
   if (recentList.value.length > MAX_RECENT) recentList.value.pop()

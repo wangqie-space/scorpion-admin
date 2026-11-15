@@ -13,15 +13,14 @@ import '@/plugins/echarts' // 注册所用图表类型与组件（随图表所�
 const props = defineProps({
   legendData: { type: Array, default: () => [] },
   seriesData: { type: Array, default: () => [] },
-  seriesName: { type: String, default: '统计' },
+  seriesName: { type: String, default: '统计' }
 })
 
 const chartRef = ref(null)
 let chartInstance = null
 let themeObserver = null
 
-const cssVar = (name) => getComputedStyle(document.documentElement)
-  .getPropertyValue(name).trim()
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
 const buildOption = () => {
   const isMobile = window.innerWidth < 768
@@ -38,7 +37,7 @@ const buildOption = () => {
       cssVar('--el-color-chart-6'),
       cssVar('--el-color-chart-7'),
       cssVar('--el-color-chart-8'),
-      cssVar('--el-color-chart-9'),
+      cssVar('--el-color-chart-9')
     ],
     tooltip: {
       trigger: 'item',
@@ -47,10 +46,10 @@ const buildOption = () => {
       padding: [8, 12],
       backgroundColor: cssVar('--el-bg-color-overlay'),
       textStyle: {
-        color: cssVar('--el-text-color-regular'),
+        color: cssVar('--el-text-color-regular')
       },
       extraCssText: 'font-size:12px;',
-      formatter: '{b}: {c} ({d}%)',
+      formatter: '{b}: {c} ({d}%)'
     },
     legend: {
       // 移动端图例下移，避免与饼图主体左右拥挤
@@ -60,23 +59,25 @@ const buildOption = () => {
       formatter: (name) => {
         const item = props.seriesData.find((d) => d.name === name)
         return `${name}  ${item?.value ?? 0}`
-      },
+      }
     },
-    series: [{
-      name: props.seriesName,
-      type: 'pie',
-      radius: isMobile ? ['30%', '58%'] : isMedium ? ['28%', '52%'] : ['40%', '70%'],
-      center: isMobile ? ['50%', '42%'] : isMedium ? ['28%', '50%'] : ['40%', '50%'],
-      avoidLabelOverlap: false,
-      padAngle: 2,
-      itemStyle: {
-        borderRadius: 10,
-        borderColor: 'transparent',
-        borderWidth: 2,
-      },
-      label: { show: false },
-      data: props.seriesData.map(({ name, value }) => ({ name, value })),
-    }],
+    series: [
+      {
+        name: props.seriesName,
+        type: 'pie',
+        radius: isMobile ? ['30%', '58%'] : isMedium ? ['28%', '52%'] : ['40%', '70%'],
+        center: isMobile ? ['50%', '42%'] : isMedium ? ['28%', '50%'] : ['40%', '50%'],
+        avoidLabelOverlap: false,
+        padAngle: 2,
+        itemStyle: {
+          borderRadius: 10,
+          borderColor: 'transparent',
+          borderWidth: 2
+        },
+        label: { show: false },
+        data: props.seriesData.map(({ name, value }) => ({ name, value }))
+      }
+    ]
   }
 }
 
@@ -113,5 +114,8 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
-.chart-box { width: 100%; height: 320px; }
+.chart-box {
+  width: 100%;
+  height: 320px;
+}
 </style>

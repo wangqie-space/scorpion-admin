@@ -69,16 +69,16 @@
         background-color: rgb(0 0 0 / 6%);
       }
     }
-      // 鼠标移入时显示关闭按钮（仪表盘不显示关闭按钮）
-      &:hover:not(:first-child) .el-icon-close {
-        opacity: 1;
-      }
+    // 鼠标移入时显示关闭按钮（仪表盘不显示关闭按钮）
+    &:hover:not(:first-child) .el-icon-close {
+      opacity: 1;
+    }
 
-        // 确保仪表盘不显示关闭按钮（通过路径判断）
-        &[data-path="/index"] .el-icon-close,
-        &:first-child .el-icon-close {
-          display: none !important;
-        }
+    // 确保仪表盘不显示关闭按钮（通过路径判断）
+    &[data-path='/index'] .el-icon-close,
+    &:first-child .el-icon-close {
+      display: none !important;
+    }
   }
 
   .tag-title {
@@ -174,7 +174,7 @@
   .el-icon-close {
     color: var(--el-color-primary);
     opacity: 1 !important;
-    &[data-path="/index"] {
+    &[data-path='/index'] {
       display: none !important;
     }
   }
@@ -183,11 +183,17 @@
   .ui-full & {
     color: var(--el-color-primary-text);
     background-color: var(--tab-active-bg);
-    .tag-title { color: var(--el-color-primary-text) !important; }
-    &:hover { background-color: var(--tab-active-hover-bg); }
+    .tag-title {
+      color: var(--el-color-primary-text) !important;
+    }
+    &:hover {
+      background-color: var(--tab-active-hover-bg);
+    }
     .el-icon-close {
       color: var(--el-color-primary-text) !important;
-      &:hover { background-color: var(--tab-active-hover-bg); }
+      &:hover {
+        background-color: var(--tab-active-hover-bg);
+      }
     }
   }
 
@@ -198,32 +204,48 @@
     border: 1px solid var(--el-color-primary-plain);
     border-radius: 4px;
     box-shadow: none;
-    .tag-title { color: var(--el-color-primary-plain) !important; }
-    .el-icon-close { color: var(--el-color-primary-plain) !important; }
+    .tag-title {
+      color: var(--el-color-primary-plain) !important;
+    }
+    .el-icon-close {
+      color: var(--el-color-primary-plain) !important;
+    }
     &:hover {
       color: var(--el-color-primary-text);
       background-color: var(--tab-active-hover-plain-bg);
-      .tag-title { color: var(--el-color-primary-text) !important; }
-      .el-icon-close { color: var(--el-color-primary-text) !important; }
+      .tag-title {
+        color: var(--el-color-primary-text) !important;
+      }
+      .el-icon-close {
+        color: var(--el-color-primary-text) !important;
+      }
     }
   }
 }
-   /* 灵动模式 — ui 模式下未激活标签 hover 跟随 full/plain 差异化
+/* 灵动模式 — ui 模式下未激活标签 hover 跟随 full/plain 差异化
    ============================================================ */
 // 未激活标签 hover — 对齐激活标签默认样式（排除 tag-mode-neutral/theme）
-	.dynamic-mode.ui-full .tags-view:not(.tag-mode-neutral):not(.tag-mode-theme) .scroll-item:not(.is-active):hover {
-	  color: var(--el-color-primary-text);
-	  background-color: var(--tab-active-bg);
-	  .tag-title { color: var(--el-color-primary-text) !important; }
-	  .el-icon-close { color: var(--el-color-primary-text) !important; }
-	}
-	.dynamic-mode.ui-plain .tags-view:not(.tag-mode-neutral):not(.tag-mode-theme) .scroll-item:not(.is-active):hover {
-	  color: var(--el-color-primary-plain);
-	  background-color: var(--el-color-primary-plain-bg);
-	  border-radius: 4px;
-	  .tag-title { color: var(--el-color-primary-plain) !important; }
-	  .el-icon-close { color: var(--el-color-primary-plain) !important; }
-	}
+.dynamic-mode.ui-full .tags-view:not(.tag-mode-neutral):not(.tag-mode-theme) .scroll-item:not(.is-active):hover {
+  color: var(--el-color-primary-text);
+  background-color: var(--tab-active-bg);
+  .tag-title {
+    color: var(--el-color-primary-text) !important;
+  }
+  .el-icon-close {
+    color: var(--el-color-primary-text) !important;
+  }
+}
+.dynamic-mode.ui-plain .tags-view:not(.tag-mode-neutral):not(.tag-mode-theme) .scroll-item:not(.is-active):hover {
+  color: var(--el-color-primary-plain);
+  background-color: var(--el-color-primary-plain-bg);
+  border-radius: 4px;
+  .tag-title {
+    color: var(--el-color-primary-plain) !important;
+  }
+  .el-icon-close {
+    color: var(--el-color-primary-plain) !important;
+  }
+}
 
 .arrow-left,
 .arrow-right,
@@ -317,12 +339,18 @@
   border-radius: 4px;
   box-shadow: none;
 
-  .tag-title { color: var(--el-color-primary) !important; }
-  .el-icon-close { color: var(--el-color-primary) !important; }
+  .tag-title {
+    color: var(--el-color-primary) !important;
+  }
+  .el-icon-close {
+    color: var(--el-color-primary) !important;
+  }
 
   &:hover {
     background-color: var(--el-fill-color);
-    .el-icon-close { color: var(--el-color-primary) !important; }
+    .el-icon-close {
+      color: var(--el-color-primary) !important;
+    }
   }
 }
 
@@ -354,12 +382,18 @@
   border-radius: 4px;
   box-shadow: none;
 
-  .tag-title { color: var(--el-color-primary) !important; }
-  .el-icon-close { color: var(--el-color-primary) !important; }
+  .tag-title {
+    color: var(--el-color-primary) !important;
+  }
+  .el-icon-close {
+    color: var(--el-color-primary) !important;
+  }
 
   &:hover {
     background-color: var(--el-fill-color);
-    .el-icon-close { color: var(--el-color-primary) !important; }
+    .el-icon-close {
+      color: var(--el-color-primary) !important;
+    }
   }
 }
 
@@ -407,8 +441,12 @@
   border-radius: 4px;
   box-shadow: none;
 
-  .tag-title { color: var(--el-color-primary) !important; }
-  .el-icon-close { color: var(--el-color-primary) !important; }
+  .tag-title {
+    color: var(--el-color-primary) !important;
+  }
+  .el-icon-close {
+    color: var(--el-color-primary) !important;
+  }
 
   &:hover {
     background-color: var(--tab-theme-hover-bg);
@@ -421,19 +459,29 @@
 
 /* 普通标签 */
 .tags-view.tag-mode-theme .scroll-item:not(.is-active) {
-  .tag-title { color: var(--sidebar-text); }
-  .el-icon-close { color: var(--sidebar-text) !important; }
+  .tag-title {
+    color: var(--sidebar-text);
+  }
+  .el-icon-close {
+    color: var(--sidebar-text) !important;
+  }
 
   &:hover {
     background-color: var(--tab-theme-hover-bg);
-    .tag-title { color: var(--sidebar-text); }
-    .el-icon-close { color: var(--sidebar-text) !important; }
+    .tag-title {
+      color: var(--sidebar-text);
+    }
+    .el-icon-close {
+      color: var(--sidebar-text) !important;
+    }
   }
 }
 
 /* 灵动模式 — full/plain hover 文字差异化（平铺避免 SCSS & 编译错位） */
 .dynamic-mode.ui-full .tags-view.tag-mode-theme .scroll-item:not(.is-active):hover {
-  .tag-title { color: var(--el-color-white); }
+  .tag-title {
+    color: var(--el-color-white);
+  }
   .el-icon-close {
     color: var(--el-color-white) !important;
     background-color: transparent !important;
@@ -441,7 +489,9 @@
 }
 
 .dynamic-mode.ui-plain .tags-view.tag-mode-theme .scroll-item:not(.is-active):hover {
-  .tag-title { color: var(--el-color-primary-plain); }
+  .tag-title {
+    color: var(--el-color-primary-plain);
+  }
   .el-icon-close {
     color: var(--el-color-primary-plain) !important;
     background-color: transparent !important;

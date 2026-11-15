@@ -1,16 +1,17 @@
 <template>
-    <div :class="{ 'dark-mode': userConfigStore.isDarkEnabled }" style="width: 100%;">
-        <component
-        :is="MarkdownPreview"
-        :modelValue="modelValue"
-        :height="height + 'px'" :include-level="[1, 2, 3, 4, 5, 6]" :disabled-menus="[]"
-        @change="onChange"
-        :config="{ mode: 'markdown' }"
-        @upload-image="handleUploadImage"
-        :key="userConfigStore.isDarkEnabled"
-        />
-
-    </div>
+  <div :class="{ 'dark-mode': userConfigStore.isDarkEnabled }" style="width: 100%">
+    <component
+      :is="MarkdownPreview"
+      :modelValue="modelValue"
+      :height="height + 'px'"
+      :include-level="[1, 2, 3, 4, 5, 6]"
+      :disabled-menus="[]"
+      @change="onChange"
+      :config="{ mode: 'markdown' }"
+      @upload-image="handleUploadImage"
+      :key="userConfigStore.isDarkEnabled"
+    />
+  </div>
 </template>
 
 <script setup>
@@ -27,23 +28,27 @@ import { createMarkdownPreview } from '@/utils/markdown-config'
 // ============================================================
 // 使用 computed 每次重新创建组件
 const MarkdownPreview = computed(() => {
-  console.log('创建主题:', userConfigStore.isDarkEnabled?"vuepress":"github")
-  return createMarkdownPreview(userConfigStore.isDarkEnabled?"vuepress":"github", false, configStore.isCodeBlockLineNumberEnabled)
+  console.log('创建主题:', userConfigStore.isDarkEnabled ? 'vuepress' : 'github')
+  return createMarkdownPreview(
+    userConfigStore.isDarkEnabled ? 'vuepress' : 'github',
+    false,
+    configStore.isCodeBlockLineNumberEnabled
+  )
 })
 
 const props = defineProps({
-    modelValue: {
-        type: String
-    },
-    height: {
-        type: Number,
-        default: 500
-    },
-    // 上传回调名称，默认使用 'default'
-    uploadHandler: {
-        type: String,
-        default: 'default'
-    }
+  modelValue: {
+    type: String
+  },
+  height: {
+    type: Number,
+    default: 500
+  },
+  // 上传回调名称，默认使用 'default'
+  uploadHandler: {
+    type: String,
+    default: 'default'
+  }
 })
 
 const emit = defineEmits(['update:modelValue', 'htmlContent'])
@@ -51,62 +56,61 @@ const emit = defineEmits(['update:modelValue', 'htmlContent'])
 // ============================================================
 // 方法
 // ============================================================
-const onChange = (markdownContent, htmlContent) =>{
-    emit('update:modelValue', markdownContent)
-    // emit('htmlContent', htmlContent)
+const onChange = (markdownContent, htmlContent) => {
+  emit('update:modelValue', markdownContent)
+  // emit('htmlContent', htmlContent)
 }
 
 // 默认上传处理器（文章内容图片）
-const handleDefaultUpload  = async (event, insertImage, files) => {
-    const formData = new FormData()
-    formData.append('content', files[0])
-    try {
-        // t_upload_request：内容图片请求
-        const res = await uploadApi(formData)
-        insertImage({
-            url: res.data,
-            desc: '图片描述的信息',
-            // width: 'auto',
-            // height: 'auto',
-        })
-    } catch (error) {
-        console.error('上传失败', error)
-    }
+const handleDefaultUpload = async (event, insertImage, files) => {
+  const formData = new FormData()
+  formData.append('content', files[0])
+  try {
+    // t_upload_request：内容图片请求
+    const res = await uploadApi(formData)
+    insertImage({
+      url: res.data,
+      desc: '图片描述的信息'
+      // width: 'auto',
+      // height: 'auto',
+    })
+  } catch (error) {
+    console.error('上传失败', error)
+  }
 }
 
 // 公告内容图片上传处理器
 const handleNoticeUpload = async (event, insertImage, files) => {
-    const formData = new FormData()
-    formData.append('notice', files[0])
-    try {
-        // 使用公告专用上传接口
-        const { noticeUploadApi } = await import('@/api/notice')
-        const res = await noticeUploadApi(formData)
-        insertImage({
-            url: res.data,
-            desc: '公告图片',
-        })
-    } catch (error) {
-        console.error('公告图片上传失败', error)
-    }
+  const formData = new FormData()
+  formData.append('notice', files[0])
+  try {
+    // 使用公告专用上传接口
+    const { noticeUploadApi } = await import('@/api/notice')
+    const res = await noticeUploadApi(formData)
+    insertImage({
+      url: res.data,
+      desc: '公告图片'
+    })
+  } catch (error) {
+    console.error('公告图片上传失败', error)
+  }
 }
 
 // 自定义上传处理器映射表
 const uploadHandlers = {
-    default: handleDefaultUpload,
-    notice: handleNoticeUpload,
+  default: handleDefaultUpload,
+  notice: handleNoticeUpload
 }
 
 // 根据 props.uploadHandler 动态选择上传处理器
 const handleUploadImage = async (event, insertImage, files) => {
-    console.log('[Markdown] uploadHandler:', props.uploadHandler)
-    const handler = uploadHandlers[props.uploadHandler] || uploadHandlers.default
-    await handler(event, insertImage, files)
+  console.log('[Markdown] uploadHandler:', props.uploadHandler)
+  const handler = uploadHandlers[props.uploadHandler] || uploadHandlers.default
+  await handler(event, insertImage, files)
 }
 </script>
 
 <style lang="scss" scoped>
-
 /* 修复全屏时编辑器高度不撑满 → 下半留白 */
 :deep(.v-md-textarea-editor) {
   min-height: 100%;
@@ -138,7 +142,7 @@ body:has(.v-md-editor--fullscreen) .tags-view {
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background-color: color-mix(in srgb, var(--el-color-primary) 45%, transparent) !important;
+  background-color: color-mix(in srgb, var(--el-color-primary) 45%, transparent) !important;
 }
 ::-webkit-scrollbar-track {
   background: transparent;

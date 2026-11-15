@@ -2,7 +2,9 @@
 <template>
   <div class="logo logo-glitch-scan">
     <LogoIcon :hide-image="hideImage" />
-    <p v-if="!hideText" :style="hideImage ? {flex:'1', textAlign:'center', fontSize:'22px'} : {}">{{ settingStore.title }}</p>
+    <p v-if="!hideText" :style="hideImage ? { flex: '1', textAlign: 'center', fontSize: '22px' } : {}">
+      {{ settingStore.title }}
+    </p>
   </div>
 </template>
 
@@ -68,14 +70,37 @@ const settingStore = useSettingStore()
 }
 
 @keyframes scan-sweep {
-  0%   { left: -15%; }
-  100% { left: 110%; }
+  0% {
+    left: -15%;
+  }
+  100% {
+    left: 110%;
+  }
 }
 
 @keyframes glitch-text {
-  0%, 90%, 92.5%, 95%, 97.5%, 100% { text-shadow: none; }
-  91%   { text-shadow: -2px 0 var(--el-color-primary-light-3), 2px 0 var(--el-color-primary-light-5); }
-  93.5% { text-shadow: 2px 0 var(--el-color-primary-light-3), -2px 0 var(--el-color-primary-light-5); }
-  96%   { text-shadow: -1px 0 var(--el-color-primary-light-3), 1px 0 var(--el-color-primary-light-5); }
+  0%,
+  90%,
+  92.5%,
+  95%,
+  97.5%,
+  100% {
+    text-shadow: none;
+  }
+  91% {
+    text-shadow:
+      -2px 0 var(--el-color-primary-light-3),
+      2px 0 var(--el-color-primary-light-5);
+  }
+  93.5% {
+    text-shadow:
+      2px 0 var(--el-color-primary-light-3),
+      -2px 0 var(--el-color-primary-light-5);
+  }
+  96% {
+    text-shadow:
+      -1px 0 var(--el-color-primary-light-3),
+      1px 0 var(--el-color-primary-light-5);
+  }
 }
 </style>

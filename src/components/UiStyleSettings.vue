@@ -1,10 +1,6 @@
 <template>
   <div class="ui-style-settings">
-    <el-radio-group
-      :model-value="uiStore.uiMode"
-      @change="onStyleChange"
-      size="small"
-    >
+    <el-radio-group :model-value="uiStore.uiMode" @change="onStyleChange" size="small">
       <el-radio-button value="full">实心</el-radio-button>
       <el-radio-button value="plain">描边</el-radio-button>
     </el-radio-group>

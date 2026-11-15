@@ -1,5 +1,5 @@
-import { routes, tempRoutes, ADMIN_ONLY_PATHS, SHOW_DEMO_PAGES } from "@/router"
-import { useUserStore } from "@/store/user"
+import { routes, tempRoutes, ADMIN_ONLY_PATHS, SHOW_DEMO_PAGES } from '@/router'
+import { useUserStore } from '@/store/user'
 
 // 获取动态路由组件（重构后的版本）
 export function getDynamicRouteComponents(excludes = []) {
@@ -8,7 +8,7 @@ export function getDynamicRouteComponents(excludes = []) {
 
   // 递归扁平化路由树
   const flattenRoutes = (routes) => {
-    return routes.flatMap(route => {
+    return routes.flatMap((route) => {
       const components = []
 
       // 检查是否在排除列表中
@@ -41,16 +41,21 @@ export function getDynamicRouteComponents(excludes = []) {
 
 // 转换格式函数
 const convertToDesiredFormat = (components) => {
-  return components.map(item => ({
+  return components.map((item) => ({
     path: item.path,
-    name: item.name ? item.name.toLowerCase().replace(/([a-z])([A-Z])/g, '$1-$2').replace(/\s+/g, '-') : 'index',
+    name: item.name
+      ? item.name
+          .toLowerCase()
+          .replace(/([a-z])([A-Z])/g, '$1-$2')
+          .replace(/\s+/g, '-')
+      : 'index',
     component: item.component
   }))
 }
 
 // 获取本地路由组件
 export function getLocalRouteComponents(excludes = []) {
-  return routes.flatMap(route => {
+  return routes.flatMap((route) => {
     // 1. 主路由排除检查
     if (excludes.includes(route.name)) {
       return [] // 如果主路由被排除，直接返回空数组（包括它的所有子路由）
@@ -70,7 +75,7 @@ export function getLocalRouteComponents(excludes = []) {
 
     // 添加子路由组件
     if (route.children) {
-      route.children.forEach(child => {
+      route.children.forEach((child) => {
         // 2. 子路由排除检查
         if (!excludes.includes(child.name) && child.component) {
           components.push({
@@ -100,12 +105,12 @@ export function getLocalRouteMenuItems() {
     items.push({
       title: route.meta.title,
       icon: route.meta?.icon || 'ep:menu',
-      path: route.path,
+      path: route.path
     })
   }
 
   // 1. 静态本地路由（仪表盘/基本资料/重置密码/测试）
-  routes.forEach(route => {
+  routes.forEach((route) => {
     pushItem(route)
     if (route.children) route.children.forEach(pushItem)
   })
@@ -141,9 +146,9 @@ export function flattenMenuPaths(menuData) {
   const paths = new Set()
   function walk(nodes, parentPath) {
     if (!nodes || !nodes.length) return
-    nodes.forEach(node => {
+    nodes.forEach((node) => {
       // 拼接完整路径：父路径 + '/' + 节点 path/name
-      const fullPath = parentPath ? parentPath + '/' + (node.path || node.name || '') : (node.path || '')
+      const fullPath = parentPath ? parentPath + '/' + (node.path || node.name || '') : node.path || ''
       if (fullPath) paths.add(fullPath)
       if (node.children) walk(node.children, fullPath)
     })

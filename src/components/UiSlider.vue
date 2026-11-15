@@ -26,7 +26,7 @@ defineProps({
   max: { type: Number, default: 100 },
   step: { type: Number, default: 5 },
   /** tooltip 格式化函数 */
-  formatTooltip: { type: Function, default: undefined },
+  formatTooltip: { type: Function, default: undefined }
 })
 
 defineEmits(['update:modelValue'])

@@ -1,36 +1,35 @@
 <template>
-    <div class="app-container">
-      <!-- ===== 展开/折叠工具栏 + 授权角色（sticky 固定） ===== -->
-      <div class="auth-header" :class="{ 'page-theme': settingStore.pageTheme }">
-        <div class="auth-toolbar">
-          <el-button text size="small" @click="handleToggleExpand">
-            <el-icon><component :is="treeExpanded ? 'Fold' : 'Expand'" /></el-icon> {{ treeExpanded ? '全部折叠' : '全部展开' }}
-          </el-button>
-          <SmartMenuSearch action-mode="expand" @expand-menu="handleExpandMenu" />
-        </div>
-        <div style="margin: 10px 0;">
-          授权角色：{{ route.query.roleName }}
-        </div>
+  <div class="app-container">
+    <!-- ===== 展开/折叠工具栏 + 授权角色（sticky 固定） ===== -->
+    <div class="auth-header" :class="{ 'page-theme': settingStore.pageTheme }">
+      <div class="auth-toolbar">
+        <el-button text size="small" @click="handleToggleExpand">
+          <el-icon><component :is="treeExpanded ? 'Fold' : 'Expand'" /></el-icon>
+          {{ treeExpanded ? '全部折叠' : '全部展开' }}
+        </el-button>
+        <SmartMenuSearch action-mode="expand" @expand-menu="handleExpandMenu" />
       </div>
-      <el-tree
-        v-loading="treeLoading"
-        class="tree-with-line"
-        :class="[lineClass, authChildClass, { 'page-theme': settingStore.pageTheme }]"
-        style="margin: 12px 0"
-        ref="treeRef"
-        :data="sysMenuList"
-        node-key="id"
-        show-checkbox
-        :props="defaultProps"
-        :empty-text="treeLoading ? '' : '暂无菜单数据'"
-      />
-      <!-- 加载期间隐藏：空树只有 60px 高，按钮会贴在加载条下面，加载完又跳下 148px -->
-      <div v-if="!treeLoading" style="padding: 20px 20px;">
-        <el-button size="small" type="primary" :loading="loading" @click="save" plain>保存</el-button>
-        <el-button size="small" type="info" @click="$router.push('/system/sysRole')" plain>返回</el-button>
-      </div>
+      <div style="margin: 10px 0">授权角色：{{ route.query.roleName }}</div>
     </div>
-  </template>
+    <el-tree
+      v-loading="treeLoading"
+      class="tree-with-line"
+      :class="[lineClass, authChildClass, { 'page-theme': settingStore.pageTheme }]"
+      style="margin: 12px 0"
+      ref="treeRef"
+      :data="sysMenuList"
+      node-key="id"
+      show-checkbox
+      :props="defaultProps"
+      :empty-text="treeLoading ? '' : '暂无菜单数据'"
+    />
+    <!-- 加载期间隐藏：空树只有 60px 高，按钮会贴在加载条下面，加载完又跳下 148px -->
+    <div v-if="!treeLoading" style="padding: 20px 20px">
+      <el-button size="small" type="primary" :loading="loading" @click="save" plain>保存</el-button>
+      <el-button size="small" type="info" @click="$router.push('/system/sysRole')" plain>返回</el-button>
+    </div>
+  </div>
+</template>
 
 <script setup>
 import { computed, nextTick, ref, watch, onBeforeUnmount } from 'vue'
@@ -53,7 +52,7 @@ const router = useRouter()
 const settingStore = useSettingStore()
 
 const props = defineProps({
-  id: String,
+  id: String
 })
 
 const loading = ref(false)
@@ -63,59 +62,64 @@ const sysMenuList = ref([])
 const treeRef = ref(null)
 const defaultProps = {
   children: 'children',
-  label: 'name',
+  label: 'name'
 }
 
 // t_role_request: 获取角色菜单数据请求
 // 新请求先中断上一次，避免切换角色后旧响应还写回数据
 let listController = null
 const render = async () => {
-    listController?.abort()
-    listController = new AbortController()
-    const { signal } = listController
-    // 开启 loading 动效
-    treeLoading.value = true
-    try {
-      const roleId = route.query.id
-      if (!roleId) {
-        return
-      }
-      const result = await allocMenusApi(roleId, signal)
-      sysMenuList.value = result.data
-      await nextTick()
-      const checkedIds = getCheckedIds(sysMenuList.value)
-      // console.log('getPermissions() checkedIds', checkedIds);
-      treeRef.value?.setCheckedKeys(checkedIds)
-    } catch (error) {
-      if (!signal.aborted) console.error('获取角色权限列表失败:', error)
-    } finally {
-      // 已中断时 loading 归新请求管，这里不复位
-      if (!signal.aborted) treeLoading.value = false
+  listController?.abort()
+  listController = new AbortController()
+  const { signal } = listController
+  // 开启 loading 动效
+  treeLoading.value = true
+  try {
+    const roleId = route.query.id
+    if (!roleId) {
+      return
     }
+    const result = await allocMenusApi(roleId, signal)
+    sysMenuList.value = result.data
+    await nextTick()
+    const checkedIds = getCheckedIds(sysMenuList.value)
+    // console.log('getPermissions() checkedIds', checkedIds);
+    treeRef.value?.setCheckedKeys(checkedIds)
+  } catch (error) {
+    if (!signal.aborted) console.error('获取角色权限列表失败:', error)
+  } finally {
+    // 已中断时 loading 归新请求管，这里不复位
+    if (!signal.aborted) treeLoading.value = false
+  }
 }
 
 render()
 
 // 组件复用时（同一路由不同 query），自动重新请求
-watch(() => route.query.id, () => { if (route.query.id) render() })
+watch(
+  () => route.query.id,
+  () => {
+    if (route.query.id) render()
+  }
+)
 
 // 关闭当前标签页时中断在途请求
 onBeforeUnmount(() => listController?.abort())
 
 // 得到所有选中的 id 列表（递归收集所有 select 为 true 的叶子节点）
 const getCheckedIds = (auths) => {
-    const ids = []
-    const walk = (nodes) => {
-      nodes.forEach(item => {
-        if (item.select && item.children.length === 0) {
-          ids.push(item.id)
-        } else if (item.children && item.children.length > 0) {
-          walk(item.children)
-        }
-      })
-    }
-    walk(auths)
-    return ids
+  const ids = []
+  const walk = (nodes) => {
+    nodes.forEach((item) => {
+      if (item.select && item.children.length === 0) {
+        ids.push(item.id)
+      } else if (item.children && item.children.length > 0) {
+        walk(item.children)
+      }
+    })
+  }
+  walk(auths)
+  return ids
 }
 
 // ============================================================
@@ -138,13 +142,17 @@ const handleToggleExpand = () => {
 /** 全部展开 */
 const handleExpandAll = () => {
   const nodes = treeRef.value?.store?.nodesMap || {}
-  Object.values(nodes).forEach(node => { node.expanded = true })
+  Object.values(nodes).forEach((node) => {
+    node.expanded = true
+  })
 }
 
 /** 全部折叠 */
 const handleCollapseAll = () => {
   const nodes = treeRef.value?.store?.nodesMap || {}
-  Object.values(nodes).forEach(node => { node.expanded = false })
+  Object.values(nodes).forEach((node) => {
+    node.expanded = false
+  })
 }
 
 let highlightTimer = null
@@ -163,7 +171,7 @@ const handleExpandMenu = (item) => {
   const targetId = ancestorIds[ancestorIds.length - 1]
 
   // 已展开 + 还在高亮中 → 只检查滚动，其余跳过
-  const ancestorsExpanded = ancestorIds.slice(0, -1).every(id => {
+  const ancestorsExpanded = ancestorIds.slice(0, -1).every((id) => {
     const node = treeRef.value?.store?.nodesMap[id]
     return node?.expanded
   })
@@ -174,9 +182,7 @@ const handleExpandMenu = (item) => {
   }
 
   const targetRow = findRowById(sysMenuList.value, targetId)
-  const expandIds = targetRow?.children?.length
-    ? ancestorIds
-    : ancestorIds.slice(0, -1)
+  const expandIds = targetRow?.children?.length ? ancestorIds : ancestorIds.slice(0, -1)
 
   if (expandIds.length === 0) {
     nextTick(() => {
@@ -221,7 +227,7 @@ const handleExpandMenu = (item) => {
 
 /** 移除所有骨架屏 */
 const removeTreeLoading = () => {
-  document.querySelectorAll('.tree-node-loading').forEach(el => el.classList.remove('tree-node-loading'))
+  document.querySelectorAll('.tree-node-loading').forEach((el) => el.classList.remove('tree-node-loading'))
 }
 
 /** 滚动到目标节点（距 sticky 头部下方 10px） */
@@ -271,21 +277,21 @@ const userStore = useUserStore()
 
 // t_role_request: 为角色分配菜单请求
 const save = async () => {
-    // 获得当前所有选中包括上级所组成的数组
-    const allCheckedNodes = treeRef.value.getCheckedNodes(false, true)
-    // console.log('selectedArr', allCheckedNodes)
-     // 获得当前所有选中包括上级所组成的 ids
-    let idList = allCheckedNodes.map(node => node.id)
-    // console.log('selectedIds', idList)
-    let assignMenuVo = {
-          roleId: route.query.id,
-          menuIdList: idList
-        }
-    await doAllocMenusApi(assignMenuVo)
-    loading.value = true
-    msg.primary('分配权限成功')
-    router.push('/system/sysRole')
-    /* if(userStore.userInfo.id != 1){
+  // 获得当前所有选中包括上级所组成的数组
+  const allCheckedNodes = treeRef.value.getCheckedNodes(false, true)
+  // console.log('selectedArr', allCheckedNodes)
+  // 获得当前所有选中包括上级所组成的 ids
+  let idList = allCheckedNodes.map((node) => node.id)
+  // console.log('selectedIds', idList)
+  let assignMenuVo = {
+    roleId: route.query.id,
+    menuIdList: idList
+  }
+  await doAllocMenusApi(assignMenuVo)
+  loading.value = true
+  msg.primary('分配权限成功')
+  router.push('/system/sysRole')
+  /* if(userStore.userInfo.id != 1){
         // 清空路由
         clearRoute(userStore.userMenu)
         // 重新加载路由配置文件和 pinia 数据
@@ -303,9 +309,7 @@ const save = async () => {
           })
         }
     } */
-
 }
-
 </script>
 
 <style lang="scss" scoped>
@@ -355,8 +359,12 @@ const save = async () => {
 }
 
 @keyframes tree-shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 // ============================================================
@@ -441,11 +449,16 @@ const save = async () => {
     padding-right: 62px;
   }
   // depth 1 → 20px（specificity 高一阶，覆盖 depth 0）
-  .el-tree-node__children .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon:not(.is-leaf)) > .el-tree-node__content {
+  .el-tree-node__children
+    .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon:not(.is-leaf))
+    > .el-tree-node__content {
     padding-right: 38px;
   }
   // depth 2 → 16px
-  .el-tree-node__children .el-tree-node__children .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon:not(.is-leaf)) > .el-tree-node__content {
+  .el-tree-node__children
+    .el-tree-node__children
+    .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon:not(.is-leaf))
+    > .el-tree-node__content {
     padding-right: 14px;
   }
   // depth 3 → 12px
@@ -480,16 +493,28 @@ const save = async () => {
 // 连接线样式：none / solid / dashed 由 configStore 动态切换
 // ============================================================
 :deep(.tree-line-none .el-tree-node) {
-  &::before { border-left: none !important; }
-  &::after  { border-top: none !important; }
+  &::before {
+    border-left: none !important;
+  }
+  &::after {
+    border-top: none !important;
+  }
 }
 :deep(.tree-line-solid .el-tree-node) {
-  &::before { border-left: 1px solid var(--el-color-primary) !important; }
-  &::after  { border-top: 1px solid var(--el-color-primary) !important; }
+  &::before {
+    border-left: 1px solid var(--el-color-primary) !important;
+  }
+  &::after {
+    border-top: 1px solid var(--el-color-primary) !important;
+  }
 }
 :deep(.tree-line-dashed .el-tree-node) {
-  &::before { border-left: 1px dashed var(--el-color-primary) !important; }
-  &::after  { border-top: 1px dashed var(--el-color-primary) !important; }
+  &::before {
+    border-left: 1px dashed var(--el-color-primary) !important;
+  }
+  &::after {
+    border-top: 1px dashed var(--el-color-primary) !important;
+  }
 }
 
 // ============================================================
@@ -497,13 +522,22 @@ const save = async () => {
 // ============================================================
 
 // 子节点 — 内容宽
-:deep(.tree-auth-child-content .el-tree-node__children .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon.is-leaf) > .el-tree-node__content) {
+:deep(
+  .tree-auth-child-content
+    .el-tree-node__children
+    .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon.is-leaf)
+    > .el-tree-node__content
+) {
   width: fit-content;
   padding-right: 14px !important;
 }
 
 // 子节点 — 占满（默认，无需覆盖）
-:deep(.tree-auth-child-fill .el-tree-node__children .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon.is-leaf)) {
-    width: 100%;
+:deep(
+  .tree-auth-child-fill
+    .el-tree-node__children
+    .el-tree-node:has(> .el-tree-node__content > .el-tree-node__expand-icon.is-leaf)
+) {
+  width: 100%;
 }
 </style>

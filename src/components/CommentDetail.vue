@@ -86,96 +86,99 @@
       <!-- 谁回复了我 -->
       <div class="sub-title">谁回复了我（{{ whoRepliedToMe.length }}）</div>
       <div class="reply-group" v-if="whoRepliedToMe.length > 0">
-          <div v-for="reply in whoRepliedToMe" :key="reply.id" class="comment-card">
-              <div class="comment-card-header">
-                  <el-avatar :size="28" :src="reply.userAvatar || defaultAvatar" />
-                  <div class="comment-card-info">
-                      <span class="username">{{ reply.username }}</span>
-                      <span class="time">{{ reply.createTime }}</span>
-                  </div>
-              </div>
-              <div class="comment-card-content">
-                  <span v-if="reply.toCommentId !== reply.rootId && reply.toCommentUserName" class="reply-tag">
-                      @{{ reply.toCommentUserName }}
-                  </span>
-                  {{ reply.content }}
-              </div>
+        <div v-for="reply in whoRepliedToMe" :key="reply.id" class="comment-card">
+          <div class="comment-card-header">
+            <el-avatar :size="28" :src="reply.userAvatar || defaultAvatar" />
+            <div class="comment-card-info">
+              <span class="username">{{ reply.username }}</span>
+              <span class="time">{{ reply.createTime }}</span>
+            </div>
           </div>
+          <div class="comment-card-content">
+            <span v-if="reply.toCommentId !== reply.rootId && reply.toCommentUserName" class="reply-tag">
+              @{{ reply.toCommentUserName }}
+            </span>
+            {{ reply.content }}
+          </div>
+        </div>
       </div>
       <div v-else class="empty-tip">暂无回复</div>
     </div>
 
     <!-- 情况 3：嵌套评论（回复子评论）- 展示父评论 + 被回复评论 + 当前评论（当前高亮） -->
     <div v-else-if="detailMode === 'nestedReply'" class="detail-box">
-        <!-- 父评论 -->
-        <div class="sub-title">父评论</div>
-        <div class="comment-card">
+      <!-- 父评论 -->
+      <div class="sub-title">父评论</div>
+      <div class="comment-card">
+        <div class="comment-card-header">
+          <el-avatar :size="32" :src="parentComment?.userAvatar || defaultAvatar" />
+          <div class="comment-card-info">
+            <span class="username">{{ parentComment?.username || '未知用户' }}</span>
+            <span class="time">{{ parentComment?.createTime || '未知时间' }}</span>
+          </div>
+        </div>
+        <div class="comment-card-content">{{ parentComment?.content || '无内容' }}</div>
+      </div>
+
+      <!-- 回复关联：被回复评论 + 当前回复（在同一个容器内） -->
+      <div class="sub-title">回复关联</div>
+      <div class="reply-group">
+        <!-- 被回复的评论 -->
+        <div class="comment-card replied-card">
+          <div class="comment-card-header">
+            <el-avatar :size="28" :src="replyToComment?.userAvatar || defaultAvatar" />
+            <div class="comment-card-info">
+              <span class="username">{{ replyToComment?.username || '未知用户' }}</span>
+              <span class="time">{{ replyToComment?.createTime || '未知时间' }}</span>
+            </div>
+          </div>
+          <div class="comment-card-content">
+            <span
+              v-if="replyToComment?.toCommentId !== replyToComment?.rootId && replyToComment?.toCommentUserName"
+              class="reply-tag"
+            >
+              @{{ replyToComment.toCommentUserName }}
+            </span>
+            {{ replyToComment?.content || '无内容' }}
+          </div>
+
+          <!-- 当前嵌套评论（左边距 + 高亮） -->
+          <div class="comment-card current-card current-reply">
             <div class="comment-card-header">
-                <el-avatar :size="32" :src="parentComment?.userAvatar || defaultAvatar" />
-                <div class="comment-card-info">
-                    <span class="username">{{ parentComment?.username || '未知用户' }}</span>
-                    <span class="time">{{ parentComment?.createTime || '未知时间' }}</span>
-                </div>
+              <el-avatar :size="28" :src="comment.userAvatar || defaultAvatar" />
+              <div class="comment-card-info">
+                <span class="username">{{ comment.username }}</span>
+                <span class="time">{{ comment.createTime }}</span>
+              </div>
             </div>
-            <div class="comment-card-content">{{ parentComment?.content || '无内容' }}</div>
+            <div class="comment-card-content">
+              <span class="reply-tag">@{{ replyToComment?.username }}</span>
+              {{ comment.content }}
+            </div>
+          </div>
         </div>
+      </div>
 
-        <!-- 回复关联：被回复评论 + 当前回复（在同一个容器内） -->
-        <div class="sub-title">回复关联</div>
-        <div class="reply-group">
-            <!-- 被回复的评论 -->
-            <div class="comment-card replied-card">
-                <div class="comment-card-header">
-                    <el-avatar :size="28" :src="replyToComment?.userAvatar || defaultAvatar" />
-                    <div class="comment-card-info">
-                        <span class="username">{{ replyToComment?.username || '未知用户' }}</span>
-                        <span class="time">{{ replyToComment?.createTime || '未知时间' }}</span>
-                    </div>
-                </div>
-                <div class="comment-card-content">
-                    <span v-if="replyToComment?.toCommentId !== replyToComment?.rootId && replyToComment?.toCommentUserName" class="reply-tag">
-                        @{{ replyToComment.toCommentUserName }}
-                    </span>
-                    {{ replyToComment?.content || '无内容' }}
-                </div>
-
-            <!-- 当前嵌套评论（左边距 + 高亮） -->
-            <div class="comment-card current-card current-reply">
-                <div class="comment-card-header">
-                    <el-avatar :size="28" :src="comment.userAvatar || defaultAvatar" />
-                    <div class="comment-card-info">
-                        <span class="username">{{ comment.username }}</span>
-                        <span class="time">{{ comment.createTime }}</span>
-                    </div>
-                </div>
-                <div class="comment-card-content">
-                    <span class="reply-tag">@{{ replyToComment?.username }}</span>
-                    {{ comment.content }}
-                </div>
+      <!-- 谁回复了我 -->
+      <div class="sub-title">谁回复了我（{{ whoRepliedToMe.length }}）</div>
+      <div class="reply-group" v-if="whoRepliedToMe.length > 0">
+        <div v-for="reply in whoRepliedToMe" :key="reply.id" class="comment-card">
+          <div class="comment-card-header">
+            <el-avatar :size="28" :src="reply.userAvatar || defaultAvatar" />
+            <div class="comment-card-info">
+              <span class="username">{{ reply.username }}</span>
+              <span class="time">{{ reply.createTime }}</span>
             </div>
-            </div>
+          </div>
+          <div class="comment-card-content">
+            <span v-if="reply.toCommentId !== reply.rootId && reply.toCommentUserName" class="reply-tag">
+              @{{ reply.toCommentUserName }}
+            </span>
+            {{ reply.content }}
+          </div>
         </div>
-
-        <!-- 谁回复了我 -->
-        <div class="sub-title">谁回复了我（{{ whoRepliedToMe.length }}）</div>
-        <div class="reply-group" v-if="whoRepliedToMe.length > 0">
-            <div v-for="reply in whoRepliedToMe" :key="reply.id" class="comment-card">
-                <div class="comment-card-header">
-                    <el-avatar :size="28" :src="reply.userAvatar || defaultAvatar" />
-                    <div class="comment-card-info">
-                        <span class="username">{{ reply.username }}</span>
-                        <span class="time">{{ reply.createTime }}</span>
-                    </div>
-                </div>
-                <div class="comment-card-content">
-                    <span v-if="reply.toCommentId !== reply.rootId && reply.toCommentUserName" class="reply-tag">
-                        @{{ reply.toCommentUserName }}
-                    </span>
-                    {{ reply.content }}
-                </div>
-            </div>
-        </div>
-        <div v-else class="empty-tip">暂无回复</div>
+      </div>
+      <div v-else class="empty-tip">暂无回复</div>
     </div>
 
     <!-- 加载中 -->
@@ -206,12 +209,12 @@ const props = defineProps({
   },
   // 新增：排序参数
   sortField: {
-      type: String,
-      default: 'create_time'
+    type: String,
+    default: 'create_time'
   },
   sortOrder: {
-      type: String,
-      default: 'DESC'
+    type: String,
+    default: 'DESC'
   }
 })
 
@@ -222,15 +225,15 @@ const emit = defineEmits(['loaded', 'error'])
 // 数据
 // ============================================================
 const loading = ref(false)
-const detailMode = ref(null)  // 'parent', 'childReply', 'nestedReply'
-const children = ref([])      // 子评论列表（情况 1 使用）
+const detailMode = ref(null) // 'parent', 'childReply', 'nestedReply'
+const children = ref([]) // 子评论列表（情况 1 使用）
 // 子评论滚动分页状态
-const childrenPage = ref(0)          // 已加载页码
-const childrenLoading = ref(false)   // 加载中
-const hasMoreChildren = ref(true)    // 是否还有更多
-const loadMoreRef = ref(null)        // 滚动触底哨兵元素
-const parentComment = ref(null)  // 父评论信息（情况 2、3 使用）
-const replyToComment = ref(null)  // 被回复的评论（情况 3 使用）
+const childrenPage = ref(0) // 已加载页码
+const childrenLoading = ref(false) // 加载中
+const hasMoreChildren = ref(true) // 是否还有更多
+const loadMoreRef = ref(null) // 滚动触底哨兵元素
+const parentComment = ref(null) // 父评论信息（情况 2、3 使用）
+const replyToComment = ref(null) // 被回复的评论（情况 3 使用）
 // 谁回复了我
 const whoRepliedToMe = ref([])
 
@@ -241,12 +244,12 @@ const defaultAvatar = 'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726
 // ============================================================
 // 评论查询失败时的降级兜底数据
 const fallbackComment = (comment) => {
-    return {
-        username: comment.toCommentUserName || '用户已注销',
-        content: '该评论已被删除',
-        createTime: '',
-        userAvatar: comment.toCommentUserAvatar || null
-    }
+  return {
+    username: comment.toCommentUserName || '用户已注销',
+    content: '该评论已被删除',
+    createTime: '',
+    userAvatar: comment.toCommentUserAvatar || null
+  }
 }
 
 // t_comment_request：子评论列表请求
@@ -264,7 +267,7 @@ const loadChildren = async (page) => {
       sortOrder: props.sortOrder
     })
     // 后端第一页会把父评论放在首位，需过滤掉
-    const items = (res.data.items || []).filter(item => item.id !== props.comment.id)
+    const items = (res.data.items || []).filter((item) => item.id !== props.comment.id)
     children.value = page === 1 ? items : [...children.value, ...items]
     childrenPage.value = page
     // 返回数量不足一页说明已全部加载完
@@ -276,17 +279,21 @@ const loadChildren = async (page) => {
 
 // 滚动到底自动加载更多子评论（哨兵元素进入视口即触发）
 let loadMoreObserver = null
-watch(loadMoreRef, (el) => {
-  loadMoreObserver?.disconnect()
-  if (el) {
-    loadMoreObserver = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && hasMoreChildren.value && !childrenLoading.value) {
-        loadChildren(childrenPage.value + 1)
-      }
-    })
-    loadMoreObserver.observe(el)
-  }
-}, { flush: 'post' })
+watch(
+  loadMoreRef,
+  (el) => {
+    loadMoreObserver?.disconnect()
+    if (el) {
+      loadMoreObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && hasMoreChildren.value && !childrenLoading.value) {
+          loadChildren(childrenPage.value + 1)
+        }
+      })
+      loadMoreObserver.observe(el)
+    }
+  },
+  { flush: 'post' }
+)
 
 onBeforeUnmount(() => {
   loadMoreObserver?.disconnect()
@@ -318,39 +325,39 @@ const loadDetail = async () => {
       detailMode.value = 'parent'
       await loadChildren(1)
     } else {
-        // 情况 2 和 3：先查询父评论
-        let parentData = null
-        try {
-          const parentRes = await getCommentByIdApi(comment.rootId)
-          parentData = parentRes.data
-        } catch (error) {
-          parentData = null
-        }
-        parentComment.value = parentData || fallbackComment(comment)
-        const res = await getCommentsApi(1, 999, {
-            rootId: comment.rootId,
-            toCommentId: comment.id  // 后端支持这个参数
-        })
-        // 前端过滤：谁回复了我（toCommentId === comment.id）
-        whoRepliedToMe.value = (res.data.items || []).filter(item => item.toCommentId === comment.id)
-        // 判断当前评论类型
-        if (comment.toCommentUserId !== -1 && comment.toCommentId === comment.rootId) {
-          detailMode.value = 'childReply'
-        } else if (comment.toCommentUserId !== -1 && comment.toCommentId !== comment.rootId) {
-          detailMode.value = 'nestedReply'
-          // 查询被回复的评论
-          let replyToData = null
-          try {
-            const replyToRes = await getCommentByIdApi(comment.toCommentId)
-            replyToData = replyToRes.data
-          } catch (error) {
-            replyToData = null
-          }
-          replyToComment.value = replyToData || fallbackComment(comment)
-        }
+      // 情况 2 和 3：先查询父评论
+      let parentData = null
+      try {
+        const parentRes = await getCommentByIdApi(comment.rootId)
+        parentData = parentRes.data
+      } catch (error) {
+        parentData = null
       }
+      parentComment.value = parentData || fallbackComment(comment)
+      const res = await getCommentsApi(1, 999, {
+        rootId: comment.rootId,
+        toCommentId: comment.id // 后端支持这个参数
+      })
+      // 前端过滤：谁回复了我（toCommentId === comment.id）
+      whoRepliedToMe.value = (res.data.items || []).filter((item) => item.toCommentId === comment.id)
+      // 判断当前评论类型
+      if (comment.toCommentUserId !== -1 && comment.toCommentId === comment.rootId) {
+        detailMode.value = 'childReply'
+      } else if (comment.toCommentUserId !== -1 && comment.toCommentId !== comment.rootId) {
+        detailMode.value = 'nestedReply'
+        // 查询被回复的评论
+        let replyToData = null
+        try {
+          const replyToRes = await getCommentByIdApi(comment.toCommentId)
+          replyToData = replyToRes.data
+        } catch (error) {
+          replyToData = null
+        }
+        replyToComment.value = replyToData || fallbackComment(comment)
+      }
+    }
 
-      emit('loaded', { mode: detailMode.value, comment: props.comment })
+    emit('loaded', { mode: detailMode.value, comment: props.comment })
   } catch (error) {
     console.error('加载详情失败:', error)
     emit('error', error)
@@ -501,14 +508,14 @@ defineExpose({
 
 // 回复关联容器样式
 .reply-group {
-    background-color: var(--el-fill-color-lighter);
-    border-radius: 8px;
-    padding: 12px;
+  background-color: var(--el-fill-color-lighter);
+  border-radius: 8px;
+  padding: 12px;
 }
 
 // 关联容器内的当前回复（左上边距）
 .reply-group .current-reply {
-    margin-left: 24px;
-    margin-top: 12px;
+  margin-left: 24px;
+  margin-top: 12px;
 }
 </style>

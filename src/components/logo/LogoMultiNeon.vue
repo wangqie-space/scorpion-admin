@@ -15,7 +15,9 @@
       </filter>
     </svg>
     <LogoIcon :hide-image="hideImage" />
-    <p v-if="!hideText" :style="hideImage ? {flex:'1', textAlign:'center', fontSize:'22px'} : {}">{{ settingStore.title }}</p>
+    <p v-if="!hideText" :style="hideImage ? { flex: '1', textAlign: 'center', fontSize: '22px' } : {}">
+      {{ settingStore.title }}
+    </p>
   </div>
 </template>
 
@@ -84,19 +86,51 @@ const settingStore = useSettingStore()
 
 // 心跳脉冲：蓄力→爆发→快速回落→间歇
 @keyframes multi-pulse-sweep {
-  0%, 32%, 100% { background-position: 100% 0; }  // 间歇（暗）
-  40%           { background-position: 30% 0; }    // 蓄力
-  46%           { background-position: 0% 0; }     // 爆发
-  50%           { background-position: 0% 0; }     // 峰值保持
-  54%           { background-position: 100% 0; }   // 快速回落
+  0%,
+  32%,
+  100% {
+    background-position: 100% 0;
+  } // 间歇（暗）
+  40% {
+    background-position: 30% 0;
+  } // 蓄力
+  46% {
+    background-position: 0% 0;
+  } // 爆发
+  50% {
+    background-position: 0% 0;
+  } // 峰值保持
+  54% {
+    background-position: 100% 0;
+  } // 快速回落
 }
 
 // 光晕呼吸：爆发瞬间文字阴影扩散
 @keyframes multi-glow-breathe {
-  0%, 32%, 100% { text-shadow: 0 0 2px color-mix(in srgb, var(--logo-text-color, #fff) 40%, transparent); }
-  40%           { text-shadow: 0 0 6px color-mix(in srgb, var(--logo-text-color, #fff) 60%, transparent), 0 0 12px var(--el-color-primary-light-3); }
-  46%           { text-shadow: 0 0 10px var(--logo-text-color, #fff), 0 0 24px var(--el-color-primary), 0 0 40px var(--el-color-primary-light-3); }
-  50%           { text-shadow: 0 0 10px var(--logo-text-color, #fff), 0 0 24px var(--el-color-primary), 0 0 40px var(--el-color-primary-light-3); }
-  54%           { text-shadow: 0 0 2px color-mix(in srgb, var(--logo-text-color, #fff) 40%, transparent); }
+  0%,
+  32%,
+  100% {
+    text-shadow: 0 0 2px color-mix(in srgb, var(--logo-text-color, #fff) 40%, transparent);
+  }
+  40% {
+    text-shadow:
+      0 0 6px color-mix(in srgb, var(--logo-text-color, #fff) 60%, transparent),
+      0 0 12px var(--el-color-primary-light-3);
+  }
+  46% {
+    text-shadow:
+      0 0 10px var(--logo-text-color, #fff),
+      0 0 24px var(--el-color-primary),
+      0 0 40px var(--el-color-primary-light-3);
+  }
+  50% {
+    text-shadow:
+      0 0 10px var(--logo-text-color, #fff),
+      0 0 24px var(--el-color-primary),
+      0 0 40px var(--el-color-primary-light-3);
+  }
+  54% {
+    text-shadow: 0 0 2px color-mix(in srgb, var(--logo-text-color, #fff) 40%, transparent);
+  }
 }
 </style>

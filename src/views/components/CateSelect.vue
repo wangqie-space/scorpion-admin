@@ -1,14 +1,14 @@
 <template>
-    <el-tree-select
-      v-model="modelValue"
-      :data="cateData"
-      :props="defaultProps"
-      check-strictly
-      :render-after-expand="false"
-      placeholder="请选择分类"
-      style="width: 200px"
-    />
-  </template>
+  <el-tree-select
+    v-model="modelValue"
+    :data="cateData"
+    :props="defaultProps"
+    check-strictly
+    :render-after-expand="false"
+    placeholder="请选择分类"
+    style="width: 200px"
+  />
+</template>
 
 <script setup>
 import { listApi } from '@/api/category'
@@ -31,23 +31,21 @@ const cateData = ref([])
 // 渲染
 // ============================================================
 // t_category_request：分类列表请求
-const render = async() => {
+const render = async () => {
   console.log('分类列表...')
-    const res = await listApi()
-    console.log(res)
-    /* cateData.value = res.data.map(item => {
+  const res = await listApi()
+  console.log(res)
+  /* cateData.value = res.data.map(item => {
         return {
             ...item,
             value: item.id+''
 
         }
     }) */
-    cateData.value = res.data
+  cateData.value = res.data
 }
 
 render()
 </script>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>

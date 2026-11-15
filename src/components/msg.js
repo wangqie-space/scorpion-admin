@@ -8,7 +8,7 @@
 /** 默认配置 */
 const def = {
   grouping: true,
-  offset: 60,
+  offset: 60
 }
 
 /** 合并 customClass */
@@ -23,7 +23,10 @@ function create(defaults) {
     if (typeof message === 'object' && message !== null) {
       // 对象模式消息图标对齐第一行（适配多行 HTML 内容）
       // 对齐与「用哪个图标」无关，自定义 icon 同样要贴首行，故不再按 icon 是否存在分流
-      const customClass = mergeClass(def.customClass, mergeClass(defaults.customClass, mergeClass('msg-icon-top', message.customClass)))
+      const customClass = mergeClass(
+        def.customClass,
+        mergeClass(defaults.customClass, mergeClass('msg-icon-top', message.customClass))
+      )
       return ElMessage({ ...def, ...defaults, ...message, customClass })
     }
     // 字符串模式：msg.primary('hello')
@@ -37,8 +40,8 @@ function create(defaults) {
 // ============================================================
 const success = create({ type: 'success', customClass: 'msg-success' })
 const warning = create({ type: 'warning', customClass: 'msg-warning' })
-const error   = create({ type: 'error',   customClass: 'msg-error' })
-const info    = create({ type: 'info',    customClass: 'msg-info' })
+const error = create({ type: 'error', customClass: 'msg-error' })
+const info = create({ type: 'info', customClass: 'msg-info' })
 
 // ============================================================
 // 主题色方法
@@ -46,7 +49,7 @@ const info    = create({ type: 'info',    customClass: 'msg-info' })
 /** 主题色消息（跟随 themePresets primary） */
 const primary = create({
   type: 'info',
-  customClass: 'msg-primary',
+  customClass: 'msg-primary'
 })
 
 // ============================================================
@@ -56,13 +59,13 @@ const primary = create({
 const topRightHtml = create({
   customClass: 'msg-top-right',
   dangerouslyUseHTMLString: true,
-  offset: 40,
+  offset: 40
 })
 
 /** 底部居中 */
 const bottom = create({
   customClass: 'msg-bottom',
-  offset: 30,
+  offset: 30
 })
 
 // ============================================================
@@ -71,12 +74,12 @@ const bottom = create({
 /** 不自动关闭 */
 const persistent = create({
   duration: 0,
-  showClose: true,
+  showClose: true
 })
 
 /** 带关闭按钮 */
 const closable = create({
-  showClose: true,
+  showClose: true
 })
 
 // ============================================================
@@ -84,22 +87,22 @@ const closable = create({
 // ============================================================
 /** 暗色背景 */
 const dark = create({
-  customClass: 'msg-dark',
+  customClass: 'msg-dark'
 })
 
 /** 圆角 */
 const roundMsg = create({
-  customClass: 'msg-round',
+  customClass: 'msg-round'
 })
 
 /** 描边（plain 风格） */
 const plainMsg = create({
-  customClass: 'msg-plain',
+  customClass: 'msg-plain'
 })
 
 /** 长文本（自动换行，宽度加大） */
 const longText = create({
-  customClass: 'msg-long-text',
+  customClass: 'msg-long-text'
 })
 
 // ============================================================
@@ -123,7 +126,7 @@ export const msg = {
   dark,
   round: roundMsg,
   plain: plainMsg,
-  longText,
+  longText
 }
 
 export default msg

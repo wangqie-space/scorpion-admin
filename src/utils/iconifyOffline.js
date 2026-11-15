@@ -6,7 +6,7 @@ import { addIcon } from '@iconify/vue/dist/offline'
 const loaders = {
   ep: () => import('@iconify-json/ep/icons.json'),
   ri: () => import('@iconify-json/ri/icons.json'),
-  'fa-solid': () => import('@iconify-json/fa-solid/icons.json'),
+  'fa-solid': () => import('@iconify-json/fa-solid/icons.json')
 }
 
 const cache = {}

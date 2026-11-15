@@ -1,6 +1,9 @@
 <template>
   <!-- ===== 主题色点：默认 flex 换行，传 columns 则用 grid ===== -->
-  <div :class="columns ? 'theme-dots-grid' : 'theme-dots-flex'" :style="columns ? { gridTemplateColumns: `repeat(${columns}, 1fr)` } : {}">
+  <div
+    :class="columns ? 'theme-dots-grid' : 'theme-dots-flex'"
+    :style="columns ? { gridTemplateColumns: `repeat(${columns}, 1fr)` } : {}"
+  >
     <span
       v-for="t in themeList"
       :key="t.name"
@@ -63,9 +66,11 @@ function handleThemeChange(name) {
   display: inline-block;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: all .15s;
+  transition: all 0.15s;
 
-  &:hover { transform: scale(1.15); }
+  &:hover {
+    transform: scale(1.15);
+  }
 
   &.active {
     border-color: var(--el-color-primary);
@@ -74,19 +79,22 @@ function handleThemeChange(name) {
 
   // 圆形
   &.dot--circle {
-    width: 22px; height: 22px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
   }
 
   // 矩形（圆角矩形）
   &.dot--rect {
-    width: 32px; height: 22px;
+    width: 32px;
+    height: 22px;
     border-radius: 5px;
   }
 
   // 方形（小圆角）
   &.dot--square {
-    width: 22px; height: 22px;
+    width: 22px;
+    height: 22px;
     border-radius: 3px;
   }
 }

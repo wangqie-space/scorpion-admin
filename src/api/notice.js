@@ -8,7 +8,8 @@ import http from '@/utils/request'
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const noticeListApi = (pageNum, pageSize, searchData, signal) => http.get(`/admin/msg/notice/list/${pageNum}/${pageSize}`, { params: searchData, signal })
+export const noticeListApi = (pageNum, pageSize, searchData, signal) =>
+  http.get(`/admin/msg/notice/list/${pageNum}/${pageSize}`, { params: searchData, signal })
 
 /**
  * 新增公告
@@ -66,22 +67,19 @@ export const noticeUnreadListApi = (pageNum, pageSize) =>
  * @param {Number} noticeId 公告 ID
  * @returns {Promise}
  */
-export const noticeMarkReadApi = (noticeId) =>
-  http.put(`/admin/msg/notice/unread/read/${noticeId}`)
+export const noticeMarkReadApi = (noticeId) => http.put(`/admin/msg/notice/unread/read/${noticeId}`)
 
 /**
  * 一键全部已读
  * @returns {Promise}
  */
-export const noticeMarkAllReadApi = () =>
-  http.delete('/admin/msg/notice/unread/all')
+export const noticeMarkAllReadApi = () => http.delete('/admin/msg/notice/unread/all')
 
 /**
  * 获取未读公告数量
  * @returns {Promise}
  */
-export const noticeUnreadCountApi = () =>
-  http.get('/admin/msg/notice/unread/count')
+export const noticeUnreadCountApi = () => http.get('/admin/msg/notice/unread/count')
 
 /**
  * 获取已读公告列表
@@ -89,22 +87,21 @@ export const noticeUnreadCountApi = () =>
  * @param {Number} pageSize 每页条数
  * @returns {Promise}
  */
-export const noticeReadListApi = (pageNum, pageSize) =>
-  http.get(`/admin/msg/notice/read/list/${pageNum}/${pageSize}`)
+export const noticeReadListApi = (pageNum, pageSize) => http.get(`/admin/msg/notice/read/list/${pageNum}/${pageSize}`)
 
 /**
  * 获取公告详情（含推送目标用户）
  * @param {Number} id 公告 ID
  * @returns {Promise}
  */
-export const noticeDetailApi = (id) =>
-  http.get(`/admin/msg/notice/detail/${id}`)
+export const noticeDetailApi = (id) => http.get(`/admin/msg/notice/detail/${id}`)
 
 /**
  * 上传公告图片
  * @param {FormData} formData 图片表单
  * @returns {Promise}
  */
-export const noticeUploadApi = (formData) => http.post('/admin/upload/notice', formData, {
-  timeout: 35000 // 本次公告图上传请求超时 35 秒
-})
+export const noticeUploadApi = (formData) =>
+  http.post('/admin/upload/notice', formData, {
+    timeout: 35000 // 本次公告图上传请求超时 35 秒
+  })

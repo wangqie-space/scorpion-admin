@@ -4,7 +4,8 @@
     <div class="header-actions">
       <div class="header-left">
         <el-button text size="small" @click="handleToggleExpand">
-          <el-icon><component :is="tableExpanded ? 'Fold' : 'Expand'" /></el-icon> {{ tableExpanded ? '全部折叠' : '全部展开' }}
+          <el-icon><component :is="tableExpanded ? 'Fold' : 'Expand'" /></el-icon>
+          {{ tableExpanded ? '全部折叠' : '全部展开' }}
         </el-button>
         <el-button v-perm="'btn.config.add'" type="primary" @click="handleAddRoot" size="small" plain>
           <el-icon><Plus /></el-icon>
@@ -86,27 +87,13 @@
               size="small"
               style="width: 100%"
             />
-            <el-switch
-              v-else-if="row.type === 'boolean'"
-              v-model="row.editValue"
-              size="small"
-            />
-            <el-input
-              v-else
-              v-model="row.editValue"
-              size="small"
-              style="width: 100%"
-            />
+            <el-switch v-else-if="row.type === 'boolean'" v-model="row.editValue" size="small" />
+            <el-input v-else v-model="row.editValue" size="small" style="width: 100%" />
           </template>
           <template v-else>
             <!-- 展示模式 -->
             <span v-if="row.isObject" class="object-value">对象</span>
-            <el-switch
-              v-else-if="row.type === 'boolean'"
-              v-model="row.value"
-              disabled
-              size="small"
-            />
+            <el-switch v-else-if="row.type === 'boolean'" v-model="row.value" disabled size="small" />
             <el-tag v-else-if="row.type === 'number'" type="info" size="small">
               {{ row.value }}
             </el-tag>
@@ -115,7 +102,12 @@
         </template>
       </el-table-column>
 
-      <el-table-column v-if="showPermColumn(['btn.config.update', 'btn.config.remove', 'btn.config.add'])" label="操作" width="200" fixed="right">
+      <el-table-column
+        v-if="showPermColumn(['btn.config.update', 'btn.config.remove', 'btn.config.add'])"
+        label="操作"
+        width="200"
+        fixed="right"
+      >
         <template #default="{ row }">
           <template v-if="row.isEditing">
             <el-button type="primary" link size="small" @click="handleSave(row)">
@@ -126,14 +118,38 @@
             </el-button>
           </template>
           <template v-else>
-            <el-button type="warning" link size="small" plain @click="handleEdit(row)" v-perm="'btn.config.update'" :disabled="row.isObject || row.readonly">
+            <el-button
+              type="warning"
+              link
+              size="small"
+              plain
+              @click="handleEdit(row)"
+              v-perm="'btn.config.update'"
+              :disabled="row.isObject || row.readonly"
+            >
               <el-icon><Edit /></el-icon> 编辑
             </el-button>
             <!-- 删除按钮：对象有子节点 或 系统预设配置 时禁用 -->
-            <el-button type="danger" link size="small" plain @click="handleDelete(row)" v-perm="'btn.config.remove'" :disabled="(row.isObject && hasChildren(row)) || row.isSystem">
+            <el-button
+              type="danger"
+              link
+              size="small"
+              plain
+              @click="handleDelete(row)"
+              v-perm="'btn.config.remove'"
+              :disabled="(row.isObject && hasChildren(row)) || row.isSystem"
+            >
               <el-icon><Delete /></el-icon> 删除
             </el-button>
-            <el-button v-perm="'btn.config.add'" type="primary" link size="small" plain @click="handleAddChild(row)" v-if="row.isObject">
+            <el-button
+              v-perm="'btn.config.add'"
+              type="primary"
+              link
+              size="small"
+              plain
+              @click="handleAddChild(row)"
+              v-if="row.isObject"
+            >
               <el-icon><Plus /></el-icon> 新增子项
             </el-button>
           </template>
@@ -142,18 +158,10 @@
     </el-table>
 
     <!-- ===== 新增配置弹窗 ===== -->
-    <el-dialog
-      v-model="addDialogVisible"
-      :title="addDialogTitle"
-      width="400px"
-      :close-on-click-modal="false"
-    >
+    <el-dialog v-model="addDialogVisible" :title="addDialogTitle" width="400px" :close-on-click-modal="false">
       <el-form :model="addForm" :rules="addRules" ref="addFormRef" label-width="auto" size="small">
         <el-form-item label="配置项名称" prop="key">
-          <el-input
-            v-model="addForm.key"
-            placeholder="请输入配置项名称（如：newConfig）"
-          />
+          <el-input v-model="addForm.key" placeholder="请输入配置项名称（如：newConfig）" />
           <div class="form-tip">支持字母、数字、下划线，不能以数字开头</div>
         </el-form-item>
         <el-form-item label="配置项类型" prop="type">
@@ -165,25 +173,19 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="默认值" v-if="addForm.type !== 'object'">
-          <el-input
-            v-if="addForm.type === 'string'"
-            v-model="addForm.value"
-            placeholder="请输入默认值"
-          />
+          <el-input v-if="addForm.type === 'string'" v-model="addForm.value" placeholder="请输入默认值" />
           <el-input-number
             v-else-if="addForm.type === 'number'"
             v-model="addForm.value"
-          :min="addForm.min !== null ? addForm.min : undefined"
-          :max="addForm.max !== null ? addForm.max : undefined"
+            :min="addForm.min !== null ? addForm.min : undefined"
+            :max="addForm.max !== null ? addForm.max : undefined"
           />
           <el-switch v-else-if="addForm.type === 'boolean'" v-model="addForm.value" size="small" />
         </el-form-item>
 
         <!-- 阈值设置开关 -->
         <el-form-item v-if="addForm.type === 'number'">
-          <el-checkbox v-model="addForm.enableThreshold">
-            设置数值范围限制
-          </el-checkbox>
+          <el-checkbox v-model="addForm.enableThreshold"> 设置数值范围限制 </el-checkbox>
           <div class="form-tip">不设置则使用系统默认配置</div>
         </el-form-item>
 
@@ -245,18 +247,22 @@ const addForm = reactive({
   key: '',
   type: 'string',
   value: '',
-  min: null,           // 默认为 null，表示不设置
-  max: null,           // 默认为 null，表示不设置
-  enableThreshold: false,  // 是否启用阈值设置
-  parentPath: '',          // 父节点相对路径（不含 group 前缀）
-  parentGroupKey: ''       // 父节点所属分组（client / admin / user_config）
+  min: null, // 默认为 null，表示不设置
+  max: null, // 默认为 null，表示不设置
+  enableThreshold: false, // 是否启用阈值设置
+  parentPath: '', // 父节点相对路径（不含 group 前缀）
+  parentGroupKey: '' // 父节点所属分组（client / admin / user_config）
 })
 
 // 表单验证规则
 const addRules = {
   key: [
     { required: true, message: '请输入配置项名称', trigger: 'blur' },
-    { pattern: /^[a-zA-Z_][a-zA-Z0-9_]*$/, message: '配置项名称必须以字母或下划线开头，只能包含字母、数字、下划线', trigger: 'blur' }
+    {
+      pattern: /^[a-zA-Z_][a-zA-Z0-9_]*$/,
+      message: '配置项名称必须以字母或下划线开头，只能包含字母、数字、下划线',
+      trigger: 'blur'
+    }
   ],
   type: [{ required: true, message: '请选择类型', trigger: 'change' }]
 }
@@ -285,9 +291,16 @@ const getFieldMax = (key) => {
 
 // 顶层嵌套对象排序 — 与 configItems.js 前台分组顺序对齐
 const TOP_LEVEL_ORDER = [
-  'comment', 'nav', 'user', 'profile',
-  'article_detail', 'article_list', 'notification',
-  'user_config', 'oss', 'logo',
+  'comment',
+  'nav',
+  'user',
+  'profile',
+  'article_detail',
+  'article_list',
+  'notification',
+  'user_config',
+  'oss',
+  'logo'
 ]
 
 // 从 configItems.js 提取 desc 映射
@@ -296,7 +309,7 @@ const buildDescMap = () => {
   if (Object.keys(CONFIG_DESC_MAP).length) return
   const { groups } = useConfigItems()
   for (const g of groups) {
-    for (const it of (g.items || [])) {
+    for (const it of g.items || []) {
       CONFIG_DESC_MAP[it.key] = { label: it.label, desc: it.desc, icon: it.icon, readonly: it.readonly }
     }
   }
@@ -308,9 +321,9 @@ const buildOptionHints = () => {
   if (Object.keys(OPTION_HINTS).length) return
   const { groups } = useConfigItems()
   for (const g of groups) {
-    for (const it of (g.items || [])) {
+    for (const it of g.items || []) {
       if (it.type === 'radio' && it.options?.length) {
-        OPTION_HINTS[it.key] = it.options.map(o => o.value).join(', ')
+        OPTION_HINTS[it.key] = it.options.map((o) => o.value).join(', ')
       }
     }
   }
@@ -387,7 +400,7 @@ const convertToTreeData = (obj, parentPath = '', _groupKey = '') => {
       max: isFinite(max) ? max : undefined,
       isSystem: isSystemField(fullPath),
       readonly: meta?.readonly || false,
-      _groupKey,
+      _groupKey
     }
 
     if (isObject && value !== null) {
@@ -405,7 +418,7 @@ const buildGroupedTreeData = (apiData) => {
   const { groups } = useConfigItems()
   buildDescMap()
   const result = []
-  const knownGroupKeys = new Set(groups.map(g => g.key))
+  const knownGroupKeys = new Set(groups.map((g) => g.key))
 
   // 1. 已知分组（client / admin / user）
   for (const group of groups) {
@@ -414,12 +427,22 @@ const buildGroupedTreeData = (apiData) => {
 
     result.push({
       id: nextId++,
-      key: group.key, displayKey: group.label, originalKey: group.key,
-      label: '', desc: '', icon: group.icon,
-      value: null, type: 'object', isObject: true,
-      isEditing: false, editValue: null,
+      key: group.key,
+      displayKey: group.label,
+      originalKey: group.key,
+      label: '',
+      desc: '',
+      icon: group.icon,
+      value: null,
+      type: 'object',
+      isObject: true,
+      isEditing: false,
+      editValue: null,
       children: convertToTreeData(groupData, '', group.key),
-      parentPath: '', min: undefined, max: undefined, isSystem: false,
+      parentPath: '',
+      min: undefined,
+      max: undefined,
+      isSystem: false,
       // 分组根节点：row.key 即 group key，新增子项时无需再加分组前缀
       isGroup: true
     })
@@ -433,18 +456,25 @@ const buildGroupedTreeData = (apiData) => {
     const isObject = value !== null && typeof value === 'object' && !Array.isArray(value)
     result.push({
       id: nextId++,
-      key, displayKey: key, originalKey: key,
-      label: '', desc: '', icon: null,
+      key,
+      displayKey: key,
+      originalKey: key,
+      label: '',
+      desc: '',
+      icon: null,
       value: isObject ? null : value,
       type: isObject ? 'object' : typeof value,
       isObject,
       isEditing: false,
       editValue: isObject ? null : value,
       children: isObject ? convertToTreeData(value, key, '') : [],
-      parentPath: '', min: undefined, max: undefined, isSystem: false,
+      parentPath: '',
+      min: undefined,
+      max: undefined,
+      isSystem: false,
       // 孤儿根级 key：本身即顶层，新增子项时无需再加分组前缀
       isGroup: true,
-      _groupKey: '',
+      _groupKey: ''
     })
   }
 
@@ -490,7 +520,7 @@ const handleClearFilter = () => {
   filterKeyword.value = ''
   tableData.value = fullTableData.value
   setTimeout(() => {
-    tableData.value.forEach(row => {
+    tableData.value.forEach((row) => {
       tableRef.value?.toggleRowExpansion(row, false)
     })
   }, 100)
@@ -506,7 +536,7 @@ const tableExpanded = ref(false)
 /** 展开/折叠切换（递归遍历树形表格行） */
 const handleToggleExpand = () => {
   const walk = (rows, expand) => {
-    rows.forEach(row => {
+    rows.forEach((row) => {
       tableRef.value?.toggleRowExpansion(row, expand)
       if (row.children?.length) walk(row.children, expand)
     })
@@ -520,23 +550,23 @@ const handleToggleExpand = () => {
 // ============================================================
 /** 搜索选中配置项 — 过滤表格数据并滚动到目标行 */
 const handleConfigSelect = (item) => {
-  filterKeyword.value = item.isGroup ? item.groupLabel || item.label : (item.configKey || item.label)
+  filterKeyword.value = item.isGroup ? item.groupLabel || item.label : item.configKey || item.label
 
   // 递归检查节点树是否包含关键词
   const nodeContains = (node, kw, rel) => {
     if (node.key.toLowerCase().includes(kw) || node.key.toLowerCase().includes(rel)) return true
-    return (node.children || []).some(c => nodeContains(c, kw, rel))
+    return (node.children || []).some((c) => nodeContains(c, kw, rel))
   }
 
   // 过滤：保留匹配的分组及子节点（支持相对路径和 group 前缀路径）
   let keyword = filterKeyword.value.toLowerCase()
   tableData.value = fullTableData.value
-    .map(group => {
+    .map((group) => {
       if (item.isGroup && group.key === item.groupKey) return group
       if (keyword && group.children?.length) {
         // 如果 keyword 以 group.key 开头，去掉前缀做相对匹配
         const rel = keyword.startsWith(group.key + '.') ? keyword.slice(group.key.length + 1) : keyword
-        const matched = group.children.filter(child => nodeContains(child, keyword, rel))
+        const matched = group.children.filter((child) => nodeContains(child, keyword, rel))
         if (matched.length) return { ...group, children: matched }
       }
       return null
@@ -549,7 +579,7 @@ const handleConfigSelect = (item) => {
       tableRef.value?.toggleRowExpansion(node, true)
       ;(node.children || []).forEach(expandRecursive)
     }
-    tableData.value.forEach(row => expandRecursive(row))
+    tableData.value.forEach((row) => expandRecursive(row))
     const rows = document.querySelectorAll('.config-table .el-table__row')
     for (const row of rows) {
       if (row.textContent?.includes(item.configKey || item.groupLabel || item.label)) {
@@ -668,7 +698,6 @@ const hasChildren = (row) => {
 // t_config_request：删除配置项请求
 // 删除配置
 const handleDelete = async (row) => {
-
   // 系统预设配置不允许删除（系统预设配置按钮已禁用，此方法不会执行，但保留逻辑）
   if (row.isSystem) {
     msg.warning('系统预设配置不可删除')
@@ -686,16 +715,12 @@ const handleDelete = async (row) => {
   }
 
   try {
-    await ElMessageBox.confirm(
-      confirmMessage,
-      '提示',
-      {
-        confirmButtonText: '确定删除',
-        cancelButtonText: '取消',
-        type: 'warning',
-        confirmButtonClass: 'el-button--danger'
-      }
-    )
+    await ElMessageBox.confirm(confirmMessage, '提示', {
+      confirmButtonText: '确定删除',
+      cancelButtonText: '取消',
+      type: 'warning',
+      confirmButtonClass: 'el-button--danger'
+    })
 
     // 如果是数字类型，移除 store 中的限制
     if (row.type === 'number') {
@@ -756,7 +781,7 @@ const handleAddChild = (row) => {
   // 分组根节点 / 孤儿根级 key 本身就是顶层，不需要再加分组前缀；
   // 其余节点（如 admin 下的 notice）必须带上所属分组，
   // 否则 client / admin 存在同名 key 时会落到错误的分类
-  addForm.parentGroupKey = row.isGroup ? '' : (row._groupKey || '')
+  addForm.parentGroupKey = row.isGroup ? '' : row._groupKey || ''
   addDialogVisible.value = true
 }
 
@@ -939,7 +964,7 @@ onMounted(() => {
 // 调整默认值使其在范围内
 const adjustValueToRange = () => {
   if (addForm.type !== 'number') return
-  if (!addForm.enableThreshold) return  // 未启用阈值时，不调整
+  if (!addForm.enableThreshold) return // 未启用阈值时，不调整
 
   let currentValue = addForm.value
   let min = addForm.min
@@ -955,44 +980,56 @@ const adjustValueToRange = () => {
 }
 
 // 监听 min 变化
-watch(() => addForm.min, () => {
-  adjustValueToRange()
-})
-
-// 监听 max 变化
-watch(() => addForm.max, () => {
-  adjustValueToRange()
-})
-
-// 监听类型变化
-watch(() => addForm.type, (newType) => {
-    if (newType === 'number') {
-    // 重置数值相关字段
-    addForm.value = 0
-    addForm.min = null
-    addForm.max = null
-    addForm.enableThreshold = false
-    // 未启用阈值，不调整范围
-  }else if (newType === 'boolean') {
-    addForm.value = true
-  } else if (newType === 'string') {
-    addForm.value = ''
-  }
-})
-
-// 监听启用阈值开关变化
-watch(() => addForm.enableThreshold, (enabled) => {
-  if (!enabled) {
-    // 关闭时清空 min/max
-    addForm.min = null
-    addForm.max = null
-  } else {
-    // 开启时设置默认值
-    if (addForm.min === null) addForm.min = 0
-    if (addForm.max === null) addForm.max = 100
+watch(
+  () => addForm.min,
+  () => {
     adjustValueToRange()
   }
-})
+)
+
+// 监听 max 变化
+watch(
+  () => addForm.max,
+  () => {
+    adjustValueToRange()
+  }
+)
+
+// 监听类型变化
+watch(
+  () => addForm.type,
+  (newType) => {
+    if (newType === 'number') {
+      // 重置数值相关字段
+      addForm.value = 0
+      addForm.min = null
+      addForm.max = null
+      addForm.enableThreshold = false
+      // 未启用阈值，不调整范围
+    } else if (newType === 'boolean') {
+      addForm.value = true
+    } else if (newType === 'string') {
+      addForm.value = ''
+    }
+  }
+)
+
+// 监听启用阈值开关变化
+watch(
+  () => addForm.enableThreshold,
+  (enabled) => {
+    if (!enabled) {
+      // 关闭时清空 min/max
+      addForm.min = null
+      addForm.max = null
+    } else {
+      // 开启时设置默认值
+      if (addForm.min === null) addForm.min = 0
+      if (addForm.max === null) addForm.max = 100
+      adjustValueToRange()
+    }
+  }
+)
 </script>
 
 <style scoped>
@@ -1031,7 +1068,7 @@ watch(() => addForm.enableThreshold, (enabled) => {
 }
 
 .field-icon {
-   color: var(--el-color-primary);
+  color: var(--el-color-primary);
 }
 
 .object-value {

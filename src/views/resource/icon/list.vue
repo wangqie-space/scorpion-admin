@@ -1,10 +1,6 @@
 <template>
   <div class="icon-switcher">
-    <el-radio-group
-      v-model="isSearch"
-      size="small"
-      @change="toggleComponent"
-    >
+    <el-radio-group v-model="isSearch" size="small" @change="toggleComponent">
       <el-radio-button :label="true">
         <el-icon class="mr-1"><Search /></el-icon>
         图标搜索

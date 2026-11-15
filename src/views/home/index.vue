@@ -179,7 +179,13 @@
               />
             </div>
           </template>
-          <LineChart :x-data="lineChart.xData" :y1="lineChart.y1" :y2="lineChart.y2" :y3="lineChart.y3" :has-data="lineChart.hasData" />
+          <LineChart
+            :x-data="lineChart.xData"
+            :y1="lineChart.y1"
+            :y2="lineChart.y2"
+            :y3="lineChart.y3"
+            :has-data="lineChart.hasData"
+          />
         </el-card>
       </el-col>
       <el-col :xs="24" :md="9">
@@ -187,8 +193,19 @@
           <template #header>
             <div class="chart-header">
               <span>{{ pieTitle }}</span>
-              <el-select :model-value="pieMode" size="small" class="chart-select" :disabled="pieLoading" @change="handlePieModeChange">
-                <el-option v-for="opt in PIE_CHART_MODE_OPTIONS" :key="opt.value" :label="opt.label" :value="opt.value" />
+              <el-select
+                :model-value="pieMode"
+                size="small"
+                class="chart-select"
+                :disabled="pieLoading"
+                @change="handlePieModeChange"
+              >
+                <el-option
+                  v-for="opt in PIE_CHART_MODE_OPTIONS"
+                  :key="opt.value"
+                  :label="opt.label"
+                  :value="opt.value"
+                />
               </el-select>
             </div>
           </template>
@@ -223,7 +240,7 @@ import websocketManager from '@/server/websocketManager'
 // ============================================================
 const userStore = useUserStore()
 const configStore = useConfigStore()
-const dashboard = reactive({ })
+const dashboard = reactive({})
 const onlineTotal = ref(0)
 const onlineTodayCount = ref(0)
 const onlineGrowth = ref(null)
@@ -232,7 +249,17 @@ const initialOffset = ref(null)
 const prevStack = ref([])
 const lineLoading = ref(false)
 const fallbackMaxOffset = configStore.getDashboardLineChartWeekOffset() || 12
-const lineChart = reactive({ xData: [], y1: [], y2: [], y3: [], periodLabel: '', hasData: false, isLatest: false, maxOffset: fallbackMaxOffset, hasPrev: true })
+const lineChart = reactive({
+  xData: [],
+  y1: [],
+  y2: [],
+  y3: [],
+  periodLabel: '',
+  hasData: false,
+  isLatest: false,
+  maxOffset: fallbackMaxOffset,
+  hasPrev: true
+})
 const pieChart = reactive({ legendData: [], seriesData: [] })
 const pieLoading = ref(false)
 const gaugeData = ref([])
@@ -253,14 +280,14 @@ const topCardVisible = computed(() => configStore.getDashboardTopCardEnabled())
 // 饼图维度以配置项为唯一数据源，下拉只做投影
 const pieMode = computed(() => configStore.getDashboardPieChartMode())
 
-const pieTitle = computed(() => PIE_CHART_MODE_OPTIONS.find(o => o.value === pieMode.value)?.label || '统计')
+const pieTitle = computed(() => PIE_CHART_MODE_OPTIONS.find((o) => o.value === pieMode.value)?.label || '统计')
 
 const nickname = computed(() => userStore.userInfo?.nickname || userStore.userInfo?.username || 'Admin')
 
 const greeting = computed(() => {
   const h = new Date().getHours()
-  if (h < 6)  return '凌晨好'
-  if (h < 9)  return '早安'
+  if (h < 6) return '凌晨好'
+  if (h < 9) return '早安'
   if (h < 12) return '上午好'
   if (h < 14) return '中午好'
   if (h < 17) return '下午好'
@@ -272,7 +299,7 @@ const greeting = computed(() => {
 // ============================================================
 // 百分比 & 增长率
 // ============================================================
-const pct = (part, total) => total > 0 ? (part / total * 100).toFixed(1) : '0'
+const pct = (part, total) => (total > 0 ? ((part / total) * 100).toFixed(1) : '0')
 const articlePct = computed(() => pct(dashboard.publishedCount, dashboard.articleCount))
 const growthClass = (v) => {
   if (v == null) return 'neutral'
@@ -283,7 +310,7 @@ const growthClass = (v) => {
 }
 const growthArrow = (v) => v != null && Number(v) > 0
 const growthArrowDown = (v) => v != null && Number(v) < 0
-const growthValue = (v) => v == null ? '--' : `${Number(v).toFixed(2)}%`
+const growthValue = (v) => (v == null ? '--' : `${Number(v).toFixed(2)}%`)
 
 // ============================================================
 // 在线用户实时数据（websocket online_users_update）
@@ -318,7 +345,9 @@ const fetchDashboard = async () => {
   try {
     const res = await getDashboardApi()
     Object.assign(dashboard, res.data)
-  } catch { /* keep defaults */ }
+  } catch {
+    /* keep defaults */
+  }
 }
 
 // t_dashboard_request：折线图数据请求
@@ -341,7 +370,9 @@ const fetchLineChart = async (direction = 'prev') => {
     lineChart.maxOffset = max
     lineChart.hasPrev = res.data?.hasPrev ?? true
     lineChart.isLatest = actual <= 0 || actual === initialOffset.value
-  } catch { /* keep defaults */ }
+  } catch {
+    /* keep defaults */
+  }
   lineLoading.value = false
 }
 
@@ -352,7 +383,9 @@ const fetchPieChart = async (mode = pieMode.value) => {
     const res = await getChartPieApi(mode)
     pieChart.legendData = res.data?.legendData || []
     pieChart.seriesData = res.data?.seriesData || []
-  } catch { /* keep defaults */ }
+  } catch {
+    /* keep defaults */
+  }
   pieLoading.value = false
 }
 
@@ -366,8 +399,16 @@ const handlePieModeChange = (mode) => {
 // ============================================================
 // 周切换
 // ============================================================
-const handleWeekPrev = () => { prevStack.value = [...prevStack.value, lineOffset.value]; lineOffset.value++; fetchLineChart('prev') }
-const handleWeekReset = () => { prevStack.value = []; lineOffset.value = 0; fetchLineChart('prev') }
+const handleWeekPrev = () => {
+  prevStack.value = [...prevStack.value, lineOffset.value]
+  lineOffset.value++
+  fetchLineChart('prev')
+}
+const handleWeekReset = () => {
+  prevStack.value = []
+  lineOffset.value = 0
+  fetchLineChart('prev')
+}
 const handleWeekNext = () => {
   const s = prevStack.value
   if (s.length === 0) return
@@ -386,7 +427,10 @@ const onKey = (e) => {
     if (e.key === 'Escape') {
       if (hoverArea.value) handleAreaReset()
       if (hoverLine.value) handleWeekReset()
-      if (!hoverArea.value && !hoverLine.value) { handleWeekReset(); handleAreaReset() }
+      if (!hoverArea.value && !hoverLine.value) {
+        handleWeekReset()
+        handleAreaReset()
+      }
       return
     }
     const area = hoverArea.value
@@ -394,8 +438,8 @@ const onKey = (e) => {
       if (area && areaChart.hasPrev && areaOffset.value < areaChart.maxOffset) handleAreaPrev()
       else if (lineChart.hasPrev && lineOffset.value < lineChart.maxOffset) handleWeekPrev()
     } else {
-      if (area && areaStack.value.length > 0)              handleAreaNext()
-      else if (prevStack.value.length > 0)                 handleWeekNext()
+      if (area && areaStack.value.length > 0) handleAreaNext()
+      else if (prevStack.value.length > 0) handleWeekNext()
     }
   }
 }
@@ -430,7 +474,9 @@ const fetchGauge = async () => {
   try {
     const res = await getChartsGaugeApi()
     gaugeData.value = res.data?.items || []
-  } catch { /* keep defaults */ }
+  } catch {
+    /* keep defaults */
+  }
 }
 
 // t_dashboard_request：面积图数据请求
@@ -444,17 +490,23 @@ const fetchAreaChart = async (direction = 'prev') => {
       periodLabel: res.data?.periodLabel || '',
       hasData: res.data?.hasData || false,
       maxOffset: res.data?.maxOffset || 12,
-      hasPrev: res.data?.hasPrev ?? true,
+      hasPrev: res.data?.hasPrev ?? true
     })
     areaOffset.value = res.data?.offset ?? areaOffset.value
     if (areaInitialOffset.value === null) {
       areaInitialOffset.value = areaOffset.value
     }
-  } catch { /* keep defaults */ }
+  } catch {
+    /* keep defaults */
+  }
   areaLoading.value = false
 }
 
-const handleAreaPrev = () => { areaStack.value = [...areaStack.value, areaOffset.value]; areaOffset.value++; fetchAreaChart('prev') }
+const handleAreaPrev = () => {
+  areaStack.value = [...areaStack.value, areaOffset.value]
+  areaOffset.value++
+  fetchAreaChart('prev')
+}
 const handleAreaNext = () => {
   const s = areaStack.value
   if (s.length === 0) return
@@ -462,7 +514,12 @@ const handleAreaNext = () => {
   areaStack.value = s.slice(0, -1)
   fetchAreaChart('next')
 }
-const handleAreaReset = () => { areaStack.value = []; areaOffset.value = 0; areaInitialOffset.value = null; fetchAreaChart('prev') }
+const handleAreaReset = () => {
+  areaStack.value = []
+  areaOffset.value = 0
+  areaInitialOffset.value = null
+  fetchAreaChart('prev')
+}
 </script>
 
 <style scoped lang="scss">
@@ -568,10 +625,22 @@ const handleAreaReset = () => { areaStack.value = []; areaOffset.value = 0; area
         font-size: 24px;
         flex-shrink: 0;
 
-        &.icon-primary   { background-color: var(--el-color-primary-light-9);  color: var(--el-color-primary); }
-        &.icon-danger    { background-color: var(--el-color-danger-light-9); color: var(--el-color-danger); }
-        &.icon-success   { background-color: var(--el-color-success-light-9); color: var(--el-color-success); }
-        &.icon-warning   { background-color: var(--el-color-warning-light-9); color: var(--el-color-warning); }
+        &.icon-primary {
+          background-color: var(--el-color-primary-light-9);
+          color: var(--el-color-primary);
+        }
+        &.icon-danger {
+          background-color: var(--el-color-danger-light-9);
+          color: var(--el-color-danger);
+        }
+        &.icon-success {
+          background-color: var(--el-color-success-light-9);
+          color: var(--el-color-success);
+        }
+        &.icon-warning {
+          background-color: var(--el-color-warning-light-9);
+          color: var(--el-color-warning);
+        }
       }
 
       .card-body {
@@ -593,15 +662,29 @@ const handleAreaReset = () => { areaStack.value = []; areaOffset.value = 0; area
         }
 
         .card-stats {
-          display: flex; justify-content: space-between; align-items: center;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
           font-size: 12px;
 
-          .today-val { color: var(--el-text-color-secondary); }
+          .today-val {
+            color: var(--el-text-color-secondary);
+          }
           .growth {
-            display: flex; align-items: center; gap: 2px; font-weight: 400; scale: 0.9;
-            &.positive  { color: var(--el-color-success); }
-            &.negative  { color: var(--el-color-danger); }
-            &.neutral   { color: var(--el-text-color-secondary); }
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            font-weight: 400;
+            scale: 0.9;
+            &.positive {
+              color: var(--el-color-success);
+            }
+            &.negative {
+              color: var(--el-color-danger);
+            }
+            &.neutral {
+              color: var(--el-text-color-secondary);
+            }
           }
         }
       }
@@ -609,18 +692,28 @@ const handleAreaReset = () => { areaStack.value = []; areaOffset.value = 0; area
   }
 
   // ===== 图表 =====
-  .section-row, .charts-row {
+  .section-row,
+  .charts-row {
     margin-bottom: 14px;
     row-gap: 14px; // 移动端图表上下堆叠时的间距（桌面单行时无影响）
 
-    :deep(.el-card) { height: 100%; border-radius: 10px; border: none; }
+    :deep(.el-card) {
+      height: 100%;
+      border-radius: 10px;
+      border: none;
+    }
 
-    :deep(.el-card__header) { border-bottom: none; }
+    :deep(.el-card__header) {
+      border-bottom: none;
+    }
 
     .chart-header {
-      display: flex; align-items: center; gap: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-wrap: nowrap;
-      font-size: 15px; font-weight: 600;
+      font-size: 15px;
+      font-weight: 600;
       color: var(--el-text-color-primary);
     }
 

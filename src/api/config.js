@@ -1,7 +1,7 @@
 import http from '@/utils/request'
 
 const API = {
-    CONFIG_URL: '/admin/config'
+  CONFIG_URL: '/admin/config'
 }
 
 /**

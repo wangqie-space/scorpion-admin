@@ -46,7 +46,7 @@ function apply(el, value) {
   if (!state) return // 已卸载
 
   // 修饰符强制模式优先（.hide / .disable），否则跟随全局 buttonPermissionMode 配置
-  const mode = state.forcedMode || (useConfigStore().buttonPermissionMode || 'hide')
+  const mode = state.forcedMode || useConfigStore().buttonPermissionMode || 'hide'
 
   // 先撤销指令上一轮的修改（隐藏/禁用互切、权限恢复都靠这里）
   if (state.hidden) {
@@ -76,7 +76,7 @@ function apply(el, value) {
     const controls = collectControls(el)
     state.controlled = controls.map((control) => ({
       el: control,
-      baseDisabled: control.disabled,
+      baseDisabled: control.disabled
     }))
     controls.forEach((control) => {
       control.disabled = true
@@ -100,7 +100,7 @@ export const setPerm = (app) => {
         controlled: [],
         rootDisabledClass: false,
         forcedMode: getForcedMode(binding),
-        stop: null,
+        stop: null
       }
       stateMap.set(el, state)
       // 响应式核心：userPerm 或 buttonPermissionMode 任一变化立即重算。
@@ -126,6 +126,6 @@ export const setPerm = (app) => {
         state.stop && state.stop()
         stateMap.delete(el)
       }
-    },
+    }
   })
 }

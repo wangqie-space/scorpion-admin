@@ -32,8 +32,20 @@ import Prism from 'prismjs'
 
 // 以后用到新语言在这里加一行即可（与 front/client 的 hljs 语言表同集）
 const hljsLanguages = {
-  xml, javascript, css, typescript, scss, json, yaml, markdown, bash,
-  java, sql, nginx, python, diff,
+  xml,
+  javascript,
+  css,
+  typescript,
+  scss,
+  json,
+  yaml,
+  markdown,
+  bash,
+  java,
+  sql,
+  nginx,
+  python,
+  diff
 }
 Object.entries(hljsLanguages).forEach(([name, language]) => hljs.registerLanguage(name, language))
 

@@ -4,13 +4,7 @@
       <template #header>
         <div class="card-header">
           <span class="title">个人信息</span>
-          <el-button
-            size="small"
-            type="primary"
-            icon="Edit"
-            @click="editMode = !editMode"
-            plain
-          >
+          <el-button size="small" type="primary" icon="Edit" @click="editMode = !editMode" plain>
             {{ editMode ? '取消编辑' : '编辑资料' }}
           </el-button>
         </div>
@@ -21,11 +15,7 @@
         <!-- 头像区域 -->
         <div class="avatar-section">
           <div class="avatar-upload">
-            <el-avatar
-              :size="100"
-              :src="imgUrl || avatar"
-              class="user-avatar"
-            />
+            <el-avatar :size="100" :src="imgUrl || avatar" class="user-avatar" />
             <el-upload
               v-if="editMode"
               class="avatar-uploader"
@@ -34,60 +24,35 @@
               name="avatar"
               :onChange="handleSelectAvatar"
             >
-              <el-button type="primary" icon="Upload" size="small" plain>
-                更换头像
-              </el-button>
+              <el-button type="primary" icon="Upload" size="small" plain> 更换头像 </el-button>
             </el-upload>
           </div>
         </div>
 
         <!-- 基本信息表单 -->
-        <el-form
-          :model="userInfo"
-          :rules="rules"
-          ref="formRef"
-          label-width="100px"
-          class="info-form"
-          size="small"
-        >
+        <el-form :model="userInfo" :rules="rules" ref="formRef" label-width="100px" class="info-form" size="small">
           <el-row :gutter="20">
             <el-col :xs="24" :sm="12">
               <el-form-item label="用户名">
-                <el-input
-                  v-model="userInfo.username"
-                  :disabled="true"
-                  placeholder="请输入用户名"
-                />
+                <el-input v-model="userInfo.username" :disabled="true" placeholder="请输入用户名" />
               </el-form-item>
             </el-col>
 
             <el-col :xs="24" :sm="12">
               <el-form-item label="昵称" prop="nickname">
-                <el-input
-                  v-model="userInfo.nickname"
-                  :disabled="!editMode"
-                  placeholder="请输入昵称"
-                />
+                <el-input v-model="userInfo.nickname" :disabled="!editMode" placeholder="请输入昵称" />
               </el-form-item>
             </el-col>
 
             <el-col :xs="24" :sm="12">
               <el-form-item label="邮箱" prop="email">
-                <el-input
-                  v-model="userInfo.email"
-                  :disabled="!editMode"
-                  placeholder="请输入邮箱"
-                />
+                <el-input v-model="userInfo.email" :disabled="!editMode" placeholder="请输入邮箱" />
               </el-form-item>
             </el-col>
 
             <el-col :xs="24" :sm="12">
               <el-form-item label="手机号" prop="phone">
-                <el-input
-                  v-model="userInfo.phone"
-                  :disabled="!editMode"
-                  placeholder="请输入手机号"
-                />
+                <el-input v-model="userInfo.phone" :disabled="!editMode" placeholder="请输入手机号" />
               </el-form-item>
             </el-col>
 
@@ -110,9 +75,7 @@
         <!-- 操作按钮 -->
         <div class="action-buttons" v-if="editMode">
           <el-button type="info" @click="handleCancel" size="small" plain>取消</el-button>
-          <el-button type="primary" @click="handleSave" :loading="loading" size="small" plain>
-            保存修改
-          </el-button>
+          <el-button type="primary" @click="handleSave" :loading="loading" size="small" plain> 保存修改 </el-button>
         </div>
       </div>
     </el-card>
@@ -122,7 +85,7 @@
       <el-col :xs="24" :sm="12">
         <el-card>
           <template #header>
-              <span style="font-size: 15px;">账号信息</span>
+            <span style="font-size: 15px">账号信息</span>
           </template>
           <div class="info-list">
             <div class="info-item">
@@ -135,7 +98,7 @@
             </div>
             <div class="info-item">
               <span class="label">用户角色：</span>
-                <div class="role-tags">
+              <div class="role-tags">
                 <el-tag
                   v-for="(role, index) in userStore.roleNames"
                   :key="index"
@@ -154,7 +117,7 @@
       <el-col :xs="24" :sm="12">
         <el-card>
           <template #header>
-            <span style="font-size: 15px;">系统信息</span>
+            <span style="font-size: 15px">系统信息</span>
           </template>
           <div class="info-list">
             <div class="info-item">
@@ -197,10 +160,10 @@ const userInfo = reactive({
 
 // 统计数据用本地 ref（不与 store 混合）
 const profileStats = ref({
-    createTime: '',
-    status: 0,
-    lastLogin: '',
-    loginCount: 0
+  createTime: '',
+  status: 0,
+  lastLogin: '',
+  loginCount: 0
 })
 
 // 备份原始数据用于取消编辑时恢复
@@ -212,20 +175,22 @@ const originalUserInfo = ref({})
 const rules = reactive({
   email: [
     // 允许为空：清空后提交空串，后端置 null
-    { validator: (rule, value, callback) => {
+    {
+      validator: (rule, value, callback) => {
         if (!value) return callback()
-        const emailRegex = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+        const emailRegex =
+          /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
         if (!emailRegex.test(value)) return callback(new Error('请输入正确的邮箱地址'))
         callback()
-      }, trigger: 'blur' }
+      },
+      trigger: 'blur'
+    }
   ],
   phone: [
     // 允许为空：清空后提交空串，后端置 null
     { pattern: /^(1[3-9]\d{9})?$/, message: '请输入正确的手机号码', trigger: 'blur' }
   ],
-  nickname: [
-    { required: true, message: '请输入昵称', trigger: 'blur' }
-  ]
+  nickname: [{ required: true, message: '请输入昵称', trigger: 'blur' }]
 })
 
 // ============================================================
@@ -247,15 +212,13 @@ const validateFile = (file) => {
 }
 
 const handleSelectAvatar = (file) => {
+  // 先进行校验
+  if (!validateFile(file.raw)) {
+    return // 校验失败，不继续执行
+  }
 
-    // 先进行校验
-    if (!validateFile(file.raw)) {
-      return // 校验失败，不继续执行
-    }
-
-    imgUrl.value = URL.createObjectURL(file.raw)
-    userInfo.avatar = file.raw
-
+  imgUrl.value = URL.createObjectURL(file.raw)
+  userInfo.avatar = file.raw
 }
 
 // t_user_request：用户统计信息请求
@@ -263,20 +226,20 @@ const handleSelectAvatar = (file) => {
  * 获取用户统计数据
  */
 const fetchProfileStats = async () => {
-    try {
-        const res = await userStatsApi()
-        if (res.code === 200) {
-            profileStats.value = {
-                createTime: res.data.createTime,
-                status: res.data.status !== undefined ? res.data.status : 0,
-                lastLogin: res.data.lastLogin,
-                loginCount: res.data.loginCount
-            }
-        }
-    } catch (error) {
-        console.error('获取统计数据失败:', error)
-        // 静默失败，不影响主流程
+  try {
+    const res = await userStatsApi()
+    if (res.code === 200) {
+      profileStats.value = {
+        createTime: res.data.createTime,
+        status: res.data.status !== undefined ? res.data.status : 0,
+        lastLogin: res.data.lastLogin,
+        loginCount: res.data.loginCount
+      }
     }
+  } catch (error) {
+    console.error('获取统计数据失败:', error)
+    // 静默失败，不影响主流程
+  }
 }
 
 // t_user_request：修改用户信息请求
@@ -323,11 +286,11 @@ const handleCancel = () => {
 // 生命周期
 // ============================================================
 // 初始化备份数据
-onMounted(async() => {
+onMounted(async () => {
   Object.assign(originalUserInfo.value, { ...userInfo })
   imgUrl.value = originalUserInfo.value.avatar
 
-   // 获取统计数据
+  // 获取统计数据
   await fetchProfileStats()
 })
 </script>

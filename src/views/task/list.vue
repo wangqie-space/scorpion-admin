@@ -25,11 +25,11 @@
           <el-tag type="primary" size="small">{{ row.cronExpression }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="执行周期说明" min-width="200" show-overflow-tooltip >
+      <el-table-column label="执行周期说明" min-width="200" show-overflow-tooltip>
         <template #default="{ row }">
-            <span style="font-size: 13px; color: var(--el-text-color-primary);">
-              {{ translateCron(row.cronExpression) }}
-            </span>
+          <span style="font-size: 13px; color: var(--el-text-color-primary)">
+            {{ translateCron(row.cronExpression) }}
+          </span>
         </template>
       </el-table-column>
       <el-table-column prop="status" label="状态" width="90" align="center">
@@ -41,16 +41,35 @@
       </el-table-column>
 
       <!-- ===== 操作栏 ===== -->
-      <el-table-column v-if="showPermColumn(['btn.task.update', 'btn.task.execute', 'btn.task.remove'])" label="操作" width="350" fixed="right" align="center">
+      <el-table-column
+        v-if="showPermColumn(['btn.task.update', 'btn.task.execute', 'btn.task.remove'])"
+        label="操作"
+        width="350"
+        fixed="right"
+        align="center"
+      >
         <template #default="{ row }">
           <!-- 编辑任务 -->
-          <el-button v-perm="'btn.task.update'" size="small" type="warning" @click="editTask(row)" plain>编辑</el-button>
+          <el-button v-perm="'btn.task.update'" size="small" type="warning" @click="editTask(row)" plain
+            >编辑</el-button
+          >
           <!-- 立即执行 -->
-          <el-button v-perm="'btn.task.execute'" size="small" type="success" @click="executeTask(row)" plain>立即</el-button>
+          <el-button v-perm="'btn.task.execute'" size="small" type="success" @click="executeTask(row)" plain
+            >立即</el-button
+          >
           <!-- 刷新单个任务 -->
-          <el-button v-perm="'btn.task.execute'" size="small" type="info" @click="refreshSingleTask(row)" plain>刷新</el-button>
+          <el-button v-perm="'btn.task.execute'" size="small" type="info" @click="refreshSingleTask(row)" plain
+            >刷新</el-button
+          >
           <!-- 启用/禁用 -->
-          <el-button v-perm="'btn.task.execute'" size="small" :type="row.status === 0 ? 'danger' : 'success'" @click="toggleStatus(row)" plain>{{ row.status === 0 ? '禁用' : '启用' }}</el-button>
+          <el-button
+            v-perm="'btn.task.execute'"
+            size="small"
+            :type="row.status === 0 ? 'danger' : 'success'"
+            @click="toggleStatus(row)"
+            plain
+            >{{ row.status === 0 ? '禁用' : '启用' }}</el-button
+          >
           <!-- 删除任务（仅禁用状态可删除） -->
           <el-popconfirm
             :title="`确定要删除【${row.taskName}】吗？`"
@@ -60,7 +79,9 @@
             @confirm="deleteTask(row)"
           >
             <template #reference>
-              <el-button size="small" type="danger" v-perm="'btn.task.remove'" :disabled="row.status === 0" plain>删除</el-button>
+              <el-button size="small" type="danger" v-perm="'btn.task.remove'" :disabled="row.status === 0" plain
+                >删除</el-button
+              >
             </template>
           </el-popconfirm>
         </template>
@@ -72,38 +93,23 @@
       <el-form ref="formRef" :model="formData" :rules="formRules" label-width="auto" size="small">
         <!-- 任务编码（新增时可编辑，编辑时禁用） -->
         <el-form-item label="任务编码" prop="taskCode">
-          <el-input
-            v-model="formData.taskCode"
-            placeholder="请输入任务编码，如：SYNC_COMMENT"
-            :disabled="isEditMode"
-          />
+          <el-input v-model="formData.taskCode" placeholder="请输入任务编码，如：SYNC_COMMENT" :disabled="isEditMode" />
           <div class="form-hint">任务编码一旦创建不可修改</div>
         </el-form-item>
 
         <!-- 任务名称 -->
         <el-form-item label="任务名称" prop="taskName">
-          <el-input
-            v-model="formData.taskName"
-            placeholder="请输入任务名称，如：评论同步任务"
-          />
+          <el-input v-model="formData.taskName" placeholder="请输入任务名称，如：评论同步任务" />
         </el-form-item>
 
         <!-- 任务描述 -->
         <el-form-item label="任务描述" prop="description">
-          <el-input
-            v-model="formData.description"
-            type="textarea"
-            rows="2"
-            placeholder="请输入任务描述"
-          />
+          <el-input v-model="formData.description" type="textarea" rows="2" placeholder="请输入任务描述" />
         </el-form-item>
 
         <!-- Cron 表达式 -->
         <el-form-item label="Cron 表达式" prop="cronExpression">
-          <el-input
-            v-model="formData.cronExpression"
-            placeholder="请输入 Cron 表达式，如：0 0/10 * * * ?"
-          />
+          <el-input v-model="formData.cronExpression" placeholder="请输入 Cron 表达式，如：0 0/10 * * * ?" />
           <div class="cron-hint">
             <span class="hint-label">常用表达式：</span>
             <el-button link type="primary" @click="setCron('0 0/5 * * * ?')">每 5 分钟</el-button>
@@ -169,7 +175,7 @@ const loading = ref(false)
 // ============================================================
 const dialogVisible = ref(false)
 const dialogTitle = ref('')
-const isEditMode = ref(false)  // true=编辑模式，false=新增模式
+const isEditMode = ref(false) // true=编辑模式，false=新增模式
 const formRef = ref(null)
 const formData = ref({
   id: null,
@@ -177,7 +183,7 @@ const formData = ref({
   taskName: '',
   description: '',
   cronExpression: '',
-  status: 0  // 0=启用，1=禁用
+  status: 0 // 0=启用，1=禁用
 })
 
 // ============================================================
@@ -188,12 +194,8 @@ const formRules = {
     { required: true, message: '请输入任务编码', trigger: 'blur' },
     { pattern: /^[A-Z][A-Z0-9_]*$/, message: '任务编码只能包含大写字母、数字和下划线，且以字母开头', trigger: 'blur' }
   ],
-  taskName: [
-    { required: true, message: '请输入任务名称', trigger: 'blur' }
-  ],
-  cronExpression: [
-    { required: true, message: '请输入 Cron 表达式', trigger: 'blur' }
-  ]
+  taskName: [{ required: true, message: '请输入任务名称', trigger: 'blur' }],
+  cronExpression: [{ required: true, message: '请输入 Cron 表达式', trigger: 'blur' }]
 }
 
 // ============================================================
@@ -229,7 +231,7 @@ onBeforeUnmount(() => listController?.abort())
 // ============================================================
 // 新增
 // ============================================================
-const openAddDialog = async() => {
+const openAddDialog = async () => {
   isEditMode.value = false
   dialogVisible.value = true
   dialogTitle.value = '新增定时任务'
@@ -249,7 +251,7 @@ const openAddDialog = async() => {
 // ============================================================
 // 编辑
 // ============================================================
-const editTask = async(row) => {
+const editTask = async (row) => {
   isEditMode.value = true
   dialogVisible.value = true
   dialogTitle.value = `编辑任务 - ${row.taskName}`
@@ -302,15 +304,11 @@ const submitTask = async () => {
 // t_task_request：立即执行任务请求
 const executeTask = async (row) => {
   try {
-    await ElMessageBox.confirm(
-      `确定要立即执行【${row.taskName}】吗？`,
-      '执行确认',
-      {
-        confirmButtonText: '确定执行',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }
-    )
+    await ElMessageBox.confirm(`确定要立即执行【${row.taskName}】吗？`, '执行确认', {
+      confirmButtonText: '确定执行',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
 
     msg.primary(`【${row.taskName}】已开始执行`)
     await executeApi(row.taskCode)
@@ -327,15 +325,11 @@ const executeTask = async (row) => {
 // t_task_request：刷新单个任务请求
 const refreshSingleTask = async (row) => {
   try {
-    await ElMessageBox.confirm(
-      `确定要刷新【${row.taskName}】的定时配置吗？`,
-      '刷新确认',
-      {
-        confirmButtonText: '确定刷新',
-        cancelButtonText: '取消',
-        type: 'info'
-      }
-    )
+    await ElMessageBox.confirm(`确定要刷新【${row.taskName}】的定时配置吗？`, '刷新确认', {
+      confirmButtonText: '确定刷新',
+      cancelButtonText: '取消',
+      type: 'info'
+    })
 
     await refreshTaskApi(row.taskCode)
     msg.primary(`【${row.taskName}】定时配置已刷新`)
@@ -353,15 +347,11 @@ const refreshSingleTask = async (row) => {
 // t_task_request：刷新所有任务请求
 const refreshAllTasks = async () => {
   try {
-    await ElMessageBox.confirm(
-      '确定要刷新所有定时任务吗？这将重新加载数据库中的配置。',
-      '刷新确认',
-      {
-        confirmButtonText: '确定刷新',
-        cancelButtonText: '取消',
-        type: 'info'
-      }
-    )
+    await ElMessageBox.confirm('确定要刷新所有定时任务吗？这将重新加载数据库中的配置。', '刷新确认', {
+      confirmButtonText: '确定刷新',
+      cancelButtonText: '取消',
+      type: 'info'
+    })
 
     await refreshAllApi()
     msg.primary('所有定时任务已刷新')
@@ -382,15 +372,11 @@ const toggleStatus = async (row) => {
   const action = newStatus === 0 ? '启用' : '禁用'
 
   try {
-    await ElMessageBox.confirm(
-      `确定要${action}【${row.taskName}】吗？`,
-      `${action}确认`,
-      {
-        confirmButtonText: `确定${action}`,
-        cancelButtonText: '取消',
-        type: 'warning'
-      }
-    )
+    await ElMessageBox.confirm(`确定要${action}【${row.taskName}】吗？`, `${action}确认`, {
+      confirmButtonText: `确定${action}`,
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
 
     const updateData = {
       taskName: row.taskName,

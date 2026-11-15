@@ -19,7 +19,7 @@ const props = defineProps({
   y1: { type: Array, default: () => [] },
   y2: { type: Array, default: () => [] },
   y3: { type: Array, default: () => [] },
-  hasData: { type: Boolean, default: true },
+  hasData: { type: Boolean, default: true }
 })
 
 const chartRef = ref(null)
@@ -35,12 +35,15 @@ const renderChart = () => {
   if (!chartInstance) {
     chartInstance = init(dom, { renderer: 'svg' })
   }
-  chartInstance.setOption(createLineChart({
-    xData: props.xData,
-    y1: props.y1,
-    y2: props.y2,
-    y3: props.y3,
-  }), true)
+  chartInstance.setOption(
+    createLineChart({
+      xData: props.xData,
+      y1: props.y1,
+      y2: props.y2,
+      y3: props.y3
+    }),
+    true
+  )
 }
 
 const handleResize = () => chartInstance?.resize()
@@ -76,9 +79,12 @@ onUnmounted(() => {
 }
 
 .chart-empty-hint {
-  position: absolute; top: 50%; left: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 14px; color: var(--el-text-color-placeholder);
+  font-size: 14px;
+  color: var(--el-text-color-placeholder);
   pointer-events: none;
 }
 </style>

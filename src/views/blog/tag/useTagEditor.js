@@ -13,7 +13,7 @@ import msg from '@/components/msg'
 // ============================================================
 const dialogVisible = ref(false)
 const title = ref('')
-const formModel = ref({ })
+const formModel = ref({})
 const ruleFormRef = ref(null)
 
 const rules = {
@@ -24,7 +24,9 @@ const rules = {
 let reloadList = null
 
 /** 注册列表刷新回调（useTagTable / useTagScroll 在 setup 时调用） */
-const registerReload = (fn) => { reloadList = fn }
+const registerReload = (fn) => {
+  reloadList = fn
+}
 
 // ============================================================
 // 弹窗
@@ -80,8 +82,15 @@ const removeRole = async (id) => {
 // ============================================================
 export function useTagEditor() {
   return {
-    dialogVisible, title, formModel, ruleFormRef, rules,
-    handleAdd, handleEdit, confirm, removeRole,
-    registerReload,
+    dialogVisible,
+    title,
+    formModel,
+    ruleFormRef,
+    rules,
+    handleAdd,
+    handleEdit,
+    confirm,
+    removeRole,
+    registerReload
   }
 }

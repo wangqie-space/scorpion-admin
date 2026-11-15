@@ -21,7 +21,9 @@
     <div class="popover-header">
       <span class="popover-title">公告通知</span>
       <div class="popover-header-actions">
-        <el-button v-if="unreadCount > 0" type="primary" link size="small" @click="handleMarkAllRead">全部已读</el-button>
+        <el-button v-if="unreadCount > 0" type="primary" link size="small" @click="handleMarkAllRead"
+          >全部已读</el-button
+        >
         <el-button :icon="Close" link size="small" @click="popoverVisible = false" />
       </div>
     </div>
@@ -30,7 +32,7 @@
       <el-tab-pane label="未读" name="unread">
         <div ref="unreadListRef" v-loading="loading" class="notice-list">
           <div v-for="item in unreadList" :key="item.id" class="notice-item">
-            <span class="notice-title">{{ item.title  || '公告消息' }}</span>
+            <span class="notice-title">{{ item.title || '公告消息' }}</span>
             <div class="notice-actions">
               <el-button type="primary" link size="small" @click="handleViewDetail(item)">查看详情</el-button>
               <el-button type="success" link size="small" @click="handleMarkRead(item.id)">已读</el-button>
@@ -41,8 +43,15 @@
             <el-icon v-if="unreadLoadingMore" class="is-loading"><Loading /></el-icon>
             <span>{{ unreadLoadingMore ? '加载中...' : '下滑加载更多' }}</span>
           </div>
-          <div v-else-if="isScrollMode && unreadScrollable && unreadList.length > 0" class="load-more-tip">没有更多了</div>
-          <el-empty v-if="!loading && unreadList.length === 0" description="暂无未读公告" :image-size="0" class="empty-no-icon" />
+          <div v-else-if="isScrollMode && unreadScrollable && unreadList.length > 0" class="load-more-tip">
+            没有更多了
+          </div>
+          <el-empty
+            v-if="!loading && unreadList.length === 0"
+            description="暂无未读公告"
+            :image-size="0"
+            class="empty-no-icon"
+          />
         </div>
         <!-- 分页（仅分页加载模式） -->
         <div v-if="!isScrollMode && unreadTotal > pageSize" class="notice-pagination">
@@ -89,8 +98,14 @@
   </el-popover>
 
   <!-- 详情弹窗 -->
-  <el-dialog v-model="detailVisible" :title="currentNotice?.title || '公告消息'" :width="dialogWidth" destroy-on-close
-      class="notice-detail-dialog md-dialog" :class="{ 'md-vuepress': userConfigStore.isDarkEnabled }">
+  <el-dialog
+    v-model="detailVisible"
+    :title="currentNotice?.title || '公告消息'"
+    :width="dialogWidth"
+    destroy-on-close
+    class="notice-detail-dialog md-dialog"
+    :class="{ 'md-vuepress': userConfigStore.isDarkEnabled }"
+  >
     <div class="notice-meta">
       <span class="meta-time">推送时间：{{ currentNotice?.pushTime || '-' }}</span>
     </div>
@@ -99,7 +114,12 @@
     <div v-else :class="{ 'dark-mode': userConfigStore.isDarkEnabled }" class="detail-panel">
       <!-- 懒加载期间交给 Suspense 兜底，与用户端 AppNoticeDialog 同款 -->
       <Suspense>
-        <component :is="MarkdownPreview" :key="userConfigStore.isDarkEnabled" :text="currentNotice?.content || ''" @click="handleCopyCodeSuccess" />
+        <component
+          :is="MarkdownPreview"
+          :key="userConfigStore.isDarkEnabled"
+          :text="currentNotice?.content || ''"
+          @click="handleCopyCodeSuccess"
+        />
         <template #fallback>
           <div class="dialog-loading">
             <el-icon class="is-loading" :size="40"><Loading /></el-icon>
@@ -117,7 +137,13 @@
 // ============================================================
 import { ref, onMounted, onUnmounted, computed, defineAsyncComponent } from 'vue'
 import { Bell, Close, Loading } from '@element-plus/icons-vue'
-import { noticeUnreadListApi, noticeUnreadCountApi, noticeMarkReadApi, noticeReadListApi, noticeMarkAllReadApi } from '@/api/notice'
+import {
+  noticeUnreadListApi,
+  noticeUnreadCountApi,
+  noticeMarkReadApi,
+  noticeReadListApi,
+  noticeMarkAllReadApi
+} from '@/api/notice'
 import { useUserConfigStore } from '@/store/userConfig'
 import { useConfigStore } from '@/store/config'
 import { useNoticeList } from './useNoticeList'
@@ -129,8 +155,8 @@ const MarkdownPreview = computed(() => {
   const theme = userConfigStore.isDarkEnabled ? 'vuepress' : 'github'
   return defineAsyncComponent(() =>
     import('@/utils/markdown-config').then((m) =>
-      m.createMarkdownPreview(theme, true, configStore.isCodeBlockLineNumberEnabled),
-    ),
+      m.createMarkdownPreview(theme, true, configStore.isCodeBlockLineNumberEnabled)
+    )
   )
 })
 
@@ -155,8 +181,8 @@ const isTopPosition = computed(() => configStore.getNoticeBellPosition() === 'to
 // ============================================================
 const isMediumDown = ref(false)
 const mediaQuery = window.matchMedia('(max-width: 991px)')
-const popoverWidth = computed(() => isMediumDown.value ? 320 : 420)
-const dialogWidth = computed(() => isMediumDown.value ? '90%' : '650px')
+const popoverWidth = computed(() => (isMediumDown.value ? 320 : 420))
+const dialogWidth = computed(() => (isMediumDown.value ? '90%' : '650px'))
 
 function handleMediaChange(e) {
   isMediumDown.value = e.matches
@@ -168,18 +194,30 @@ function handleMediaChange(e) {
 
 // 未读列表
 const {
-  list: unreadList, total: unreadTotal, pageNum, loading,
-  loadingMore: unreadLoadingMore, hasMore: unreadHasMore, scrollable: unreadScrollable,
-  containerRef: unreadListRef, sentinelRef: unreadSentinelRef,
-  load: fetchUnreadList,
+  list: unreadList,
+  total: unreadTotal,
+  pageNum,
+  loading,
+  loadingMore: unreadLoadingMore,
+  hasMore: unreadHasMore,
+  scrollable: unreadScrollable,
+  containerRef: unreadListRef,
+  sentinelRef: unreadSentinelRef,
+  load: fetchUnreadList
 } = useNoticeList({ fetchApi: noticeUnreadListApi, label: '未读', isScrollMode, pageSize })
 
 // 已读列表
 const {
-  list: readList, total: readTotal, pageNum: readPageNum, loading: readLoading,
-  loadingMore: readLoadingMore, hasMore: readHasMore, scrollable: readScrollable,
-  containerRef: readListRef, sentinelRef: readSentinelRef,
-  load: fetchReadList,
+  list: readList,
+  total: readTotal,
+  pageNum: readPageNum,
+  loading: readLoading,
+  loadingMore: readLoadingMore,
+  hasMore: readHasMore,
+  scrollable: readScrollable,
+  containerRef: readListRef,
+  sentinelRef: readSentinelRef,
+  load: fetchReadList
 } = useNoticeList({ fetchApi: noticeReadListApi, label: '已读', isScrollMode, pageSize })
 
 // ============================================================
@@ -235,7 +273,7 @@ const handleMarkRead = async (noticeId) => {
     fetchUnreadCount()
     if (isScrollMode.value) {
       // 滚动模式：本地移除已读项，保留已加载的分页与滚动位置
-      unreadList.value = unreadList.value.filter(item => item.id !== noticeId)
+      unreadList.value = unreadList.value.filter((item) => item.id !== noticeId)
       unreadTotal.value = Math.max(0, unreadTotal.value - 1)
     } else {
       fetchUnreadList()
@@ -421,7 +459,7 @@ defineExpose({})
   align-items: center;
   padding: 10px 0;
   border-bottom: 1px solid var(--el-border-color-lighter);
-  flex-shrink: 0;   // 列表撑满容器时保持行高，避免被压扁
+  flex-shrink: 0; // 列表撑满容器时保持行高，避免被压扁
 
   &:last-child {
     border-bottom: none;

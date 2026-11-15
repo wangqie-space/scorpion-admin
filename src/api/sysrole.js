@@ -12,7 +12,7 @@ export const addApi = (params) => http.post('/admin/system/roles', params)
  * @param {Number|Number[]} ids 角色 ID 或 ID 数组
  * @returns {Promise}
  */
-export const removeApi  = (ids) => http.delete(`/admin/system/roles/${ids}`)
+export const removeApi = (ids) => http.delete(`/admin/system/roles/${ids}`)
 
 /**
  * 修改角色
@@ -29,7 +29,8 @@ export const modifyApi = (params) => http.put('/admin/system/roles', params)
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (pageNum, pageSize, searchData, signal) => http.get(`/admin/system/roles/${pageNum}/${pageSize}`, { params: searchData, signal })
+export const listApi = (pageNum, pageSize, searchData, signal) =>
+  http.get(`/admin/system/roles/${pageNum}/${pageSize}`, { params: searchData, signal })
 
 /**
  * 获取用户角色数据

@@ -12,7 +12,7 @@ export const addApi = (params) => http.post('/admin/system/users', params)
  * @param {Number|Number[]} ids 用户 ID 或 ID 数组
  * @returns {Promise}
  */
-export const removeApi  = (ids) => http.delete(`/admin/system/users/${ids}`)
+export const removeApi = (ids) => http.delete(`/admin/system/users/${ids}`)
 
 /**
  * 修改用户
@@ -29,7 +29,8 @@ export const modifyApi = (params) => http.put('/admin/system/users', params)
  * @param {AbortSignal} [signal] 取消信号
  * @returns {Promise}
  */
-export const listApi = (pageNum, pageSize, searchData, signal) => http.get(`/admin/system/users/${pageNum}/${pageSize}`, { params: searchData, signal })
+export const listApi = (pageNum, pageSize, searchData, signal) =>
+  http.get(`/admin/system/users/${pageNum}/${pageSize}`, { params: searchData, signal })
 // export const listApi = (params) => http.get(`/admin/system/users/${params.pageNum}/${params.pageSize}`, { params: { roleName: params.roleName } })
 
 /**

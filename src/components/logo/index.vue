@@ -1,13 +1,35 @@
 <template>
   <!-- ===== Logo：按 logo.admin_dark_logo 渲染对应动画 ===== -->
   <LogoNeon v-if="animStyle === 'neon'" :hide-image="hideImage" :hide-text="hideText" @click="handleLogoClick" />
-  <LogoMultiNeon v-else-if="animStyle === 'multi-neon'" :hide-image="hideImage" :hide-text="hideText" @click="handleLogoClick" />
-  <LogoEnergyPulse v-else-if="animStyle === 'energy-pulse'" :hide-image="hideImage" :hide-text="hideText" @click="handleLogoClick" />
-  <LogoStrokeScan v-else-if="animStyle === 'stroke-scan'" :hide-image="hideImage" :hide-text="hideText" @click="handleLogoClick" />
-  <LogoGlitch v-else-if="animStyle === 'glitch'" :hide-image="hideImage" :hide-text="hideText" @click="handleLogoClick" />
+  <LogoMultiNeon
+    v-else-if="animStyle === 'multi-neon'"
+    :hide-image="hideImage"
+    :hide-text="hideText"
+    @click="handleLogoClick"
+  />
+  <LogoEnergyPulse
+    v-else-if="animStyle === 'energy-pulse'"
+    :hide-image="hideImage"
+    :hide-text="hideText"
+    @click="handleLogoClick"
+  />
+  <LogoStrokeScan
+    v-else-if="animStyle === 'stroke-scan'"
+    :hide-image="hideImage"
+    :hide-text="hideText"
+    @click="handleLogoClick"
+  />
+  <LogoGlitch
+    v-else-if="animStyle === 'glitch'"
+    :hide-image="hideImage"
+    :hide-text="hideText"
+    @click="handleLogoClick"
+  />
   <div v-else class="logo logo-plain" @click="handleLogoClick">
     <LogoIcon :hide-image="hideImage" />
-    <p v-if="!hideText" :style="hideImage ? {flex:'1', textAlign:'center', fontSize:'22px'} : {}">{{ settingStore.title }}</p>
+    <p v-if="!hideText" :style="hideImage ? { flex: '1', textAlign: 'center', fontSize: '22px' } : {}">
+      {{ settingStore.title }}
+    </p>
   </div>
 </template>
 

@@ -12,11 +12,11 @@ export const add403Routes = (router) => {
       component: () => import('@/views/error/404.vue')
     });
   } */
-  if(!router.hasRoute('403')){
-      router.addRoute({
-        path: '/403',
-        name: '403',
-        component: () => import('@/views/error/403.vue')
-      })
+  if (!router.hasRoute('403')) {
+    router.addRoute({
+      path: '/403',
+      name: '403',
+      component: () => import('@/views/error/403.vue')
+    })
   }
 }

@@ -62,7 +62,9 @@ export function useTagTable() {
   // ============================================================
   // 搜索和重置
   // ============================================================
-  const onSearch = () => { reload() }
+  const onSearch = () => {
+    reload()
+  }
 
   const onReset = () => {
     searchData.value = {}
@@ -76,7 +78,14 @@ export function useTagTable() {
   onBeforeUnmount(() => listController?.abort())
 
   return {
-    searchData, tableData, params, total, loading,
-    onSizeChange, onCurrentChange, onSearch, onReset,
+    searchData,
+    tableData,
+    params,
+    total,
+    loading,
+    onSizeChange,
+    onCurrentChange,
+    onSearch,
+    onReset
   }
 }

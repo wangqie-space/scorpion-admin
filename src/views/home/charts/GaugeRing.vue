@@ -21,7 +21,7 @@ import '@/plugins/echarts' // 注册所用图表类型与组件（随图表所�
 const props = defineProps({
   label: { type: String, default: '' },
   value: { type: Number, default: 0 },
-  colorType: { type: String, default: 'info' },
+  colorType: { type: String, default: 'info' }
 })
 
 const chartRef = ref(null)
@@ -37,18 +37,20 @@ const buildOption = () => {
   const c = cssVar('--el-color-' + props.colorType)
   const t = cssVar('--el-color-' + props.colorType + '-light-9')
   return {
-    series: [{
-      type: 'pie',
-      radius: ['75%', '95%'],
-      center: ['50%', '50%'],
-      silent: true,
-      itemStyle: { borderWidth: 0 },
-      label: { show: false },
-      data: [
-        { value: v.value, itemStyle: { color: c } },
-        { value: 100 - v.value, itemStyle: { color: t } },
-      ],
-    }],
+    series: [
+      {
+        type: 'pie',
+        radius: ['75%', '95%'],
+        center: ['50%', '50%'],
+        silent: true,
+        itemStyle: { borderWidth: 0 },
+        label: { show: false },
+        data: [
+          { value: v.value, itemStyle: { color: c } },
+          { value: 100 - v.value, itemStyle: { color: t } }
+        ]
+      }
+    ]
   }
 }
 
@@ -82,36 +84,62 @@ onUnmounted(() => {
 
 <style scoped lang="scss">
 .gauge-ring {
-  display: flex; flex-direction: column; align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .gauge-chart {
-  position: relative; width: 120px; height: 120px;
+  position: relative;
+  width: 120px;
+  height: 120px;
 }
 
 .gauge-ec {
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
 }
 
 .gauge-center {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  background: var(--el-bg-color); border-radius: 50%;
-  width: 72px; height: 72px; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--el-bg-color);
+  border-radius: 50%;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .gauge-value {
-  font-size: 18px; font-weight: 700; color: var(--el-text-color-primary);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--el-text-color-primary);
 }
 
 .gauge-label {
-  margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--el-text-color-regular);
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-text-color-regular);
 }
 
 // 移动端（≤768px）：缩小仪表盘主体，避免 3 个并排溢出
 @media (max-width: 768px) {
-  .gauge-chart { width: 80px; height: 80px; }
-  .gauge-center { width: 48px; height: 48px; }
-  .gauge-value { font-size: 14px; }
+  .gauge-chart {
+    width: 80px;
+    height: 80px;
+  }
+  .gauge-center {
+    width: 48px;
+    height: 48px;
+  }
+  .gauge-value {
+    font-size: 14px;
+  }
 }
 </style>

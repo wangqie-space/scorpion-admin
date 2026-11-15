@@ -1,185 +1,207 @@
 <template>
-     <Mask :maskVisible="maskVisible" :backLabel="isWriteEntry ? '清空' : '返回'" @closeMask="handleCloseMask" @openDialog="handleOpenDialog">
+  <Mask
+    :maskVisible="maskVisible"
+    :backLabel="isWriteEntry ? '清空' : '返回'"
+    @closeMask="handleCloseMask"
+    @openDialog="handleOpenDialog"
+  >
+    <el-form :model="blogData" ref="blogFormRef" :rules="rules">
+      <el-form-item prop="title">
+        <el-input
+          ref="titleInputRef"
+          :style="{ backgroundColor: userConfigStore.isDarkEnabled ? '#000' : '#fff' }"
+          :class="{ 'dark-mode': userConfigStore.isDarkEnabled }"
+          placeholder="请输入标题"
+          v-model="blogData.title"
+        />
+      </el-form-item>
 
-        <el-form :model="blogData" ref="blogFormRef" :rules="rules">
-            <el-form-item prop="title">
-                    <el-input
-                    ref="titleInputRef"
-                    :style="{ backgroundColor: userConfigStore.isDarkEnabled?'#000':'#fff' }"
-                    :class="{ 'dark-mode': userConfigStore.isDarkEnabled }"
-                    placeholder="请输入标题" v-model="blogData.title" />
-            </el-form-item>
+      <div
+        :style="{ height: hasSelectedArticle ? IMAGE_REFERENCE_EXPANDED_HEIGHT : IMAGE_REFERENCE_COLLAPSED_HEIGHT }"
+        style="transition: height 0.3s ease; overflow: hidden"
+      >
+        <ImageReference
+          ref="imageReferenceRef"
+          :article-id="formModel.id"
+          :article-title="blogData.title"
+          layout="horizontal"
+          title="引用图片"
+          search-label="搜索"
+          search-placeholder="请输入文章标题搜索已上传的图片"
+          :show-clear="false"
+          :show-hint="false"
+          :disabled="false"
+          :showImageTypeSwitch="true"
+          image-type="all"
+          empty-text="该文章暂无内容图"
+          display-field="uuid"
+          @select-article="handleImageSelectArticle"
+          @remove-article="handleImageRemoveArticle"
+          @insert-image="handleImageInsert"
+          @clear="handleImageClear"
+          @update:selected="handleSelectedChange"
+        />
+      </div>
 
-            <div
-            :style="{ height: hasSelectedArticle ? IMAGE_REFERENCE_EXPANDED_HEIGHT : IMAGE_REFERENCE_COLLAPSED_HEIGHT }"
-            style="transition: height 0.3s ease; overflow: hidden;"
-            >
-              <ImageReference
-                ref="imageReferenceRef"
-                :article-id="formModel.id"
-                :article-title="blogData.title"
-                layout="horizontal"
-                title="引用图片"
-                search-label="搜索"
-                search-placeholder="请输入文章标题搜索已上传的图片"
-                :show-clear="false"
-                :show-hint="false"
-                :disabled="false"
-                :showImageTypeSwitch="true"
-                image-type="all"
-                empty-text="该文章暂无内容图"
-                display-field="uuid"
-                @select-article="handleImageSelectArticle"
-                @remove-article="handleImageRemoveArticle"
-                @insert-image="handleImageInsert"
-                @clear="handleImageClear"
-                @update:selected="handleSelectedChange"
-              />
+      <el-form-item prop="content">
+        <Markdown :height="editorHeight" v-model="blogData.content"></Markdown>
+      </el-form-item>
+    </el-form>
+
+    <!-- 宽度 clamp(440px, 30%, 92vw)：纯 30% 在 769~1300px 只剩 230~390px，开关会被迫折三行、看着像竖排 -->
+    <el-dialog
+      v-model="dialogVisible"
+      :title="dialogTitle"
+      width="clamp(440px, 30%, 92vw)"
+      @close="hasSelectedArticle = (imageReferenceRef?.getImageList()?.length || 0) > 0"
+    >
+      <el-form ref="formRef" :model="formModel" :rules="dialogRules" label-width="auto" size="small">
+        <el-form-item label="文章描述" prop="description">
+          <el-radio-group v-model="formModel.descriptionType" @change="handleDescriptionTypeChange">
+            <el-radio :label="'auto'">自动生成</el-radio>
+            <el-radio :label="'empty'">留空</el-radio>
+            <el-radio :label="'custom'">自定义</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <!-- 自定义摘要输入框（条件渲染） -->
+        <el-form-item v-if="formModel.descriptionType === 'custom'" prop="customDescription">
+          <el-input
+            v-model="formModel.customDescription"
+            type="textarea"
+            :rows="4"
+            placeholder="请输入自定义摘要"
+            maxlength="150"
+            show-word-limit
+          />
+        </el-form-item>
+        <el-form-item label="文章分类" prop="categoryId">
+          <CateSelect v-model="formModel.categoryId"></CateSelect>
+        </el-form-item>
+
+        <!-- 将 el-input-tag 放在 el-form-item 中 -->
+        <el-form-item label="文章标签" prop="tagNames">
+          <SmartAutoComplete
+            v-model="formModel.tagNames"
+            :fetch-suggestions-api="fetchTags"
+            :separators="/[\s\-_\.\/:]+/"
+            placeholder="请输入标签名称"
+            :max="10"
+            :debounce-delay="100"
+            :min-search-length="1"
+          />
+        </el-form-item>
+
+        <!-- 文章封面：支持文件上传 / 自定义链接 / 引用封面 三种模式 -->
+        <el-form-item label="文章封面">
+          <el-radio-group class="cover-option-group" v-model="formModel.coverOption" @change="handleCoverOptionChange">
+            <el-radio :label="'upload'">文件上传</el-radio>
+            <el-radio :label="'custom'">自定义链接</el-radio>
+            <el-radio :label="'ref'">引用封面</el-radio>
+          </el-radio-group>
+        </el-form-item>
+
+        <!-- 文件上传模式 -->
+        <el-form-item v-if="formModel.coverOption === 'upload'" label=" " prop="cover">
+          <SmartUpload ref="uploadRef" v-model="formModel.cover"></SmartUpload>
+        </el-form-item>
+
+        <!-- 自定义链接模式 -->
+        <el-form-item v-if="formModel.coverOption === 'custom'" label=" " prop="customCoverLink">
+          <el-input
+            v-model="formModel.customCoverLink"
+            placeholder="请输入图片链接地址，如：https://example.com/cover.jpg"
+          />
+        </el-form-item>
+
+        <!-- 引用封面模式 -->
+        <el-form-item v-if="formModel.coverOption === 'ref'" label=" " prop="refCover">
+          <div class="cover-reference-wrapper">
+            <SmartAutoComplete
+              v-model="selectedCoverArticle"
+              :fetch-suggestions-api="fetchArticleForCover"
+              placeholder="请输入文章标题搜索封面"
+              :max="1"
+              :debounce-delay="300"
+              :min-search-length="1"
+              :auto-search-on-enter="true"
+              :allow-custom="false"
+              custom-disabled-message="请选择已存在的文章"
+              style="width: 100%"
+              @tag-removed="handleCoverArticleRemoved"
+            />
+            <!-- 封面预览 -->
+            <div v-if="formModel.refCover" class="cover-preview">
+              <el-image :src="formModel.refCover" fit="contain" class="cover-image" />
             </div>
+          </div>
+        </el-form-item>
 
-            <el-form-item prop="content">
-                <Markdown :height="editorHeight" v-model="blogData.content"></Markdown>
-            </el-form-item>
-        </el-form>
+        <!-- 文章开关设置：置顶 / 轮播 / 评论 -->
+        <el-form-item label="文章设置">
+          <div class="article-switches">
+            <div class="switch-item">
+              <span class="switch-label">是否置顶</span>
+              <el-switch v-model="formModel.isTop" active-value="1" inactive-value="0" />
+            </div>
+            <div class="switch-item">
+              <span class="switch-label">是否轮播</span>
+              <el-switch v-model="carouselData.isCarousel" @change="handleCarouselChange" />
+            </div>
+            <div class="switch-item">
+              <span class="switch-label">是否评论</span>
+              <el-switch v-model="formModel.isComment" active-value="1" inactive-value="0" />
+            </div>
+          </div>
+        </el-form-item>
 
-        <!-- 宽度 clamp(440px, 30%, 92vw)：纯 30% 在 769~1300px 只剩 230~390px，开关会被迫折三行、看着像竖排 -->
-        <el-dialog v-model="dialogVisible" :title="dialogTitle" width="clamp(440px, 30%, 92vw)" @close="hasSelectedArticle = (imageReferenceRef?.getImageList()?.length || 0) > 0">
-            <el-form ref="formRef" :model="formModel" :rules="dialogRules" label-width="auto" size="small">
-                <el-form-item label="文章描述" prop="description">
-                    <el-radio-group v-model="formModel.descriptionType" @change="handleDescriptionTypeChange">
-                        <el-radio :label="'auto'">自动生成</el-radio>
-                        <el-radio :label="'empty'">留空</el-radio>
-                        <el-radio :label="'custom'">自定义</el-radio>
-                    </el-radio-group>
-                </el-form-item>
-                <!-- 自定义摘要输入框（条件渲染） -->
-                <el-form-item v-if="formModel.descriptionType === 'custom'" prop="customDescription">
-                    <el-input
-                    v-model="formModel.customDescription"
-                    type="textarea"
-                    :rows="4"
-                    placeholder="请输入自定义摘要"
-                    maxlength="150"
-                    show-word-limit
-                    />
-                </el-form-item>
-                <el-form-item label="文章分类" prop="categoryId">
-                    <CateSelect v-model="formModel.categoryId"></CateSelect>
-                </el-form-item>
-
-              <!-- 将 el-input-tag 放在 el-form-item 中 -->
-              <el-form-item label="文章标签" prop="tagNames">
-                <SmartAutoComplete
-                    v-model="formModel.tagNames"
-                    :fetch-suggestions-api="fetchTags"
-                    :separators="/[\s\-_\.\/:]+/"
-                    placeholder="请输入标签名称"
-                    :max="10"
-                    :debounce-delay="100"
-                    :min-search-length="1"
-                />
-              </el-form-item>
-
-              <!-- 文章封面：支持文件上传 / 自定义链接 / 引用封面 三种模式 -->
-              <el-form-item label="文章封面">
-                  <el-radio-group class="cover-option-group" v-model="formModel.coverOption" @change="handleCoverOptionChange">
-                      <el-radio :label="'upload'">文件上传</el-radio>
-                      <el-radio :label="'custom'">自定义链接</el-radio>
-                       <el-radio :label="'ref'">引用封面</el-radio>
-                  </el-radio-group>
-              </el-form-item>
-
-              <!-- 文件上传模式 -->
-              <el-form-item v-if="formModel.coverOption === 'upload'" label=" " prop="cover">
-                  <SmartUpload ref="uploadRef" v-model="formModel.cover"></SmartUpload>
-              </el-form-item>
-
-              <!-- 自定义链接模式 -->
-              <el-form-item v-if="formModel.coverOption === 'custom'" label=" " prop="customCoverLink">
-                  <el-input
-                      v-model="formModel.customCoverLink"
-                      placeholder="请输入图片链接地址，如：https://example.com/cover.jpg"
-                  />
-              </el-form-item>
-
-              <!-- 引用封面模式 -->
-              <el-form-item v-if="formModel.coverOption === 'ref'" label=" " prop="refCover">
-                <div class="cover-reference-wrapper">
-                  <SmartAutoComplete
-                    v-model="selectedCoverArticle"
-                    :fetch-suggestions-api="fetchArticleForCover"
-                    placeholder="请输入文章标题搜索封面"
-                    :max="1"
-                    :debounce-delay="300"
-                    :min-search-length="1"
-                    :auto-search-on-enter="true"
-                    :allow-custom="false"
-                    custom-disabled-message="请选择已存在的文章"
-                    style="width: 100%"
-                    @tag-removed="handleCoverArticleRemoved"
-                  />
-                  <!-- 封面预览 -->
-                  <div v-if="formModel.refCover" class="cover-preview">
-                    <el-image
-                      :src="formModel.refCover"
-                      fit="contain"
-                      class="cover-image"
-                    />
-                  </div>
-                </div>
-              </el-form-item>
-
-              <!-- 文章开关设置：置顶 / 轮播 / 评论 -->
-              <el-form-item label="文章设置">
-                  <div class="article-switches">
-                      <div class="switch-item">
-                          <span class="switch-label">是否置顶</span>
-                          <el-switch v-model="formModel.isTop" active-value="1" inactive-value="0" />
-                      </div>
-                      <div class="switch-item">
-                          <span class="switch-label">是否轮播</span>
-                          <el-switch v-model="carouselData.isCarousel" @change="handleCarouselChange" />
-                      </div>
-                      <div class="switch-item">
-                          <span class="switch-label">是否评论</span>
-                          <el-switch v-model="formModel.isComment" active-value="1" inactive-value="0" />
-                      </div>
-                  </div>
-              </el-form-item>
-
-              <!-- 轮播排序输入框（条件渲染） -->
-              <el-form-item v-if="carouselData.isCarousel" label="轮播排序">
-                  <el-input-number
-                      v-model="carouselData.sort"
-                      :min="0"
-                      :max="999"
-                      controls-position="right"
-                      placeholder="自动"
-                      style="width:150px;"
-                      class="carousel-input"
-                       @change="handleSortChange"
-                  />
-                  <el-tooltip placement="right">
-                  <template #content>
-                      <div>
-                        <span>数字越小越靠前，留空自动排最后</span>
-                      </div>
-                  </template>
-                  <el-icon class="form-tip-icon"><QuestionFilled /></el-icon>
-                </el-tooltip>
-              </el-form-item>
-
-            </el-form>
-
-            <template #footer>
-                <span class="dialog-footer">
-                    <el-button size="small" type="info" @click="handleDialogCancel" plain>取消</el-button>
-                    <el-button size="small" type="warning" :disabled="submitting" :loading="submitting" @click="handlePublish(1)" plain>草稿</el-button>
-                    <el-button size="small" type="primary" :disabled="submitting" :loading="submitting" @click="handlePublish(0)" plain>发布</el-button>
-                </span>
+        <!-- 轮播排序输入框（条件渲染） -->
+        <el-form-item v-if="carouselData.isCarousel" label="轮播排序">
+          <el-input-number
+            v-model="carouselData.sort"
+            :min="0"
+            :max="999"
+            controls-position="right"
+            placeholder="自动"
+            style="width: 150px"
+            class="carousel-input"
+            @change="handleSortChange"
+          />
+          <el-tooltip placement="right">
+            <template #content>
+              <div>
+                <span>数字越小越靠前，留空自动排最后</span>
+              </div>
             </template>
-        </el-dialog>
-     </Mask>
+            <el-icon class="form-tip-icon"><QuestionFilled /></el-icon>
+          </el-tooltip>
+        </el-form-item>
+      </el-form>
+
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button size="small" type="info" @click="handleDialogCancel" plain>取消</el-button>
+          <el-button
+            size="small"
+            type="warning"
+            :disabled="submitting"
+            :loading="submitting"
+            @click="handlePublish(1)"
+            plain
+            >草稿</el-button
+          >
+          <el-button
+            size="small"
+            type="primary"
+            :disabled="submitting"
+            :loading="submitting"
+            @click="handlePublish(0)"
+            plain
+            >发布</el-button
+          >
+        </span>
+      </template>
+    </el-dialog>
+  </Mask>
 </template>
 
 <script setup>
@@ -230,7 +252,7 @@ const IMAGE_REFERENCE_COLLAPSED_HEIGHT = '80px'
 
 // 引用封面
 const selectedCoverArticle = ref([])
-const coverArticleCache = ref([])  // 缓存文章搜索结果
+const coverArticleCache = ref([]) // 缓存文章搜索结果
 
 // 标签
 const tagList = ref([])
@@ -320,12 +342,8 @@ const validateCoverReference = (rule, value, callback) => {
 }
 
 const dialogRules = {
-  customCoverLink: [
-    { required: true, validator: validateCustomCoverLink, trigger: 'blur'  }
-  ],
-  refCover: [
-    { required: true, validator: validateCoverReference, trigger: 'blur'  }
-  ]
+  customCoverLink: [{ required: true, validator: validateCustomCoverLink, trigger: 'blur' }],
+  refCover: [{ required: true, validator: validateCoverReference, trigger: 'blur' }]
 }
 
 const uploadRef = ref()
@@ -395,9 +413,7 @@ const handleOpen = async () => {
 
   // 现在 SmartUpload 组件已经创建
   if (uploadRef.value && uploadRef.value.handleImage) {
-    const imageUrl = formModel.cover instanceof File
-      ? formModel.cover
-      : (!formModel.id ? '' : formModel.cover)
+    const imageUrl = formModel.cover instanceof File ? formModel.cover : !formModel.id ? '' : formModel.cover
     console.log('对话框打开后调用 handleImage:', imageUrl)
     uploadRef.value.handleImage(imageUrl)
   }
@@ -423,18 +439,17 @@ const handleToggle = async (param) => {
       if (draft.coverFileBase64 && draft.coverFileMeta) {
         coverFileBase64.value = draft.coverFileBase64
         coverFileMeta.value = draft.coverFileMeta
-        formModel.cover = base64ToFile(
-          draft.coverFileBase64,
-          draft.coverFileMeta.name,
-          draft.coverFileMeta.type
-        )
+        formModel.cover = base64ToFile(draft.coverFileBase64, draft.coverFileMeta.name, draft.coverFileMeta.type)
       }
       // ImageReference：恢复选中的文章 + 容器高度
       if (draft.imageRefSelectedArticleId) {
         imageRefSelectedArticle.value = draft.imageRefSelectedArticle || []
         imageRefSelectedArticleId.value = draft.imageRefSelectedArticleId
         nextTick(async () => {
-          await imageReferenceRef.value?.loadByArticleId(draft.imageRefSelectedArticleId, draft.imageRefSelectedArticle?.[0])
+          await imageReferenceRef.value?.loadByArticleId(
+            draft.imageRefSelectedArticleId,
+            draft.imageRefSelectedArticle?.[0]
+          )
           hasSelectedArticle.value = (imageReferenceRef.value?.getImageList()?.length || 0) > 0
         })
       }
@@ -492,7 +507,7 @@ const handleToggle = async (param) => {
     // 根据后端返回的 coverMode 回显封面
     if (res.data.coverMode === 'upload') {
       formModel.coverOption = 'upload'
-      formModel.cover = res.data.cover  // 完整 URL
+      formModel.cover = res.data.cover // 完整 URL
       formModel.customCoverLink = ''
       formModel.refCover = null
       formModel.refCoverUuid = null
@@ -504,8 +519,8 @@ const handleToggle = async (param) => {
       formModel.refCoverUuid = null
     } else if (res.data.coverMode === 'ref') {
       formModel.coverOption = 'ref'
-      formModel.refCover = res.data.cover  // 完整 URL（预览用）
-      formModel.refCoverUuid = rest.cover   // UUID（提交用）
+      formModel.refCover = res.data.cover // 完整 URL（预览用）
+      formModel.refCoverUuid = rest.cover // UUID（提交用）
       // 回显引用的文章标题到 SmartAutoComplete
       if (res.data.coverSourceTitle) {
         selectedCoverArticle.value = [res.data.coverSourceTitle]
@@ -668,8 +683,8 @@ const loadAllTags = async () => {
   const res = await getTagListApi(1, 999, {})
   const items = res.data?.items || []
   tagList.value = items
-    .filter(item => item.name)
-    .map(item => ({
+    .filter((item) => item.name)
+    .map((item) => ({
       value: item.name.trim(),
       id: item.id,
       remark: item.remark
@@ -688,7 +703,7 @@ const fetchTags = async (params) => {
   const lowerQuery = query.toLowerCase()
   const PinyinMatch = await loadPinyinMatch()
 
-  const matched = tagList.value.filter(item => {
+  const matched = tagList.value.filter((item) => {
     const text = item.value
     const lowerText = text.toLowerCase()
 
@@ -712,7 +727,7 @@ const fetchTags = async (params) => {
 
     // 4. 复合词首字母匹配
     if (words.length > 1) {
-      const initials = words.map(word => word[0]).join('')
+      const initials = words.map((word) => word[0]).join('')
       if (initials.includes(lowerQuery)) {
         return true
       }
@@ -748,7 +763,7 @@ const fetchArticleForCover = async (params) => {
   try {
     const res = await getArticleBusinessDataApi()
     if (res.code === 200) {
-      const data = (res.data || []).map(item => ({
+      const data = (res.data || []).map((item) => ({
         value: item.title,
         id: item.id
       }))
@@ -760,7 +775,7 @@ const fetchArticleForCover = async (params) => {
 
       const lowerQuery = query.toLowerCase()
       const PinyinMatch = await loadPinyinMatch()
-      return data.filter(item => {
+      return data.filter((item) => {
         const text = item.value
         const lowerText = text.toLowerCase()
 
@@ -773,7 +788,7 @@ const fetchArticleForCover = async (params) => {
         }
 
         if (words.length > 1) {
-          const initials = words.map(w => w[0]).join('')
+          const initials = words.map((w) => w[0]).join('')
           if (initials.includes(lowerQuery)) return true
         }
 
@@ -790,38 +805,42 @@ const fetchArticleForCover = async (params) => {
 /**
  * 监听 selectedCoverArticle 变化 → 用标题反查 ID → 加载封面
  */
-watch(selectedCoverArticle, async (newVal) => {
-  if (newVal.length > 0) {
-    const title = newVal[0]
-    // 从缓存中反查 ID
-    const found = coverArticleCache.value.find(item => item.value === title)
-    if (found) {
-      try {
-        const res = await fileMetaListApi(1, 1, {
-          targetIds: found.id,
-          fileType: 'cover'
-        })
-        if (res.code === 200 && res.data.items && res.data.items.length > 0) {
-          const coverFileMeta = res.data.items[0]
-          formModel.refCover = coverFileMeta.img        // 用于预览
-          formModel.refCoverUuid = coverFileMeta.uuid   // 保存 UUID，用于提交
-        } else {
-          formModel.refCover = null
+watch(
+  selectedCoverArticle,
+  async (newVal) => {
+    if (newVal.length > 0) {
+      const title = newVal[0]
+      // 从缓存中反查 ID
+      const found = coverArticleCache.value.find((item) => item.value === title)
+      if (found) {
+        try {
+          const res = await fileMetaListApi(1, 1, {
+            targetIds: found.id,
+            fileType: 'cover'
+          })
+          if (res.code === 200 && res.data.items && res.data.items.length > 0) {
+            const coverFileMeta = res.data.items[0]
+            formModel.refCover = coverFileMeta.img // 用于预览
+            formModel.refCoverUuid = coverFileMeta.uuid // 保存 UUID，用于提交
+          } else {
+            formModel.refCover = null
+            formModel.refCoverUuid = null
+            msg.warning('该文章暂无封面')
+          }
+        } catch (error) {
+          console.error('获取封面失败:', error)
           formModel.refCoverUuid = null
-          msg.warning('该文章暂无封面')
+          msg.warning('获取封面失败')
         }
-      } catch (error) {
-        console.error('获取封面失败:', error)
-        formModel.refCoverUuid = null
-        msg.warning('获取封面失败')
       }
+    } else {
+      // 移除标签 → 清空封面
+      formModel.refCover = null
+      formModel.refCoverUuid = null
     }
-  } else {
-    // 移除标签 → 清空封面
-    formModel.refCover = null
-    formModel.refCoverUuid = null
-  }
-}, { deep: true })
+  },
+  { deep: true }
+)
 
 /**
  * 移除引用文章 → 清空封面
@@ -925,7 +944,7 @@ const handleDescriptionTypeChange = (type) => {
       formModel.description = null // 传 null 表示自动生成
       break
     case 'empty':
-      formModel.description = ''   // 传空字符串表示刻意留空
+      formModel.description = '' // 传空字符串表示刻意留空
       break
     case 'custom':
       formModel.description = formModel.customDescription // 使用自定义内容
@@ -956,24 +975,27 @@ const base64ToFile = (base64, filename, mimeType) => {
 }
 
 // 监听 cover 变化 — 当用户选择新文件时，异步读取 base64
-watch(() => formModel.cover, (cover) => {
-  if (cover instanceof File) {
-    const reader = new FileReader()
-    reader.onload = () => {
-      coverFileBase64.value = reader.result
-      coverFileMeta.value = {
-        name: cover.name,
-        size: cover.size,
-        type: cover.type,
-        lastModified: cover.lastModified
+watch(
+  () => formModel.cover,
+  (cover) => {
+    if (cover instanceof File) {
+      const reader = new FileReader()
+      reader.onload = () => {
+        coverFileBase64.value = reader.result
+        coverFileMeta.value = {
+          name: cover.name,
+          size: cover.size,
+          type: cover.type,
+          lastModified: cover.lastModified
+        }
       }
+      reader.readAsDataURL(cover)
+    } else {
+      coverFileBase64.value = null
+      coverFileMeta.value = null
     }
-    reader.readAsDataURL(cover)
-  } else {
-    coverFileBase64.value = null
-    coverFileMeta.value = null
   }
-})
+)
 
 /** 防抖保存草稿 — 800ms 无变化后自动写入 sessionStorage（编辑模式受 config 控制，新增永远保存） */
 const autoSaveDraft = () => {
@@ -996,7 +1018,11 @@ const autoSaveDraft = () => {
 }
 
 // 深度监听表单数据变化 → 自动保存
-watch([blogData, () => formModel, carouselData, selectedCoverArticle, imageRefSelectedArticle, imageRefSelectedArticleId], autoSaveDraft, { deep: true })
+watch(
+  [blogData, () => formModel, carouselData, selectedCoverArticle, imageRefSelectedArticle, imageRefSelectedArticleId],
+  autoSaveDraft,
+  { deep: true }
+)
 
 // 组件卸载时兜底保存
 onBeforeUnmount(() => {
@@ -1030,21 +1056,20 @@ defineExpose({
 </script>
 
 <style scoped lang="scss">
-  // 针对<el-input placeholder="请输入标题" v-model="blogData.title" />
-  // 不管校验是否生效，都保持原来的样式！
+// 针对<el-input placeholder="请输入标题" v-model="blogData.title" />
+// 不管校验是否生效，都保持原来的样式！
 
- :deep(.el-form .el-form-item .el-form-item__content .el-input__wrapper) {
-
-	box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color)) inset;
+:deep(.el-form .el-form-item .el-form-item__content .el-input__wrapper) {
+  box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color)) inset;
   .el-input__inner {
     color: #000;
   }
 }
- :deep(.dark-mode .el-input__wrapper .el-input__inner) {
-   color: #fff !important;
- }
+:deep(.dark-mode .el-input__wrapper .el-input__inner) {
+  color: #fff !important;
+}
 
- .form-tip-icon {
+.form-tip-icon {
   margin-left: 8px;
   color: #909399;
   font-size: 14px;
@@ -1052,8 +1077,8 @@ defineExpose({
   vertical-align: middle;
 }
 
-:deep(.el-form .el-form-item .el-form-item__content .el-input__wrapper .el-input__inner ) {
-   color: var(--el-text-color-regular);
+:deep(.el-form .el-form-item .el-form-item__content .el-input__wrapper .el-input__inner) {
+  color: var(--el-text-color-regular);
 }
 
 // 覆盖所有 el-form-item__content 会影响 原生 `label` 和 `el-form-item` 的布局
@@ -1128,7 +1153,5 @@ defineExpose({
       object-fit: cover;
     }
   }
-
 }
-
 </style>

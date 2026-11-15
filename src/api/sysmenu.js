@@ -12,7 +12,7 @@ export const addApi = (params) => http.post('/admin/system/menus', params)
  * @param {Number|Number[]} ids 菜单 ID 或 ID 数组
  * @returns {Promise}
  */
-export const removeApi  = (ids) => http.delete(`/admin/system/menus/${ids}`)
+export const removeApi = (ids) => http.delete(`/admin/system/menus/${ids}`)
 
 /**
  * 修改菜单

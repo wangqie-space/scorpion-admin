@@ -1,26 +1,26 @@
 <script setup>
-import { IconJson } from "@/components/MyIcon/data"
-import { cloneDeep, isAllEmpty } from "@pureadmin/utils"
-import { ref, computed, watch } from "vue"
+import { IconJson } from '@/components/MyIcon/data'
+import { cloneDeep, isAllEmpty } from '@pureadmin/utils'
+import { ref, computed, watch } from 'vue'
 
 // ============================================================
 // 数据
 // ============================================================
 const search = {
-  "width": 1024,
-  "height": 1024,
-  "body": "<path fill=\"currentColor\" d=\"m795.904 750.72l124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704a352 352 0 0 0 0 704\"/>"
+  width: 1024,
+  height: 1024,
+  body: '<path fill="currentColor" d="m795.904 750.72l124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704a352 352 0 0 0 0 704"/>'
 }
 
 defineOptions({
-  name: "IconSelect"
+  name: 'IconSelect'
 })
 
 const inputValue = defineModel({ type: String })
 
 const iconList = ref(IconJson)
 const icon = ref()
-const currentActiveType = ref("ep:")
+const currentActiveType = ref('ep:')
 // 深拷贝图标数据，前端做搜索
 const copyIconList = cloneDeep(iconList.value)
 const totalPage = ref(0)
@@ -29,30 +29,30 @@ const pageSize = ref(35)
 const currentPage = ref(1)
 
 // 搜索条件
-const filterValue = ref("")
+const filterValue = ref('')
 
 // tabs 数据
 const tabsList = [
   {
-    label: "Element Plus",
-    name: "ep:"
+    label: 'Element Plus',
+    name: 'ep:'
   },
   {
-    label: "Remix Icon",
-    name: "ri:"
+    label: 'Remix Icon',
+    name: 'ri:'
   },
   {
-    label: "Font Awesome 5 Solid",
-    name: "fa-solid:"
+    label: 'Font Awesome 5 Solid',
+    name: 'fa-solid:'
   }
-/*   {
+  /*   {
     label: "Ant Design Icons",
     name: "ant-design:"
   } */
 ]
 
 // 提取当前页显示的元素列表
-  /*
+/*
     算法如下：
       第 1 页（提取 0-35）
       0
@@ -68,30 +68,26 @@ const tabsList = [
 // ============================================================
 // 渲染
 // ============================================================
-const pageList = computed(() =>{
+const pageList = computed(() => {
   // console.log(currentActiveType.value)
   return copyIconList[currentActiveType.value]
-    .filter(i => i.includes(filterValue.value))
-    .slice(
-      (currentPage.value - 1) * pageSize.value,
-      currentPage.value * pageSize.value
-    )
-}
-)
+    .filter((i) => i.includes(filterValue.value))
+    .slice((currentPage.value - 1) * pageSize.value, currentPage.value * pageSize.value)
+})
 
 // 选中的图标样式
 const iconItemStyle = computed(() => {
-  return item => {
+  return (item) => {
     if (inputValue.value === currentActiveType.value + item) {
       return {
-        borderColor: "var(--el-color-primary)",
-        color: "var(--el-color-primary)"
+        borderColor: 'var(--el-color-primary)',
+        color: 'var(--el-color-primary)'
       }
     }
   }
 })
 
-const tabNames = tabsList.map(item => {
+const tabNames = tabsList.map((item) => {
   return item.name
 })
 
@@ -100,15 +96,12 @@ const tabNames = tabsList.map(item => {
 // ============================================================
 // 把 inputValue.value 的值赋值给 currentActiveType.value 和 icon.value
 function setVal() {
-  if(startsWithAnyPrefix(inputValue.value, tabNames)){
+  if (startsWithAnyPrefix(inputValue.value, tabNames)) {
     // 提取：号之前的字符串
-    currentActiveType.value = inputValue.value.substring(
-        0,
-        inputValue.value.indexOf(":") + 1
-      )
-        // 提取：号之后的字符串
-      icon.value = inputValue.value.substring(inputValue.value.indexOf(":") + 1)
-      }
+    currentActiveType.value = inputValue.value.substring(0, inputValue.value.indexOf(':') + 1)
+    // 提取：号之后的字符串
+    icon.value = inputValue.value.substring(inputValue.value.indexOf(':') + 1)
+  }
 }
 
 /**
@@ -117,8 +110,8 @@ function setVal() {
  * @param {string[]} prefixes - 前缀数组
  * @returns {boolean} 如果输入字符串以任何一个前缀开始，则返回 true，否则返回 false
  */
- function startsWithAnyPrefix(input, prefixes) {
-  return prefixes.some(prefix => input.startsWith(prefix))
+function startsWithAnyPrefix(input, prefixes) {
+  return prefixes.some((prefix) => input.startsWith(prefix))
 }
 
 // popover 弹出层显示之前调用，回显图标所在的当前页
@@ -126,15 +119,13 @@ function onBeforeEnter() {
   if (isAllEmpty(icon.value)) return
   setVal()
   // 寻找当前图标在第几页
-  const curIconIndex = copyIconList[currentActiveType.value].findIndex(
-    i => i === icon.value
-  )
+  const curIconIndex = copyIconList[currentActiveType.value].findIndex((i) => i === icon.value)
   currentPage.value = Math.ceil((curIconIndex + 1) / pageSize.value)
 }
 
 // popover 弹出层隐藏之后调用，清除过滤条件
 function onAfterLeave() {
-  filterValue.value = ""
+  filterValue.value = ''
 }
 
 // 点击标签页触发事件
@@ -155,8 +146,8 @@ function onCurrentChange(page) {
 }
 
 function onClear() {
-  icon.value = ""
-  inputValue.value = ""
+  icon.value = ''
+  inputValue.value = ''
 }
 
 // 向外部暴露一个 removeIcon，用于删除 icon.value 的值
@@ -175,18 +166,15 @@ defineExpose({
 // 当 pageList.value 发生变化时，重新计算 totalPage.value 的值，totalPage.value 的值根据过滤的元素决定
 watch(
   () => pageList.value,
-  () =>
-    (totalPage.value = copyIconList[currentActiveType.value].filter(i =>
-      i.includes(filterValue.value)
-    ).length),
-    // 在监听开始时立即执行一次回调
+  () => (totalPage.value = copyIconList[currentActiveType.value].filter((i) => i.includes(filterValue.value)).length),
+  // 在监听开始时立即执行一次回调
   { immediate: true }
 )
 // 当 inputValue.value 发生变化时，如果新的值 val 为真，则调用 setVal()函数
 watch(
   () => inputValue.value,
-  val => val && setVal(),
-    // 在监听开始时立即执行一次回调
+  (val) => val && setVal(),
+  // 在监听开始时立即执行一次回调
   { immediate: true }
 )
 // 当 filterValue.value 发生变化时，将当前页重置为第一页
@@ -222,31 +210,20 @@ watch(
           @before-enter="onBeforeEnter"
           @after-leave="onAfterLeave"
         >
-        <!-- 弹出层触发器 -->
+          <!-- 弹出层触发器 -->
           <template #reference>
-            <div
-              class="w-[40px] h-[32px] cursor-pointer flex justify-center items-center"
-            >
-            <!-- 如果 icon 数据属性不存在，则显示一个离线图标 -->
-              <SingleIcon v-if="!icon" :icon=search />
-            <!-- 如果 icon 数据属性存在，则显示一个在线图标 -->
+            <div class="w-[40px] h-[32px] cursor-pointer flex justify-center items-center">
+              <!-- 如果 icon 数据属性不存在，则显示一个离线图标 -->
+              <SingleIcon v-if="!icon" :icon="search" />
+              <!-- 如果 icon 数据属性存在，则显示一个在线图标 -->
               <OnlineIcon v-else :icon="inputValue" :isCollect="false" />
             </div>
           </template>
 
-          <el-input
-            v-model="filterValue"
-            class="px-2 pt-2"
-            placeholder="搜索图标"
-          />
+          <el-input v-model="filterValue" class="px-2 pt-2" placeholder="搜索图标" />
           <!-- tabs 标签页 -->
           <el-tabs v-model="currentActiveType" @tab-click="handleClick">
-            <el-tab-pane
-              v-for="(pane, index) in tabsList"
-              :key="index"
-              :label="pane.label"
-              :name="pane.name"
-            >
+            <el-tab-pane v-for="(pane, index) in tabsList" :key="index" :label="pane.label" :name="pane.name">
               <el-scrollbar height="220px">
                 <!-- t_question: li 标签 tailwind -->
                 <ul class="flex flex-wrap px-2 ml-2">
@@ -258,27 +235,16 @@ watch(
                     :style="iconItemStyle(item)"
                     @click="onChangeIcon(item)"
                   >
-                    <OnlineIcon
-                      :icon="currentActiveType + item"
-                      width="20px"
-                      height="20px"
-                      :isCollect="false"
-                    />
+                    <OnlineIcon :icon="currentActiveType + item" width="20px" height="20px" :isCollect="false" />
                   </li>
                 </ul>
-                <el-empty
-                  v-show="pageList.length === 0"
-                  :description="`${filterValue} 图标不存在`"
-                  :image-size="60"
-                />
+                <el-empty v-show="pageList.length === 0" :description="`${filterValue} 图标不存在`" :image-size="60" />
               </el-scrollbar>
             </el-tab-pane>
           </el-tabs>
 
-          <div
-            class="w-full h-9 flex items-center overflow-auto border-t border-[#e5e7eb]"
-          >
-          <!-- 分页 -->
+          <div class="w-full h-9 flex items-center overflow-auto border-t border-[#e5e7eb]">
+            <!-- 分页 -->
             <el-pagination
               class="flex-auto ml-2 overflow-hidden"
               :total="totalPage"
@@ -290,14 +256,7 @@ watch(
               size="small"
               @current-change="onCurrentChange"
             />
-            <el-button
-              class="justify-end mr-2 ml-2"
-              type="danger"
-              size="small"
-              text
-              bg
-              @click="onClear"
-            >
+            <el-button class="justify-end mr-2 ml-2" type="danger" size="small" text bg @click="onClear">
               清空
             </el-button>
           </div>
@@ -309,8 +268,8 @@ watch(
 
 <style lang="scss" scoped>
 .selector {
-    width: 200px;
-    overflow: hidden !important;
+  width: 200px;
+  overflow: hidden !important;
 }
 .icon-item {
   border: 1px #e5e7eb solid;

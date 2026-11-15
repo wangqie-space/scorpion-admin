@@ -26,54 +26,54 @@ const EDITOR_MIN_HEIGHT = 200
  * @returns {{ editorHeight: import('vue').Ref<number> }} 绑定到 Markdown 的 height
  */
 export function useEditorAutoHeight(isOpen) {
-    const editorHeight = ref(395)
-    let contentObserver = null
+  const editorHeight = ref(395)
+  let contentObserver = null
 
-    /** 重新计算编辑器可用高度 */
-    const recalcEditorHeight = () => {
-        const winEl = document.querySelector('.window')
-        if (!winEl) return
-        const editorEl = winEl.querySelector('.v-md-editor')
-        const footerEl = winEl.querySelector('.footer')
-        if (!editorEl || !footerEl) return
+  /** 重新计算编辑器可用高度 */
+  const recalcEditorHeight = () => {
+    const winEl = document.querySelector('.window')
+    if (!winEl) return
+    const editorEl = winEl.querySelector('.v-md-editor')
+    const footerEl = winEl.querySelector('.footer')
+    if (!editorEl || !footerEl) return
 
-        const winRect = winEl.getBoundingClientRect()
-        const offsetTop = editorEl.getBoundingClientRect().top - winRect.top + winEl.scrollTop
-        const footerRow = footerEl.querySelector('.el-row')
-        const footerBlock = footerEl.offsetHeight + parseFloat(getComputedStyle(footerRow).marginTop || 0)
+    const winRect = winEl.getBoundingClientRect()
+    const offsetTop = editorEl.getBoundingClientRect().top - winRect.top + winEl.scrollTop
+    const footerRow = footerEl.querySelector('.el-row')
+    const footerBlock = footerEl.offsetHeight + parseFloat(getComputedStyle(footerRow).marginTop || 0)
 
-        const avail = winEl.clientHeight - offsetTop - footerBlock - EDITOR_HEIGHT_GUTTER
-        editorHeight.value = Math.max(Math.floor(avail), EDITOR_MIN_HEIGHT)
-    }
+    const avail = winEl.clientHeight - offsetTop - footerBlock - EDITOR_HEIGHT_GUTTER
+    editorHeight.value = Math.max(Math.floor(avail), EDITOR_MIN_HEIGHT)
+  }
 
-    /** 遮罩打开后观察内容区高度变化（引用图片面板 80↔300px 过渡、图片异步加载等） */
-    watch(isOpen, (visible) => {
-        contentObserver?.disconnect()
-        contentObserver = null
-        if (!visible) return
+  /** 遮罩打开后观察内容区高度变化（引用图片面板 80↔300px 过渡、图片异步加载等） */
+  watch(isOpen, (visible) => {
+    contentObserver?.disconnect()
+    contentObserver = null
+    if (!visible) return
 
-        nextTick(() => {
-            recalcEditorHeight()
-            const contentEl = document.querySelector('.window .content')
-            if (contentEl && typeof ResizeObserver !== 'undefined') {
-                contentObserver = new ResizeObserver(() => requestAnimationFrame(recalcEditorHeight))
-                contentObserver.observe(contentEl)
-            }
-        })
+    nextTick(() => {
+      recalcEditorHeight()
+      const contentEl = document.querySelector('.window .content')
+      if (contentEl && typeof ResizeObserver !== 'undefined') {
+        contentObserver = new ResizeObserver(() => requestAnimationFrame(recalcEditorHeight))
+        contentObserver.observe(contentEl)
+      }
     })
+  })
 
-    onMounted(() => {
-        // 浏览器全屏/缩放都会改变视口，编辑器高度需跟着重算
-        window.addEventListener('resize', recalcEditorHeight)
-        document.addEventListener('fullscreenchange', recalcEditorHeight)
-    })
+  onMounted(() => {
+    // 浏览器全屏/缩放都会改变视口，编辑器高度需跟着重算
+    window.addEventListener('resize', recalcEditorHeight)
+    document.addEventListener('fullscreenchange', recalcEditorHeight)
+  })
 
-    onUnmounted(() => {
-        window.removeEventListener('resize', recalcEditorHeight)
-        document.removeEventListener('fullscreenchange', recalcEditorHeight)
-        contentObserver?.disconnect()
-        contentObserver = null
-    })
+  onUnmounted(() => {
+    window.removeEventListener('resize', recalcEditorHeight)
+    document.removeEventListener('fullscreenchange', recalcEditorHeight)
+    contentObserver?.disconnect()
+    contentObserver = null
+  })
 
-    return { editorHeight }
+  return { editorHeight }
 }

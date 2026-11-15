@@ -7,7 +7,9 @@
   background: var(--el-color-primary) !important;
 }
 #nprogress .peg {
-  box-shadow: 0 0 10px var(--el-color-primary), 0 0 5px var(--el-color-primary) !important;
+  box-shadow:
+    0 0 10px var(--el-color-primary),
+    0 0 5px var(--el-color-primary) !important;
 }
 // 右上角转圈同样走主题色，避免与进度条撞色
 #nprogress .spinner-icon {
@@ -152,7 +154,7 @@ html:not(.light) {
   --el-tree-node-hover-bg-color: var(--el-fill-color-light) !important;
 }
 html.dark .el-tree:not(.page-theme) {
- --el-tree-node-hover-bg-color: var(--el-color-black) !important;
+  --el-tree-node-hover-bg-color: var(--el-color-black) !important;
 }
 .el-tree.page-theme {
   --el-tree-node-hover-bg-color: var(--page-theme-bg) !important;
@@ -233,7 +235,7 @@ html.dark .auth-header:not(.page-theme) {
 
 // 弹窗打开时压低标签栏层级，避免 backdrop-filter 盖住弹窗遮罩
 // 判据用「有可见遮罩」：EP 的锁屏类会被别的弹窗延迟清理摘掉，不可靠
-body:has(.el-overlay:not([style*="display: none"])) .tags-view {
+body:has(.el-overlay:not([style*='display: none'])) .tags-view {
   z-index: 0 !important;
   backdrop-filter: none !important;
 }

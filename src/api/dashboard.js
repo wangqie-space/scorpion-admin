@@ -5,7 +5,7 @@ const API = {
   CHARTS_BAR: '/admin/charts/bar',
   CHART_LINE: '/admin/chart/line',
   CHART_PIE: '/admin/chart/pie',
-  CHART_AREA: '/admin/chart/area',
+  CHART_AREA: '/admin/chart/area'
 }
 
 /**
@@ -25,7 +25,8 @@ export const getChartsBarApi = () => http.get(API.CHARTS_BAR)
  * @param {Number} [offset=0] 周偏移（0=本周，1=上周...）
  * @returns {Promise} { xData:[], y1:[], y2:[], y3:[], periodLabel, hasData, offset }
  */
-export const getChartLineApi = (offset = 0, initialOffset = null, direction = 'prev') => http.get(API.CHART_LINE, { params: { offset, initialOffset, direction } })
+export const getChartLineApi = (offset = 0, initialOffset = null, direction = 'prev') =>
+  http.get(API.CHART_LINE, { params: { offset, initialOffset, direction } })
 
 /**
  * 获取饼图统计数据

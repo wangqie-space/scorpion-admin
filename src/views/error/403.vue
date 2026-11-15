@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useRouter } from "vue-router"
-import noAccess from "@/assets/images/403.svg?component"
+import { useRouter } from 'vue-router'
+import noAccess from '@/assets/images/403.svg?component'
 
 defineOptions({
-  name: "403"
+  name: '403'
 })
 
 // ============================================================

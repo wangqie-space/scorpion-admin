@@ -9,15 +9,15 @@ export const useArticleDraftStore = defineStore({
   // 数据
   // ============================================================
   state: () => ({
-    blogData: null,                // { title, content }
-    formModel: null,               // 弹窗表单数据（分类、标签、封面等）
-    carouselData: null,            // { isCarousel, sort, carouselId, articleId }
-    selectedCoverArticle: null,    // 引用封面 — SmartAutoComplete 选中的文章标题数组
-    coverFileBase64: null,         // 文件上传封面 — base64 data URL（File 无法直接序列化）
-    coverFileMeta: null,           // 文件上传封面 — { name, size, type, lastModified }
+    blogData: null, // { title, content }
+    formModel: null, // 弹窗表单数据（分类、标签、封面等）
+    carouselData: null, // { isCarousel, sort, carouselId, articleId }
+    selectedCoverArticle: null, // 引用封面 — SmartAutoComplete 选中的文章标题数组
+    coverFileBase64: null, // 文件上传封面 — base64 data URL（File 无法直接序列化）
+    coverFileMeta: null, // 文件上传封面 — { name, size, type, lastModified }
     imageRefSelectedArticle: null, // ImageReference 选中的文章标题数组
     imageRefSelectedArticleId: null, // ImageReference 选中的文章 ID（用于 loadByArticleId 恢复）
-    updatedAt: null,               // 最后更新时间戳
+    updatedAt: null // 最后更新时间戳
   }),
 
   // ============================================================
@@ -30,7 +30,7 @@ export const useArticleDraftStore = defineStore({
     hasDraft: (state) => {
       if (!state.blogData) return false
       return !!(state.blogData.title || state.blogData.content)
-    },
+    }
   },
 
   // ============================================================
@@ -67,7 +67,7 @@ export const useArticleDraftStore = defineStore({
         coverFileBase64: this.coverFileBase64 || null,
         coverFileMeta: this.coverFileMeta ? JSON.parse(JSON.stringify(this.coverFileMeta)) : null,
         imageRefSelectedArticle: JSON.parse(JSON.stringify(this.imageRefSelectedArticle || [])),
-        imageRefSelectedArticleId: this.imageRefSelectedArticleId || null,
+        imageRefSelectedArticleId: this.imageRefSelectedArticleId || null
       }
     },
 
@@ -82,13 +82,13 @@ export const useArticleDraftStore = defineStore({
       this.imageRefSelectedArticle = null
       this.imageRefSelectedArticleId = null
       this.updatedAt = null
-    },
+    }
   },
 
   // ============================================================
   // 持久化
   // ============================================================
   persist: {
-    storage: sessionStorage,
-  },
+    storage: sessionStorage
+  }
 })

@@ -14,7 +14,8 @@ export const getUserConfigApi = (userId) => http.get(`/admin/user/config/getAll?
  * @param {String} value 配置值
  * @returns {Promise}
  */
-export const updateUserConfigValueApi = (userId, key, value) => http.put('/admin/user/config/updateValue', { userId, key, value })
+export const updateUserConfigValueApi = (userId, key, value) =>
+  http.put('/admin/user/config/updateValue', { userId, key, value })
 
 /**
  * 批量更新配置
@@ -22,7 +23,8 @@ export const updateUserConfigValueApi = (userId, key, value) => http.put('/admin
  * @param {Object} configMap 配置键值映射
  * @returns {Promise}
  */
-export const batchUpdateUserConfigApi = (userId, configMap) => http.put('/admin/user/config/batchUpdate', { userId, configMap })
+export const batchUpdateUserConfigApi = (userId, configMap) =>
+  http.put('/admin/user/config/batchUpdate', { userId, configMap })
 
 /**
  * 删除配置项
@@ -30,4 +32,5 @@ export const batchUpdateUserConfigApi = (userId, configMap) => http.put('/admin/
  * @param {String} key 配置键
  * @returns {Promise}
  */
-export const deleteUserConfigValueApi = (userId, key) => http.delete(`/admin/user/config/deleteValue?userId=${userId}&key=${key}`)
+export const deleteUserConfigValueApi = (userId, key) =>
+  http.delete(`/admin/user/config/deleteValue?userId=${userId}&key=${key}`)

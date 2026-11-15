@@ -1,25 +1,25 @@
 <template>
+  <el-progress v-show="isProgressVisible" type="circle" :percentage="percentage" :width="178" />
 
-      <el-progress v-show="isProgressVisible"  type="circle" :percentage="percentage" :width="178" />
-
-      <el-upload
-          v-show="!isProgressVisible"
-          class="avatar-uploader"
-          :class="uploaderClass"
-          :action="handleAction"
-          name="cover"
-          :headers="headers"
-          :with-credentials="isCookieMode()"
-          :show-file-list="false"
-          :on-success="onSuccess"
-          :on-progress="handleProgress"
-          :before-upload="beforeAvatarUpload">
-          <img v-if="imageUrl" :src="imageUrl" class="avatar" @load="isProgressVisible=false" />
-          <el-icon v-else class="avatar-uploader-icon">
-              <Plus />
-          </el-icon>
-      </el-upload>
-      <span style="font-size:12px; color:#909399; margin-left:12px;">{{ sizeTip }}</span>
+  <el-upload
+    v-show="!isProgressVisible"
+    class="avatar-uploader"
+    :class="uploaderClass"
+    :action="handleAction"
+    name="cover"
+    :headers="headers"
+    :with-credentials="isCookieMode()"
+    :show-file-list="false"
+    :on-success="onSuccess"
+    :on-progress="handleProgress"
+    :before-upload="beforeAvatarUpload"
+  >
+    <img v-if="imageUrl" :src="imageUrl" class="avatar" @load="isProgressVisible = false" />
+    <el-icon v-else class="avatar-uploader-icon">
+      <Plus />
+    </el-icon>
+  </el-upload>
+  <span style="font-size: 12px; color: #909399; margin-left: 12px">{{ sizeTip }}</span>
 </template>
 
 <script setup>
@@ -38,11 +38,11 @@ const tokenStore = useTokenStore()
 
 // 定义 props
 const props = defineProps({
-    // 形状类型：'square' | 'rectangle'
-    shape: {
-      type: String,
-      default: 'square',
-    }
+  // 形状类型：'square' | 'rectangle'
+  shape: {
+    type: String,
+    default: 'square'
+  }
 })
 
 // ============================================================
@@ -50,15 +50,17 @@ const props = defineProps({
 // ============================================================
 // 手动设置请求头（cookie 模式由浏览器自动携带 HttpOnly Cookie，无需带 authorization）
 const headers = computed(() => {
-  return isCookieMode() ? {} : {
-    authorization: tokenStore.token || ''
-  }
+  return isCookieMode()
+    ? {}
+    : {
+        authorization: tokenStore.token || ''
+      }
 })
 
 // t_upload_request：封面图片请求
 // t_env：文章封面上传
 // 处理上传文件地址
-const handleAction = computed(()=>{
+const handleAction = computed(() => {
   return `${import.meta.env.VITE_API}/admin/upload/cover`
 })
 
@@ -67,11 +69,11 @@ const handleAction = computed(()=>{
 // ============================================================
 // 图片上传成功之后的回调
 const onSuccess = (res, uploadFile) => {
-    console.log(res)
-    // 用 URL 来做图片的本地预览
-    imageUrl.value = URL.createObjectURL(uploadFile.raw)
-    // 把后端图片的地址传递给父组件 formModel.cover
-    modelValue.value = res.data
+  console.log(res)
+  // 用 URL 来做图片的本地预览
+  imageUrl.value = URL.createObjectURL(uploadFile.raw)
+  // 把后端图片的地址传递给父组件 formModel.cover
+  modelValue.value = res.data
 }
 
 // ============================================================
@@ -80,7 +82,7 @@ const onSuccess = (res, uploadFile) => {
 // 进度条业务
 const percentage = ref(0)
 
-const  isProgressVisible = ref(false)
+const isProgressVisible = ref(false)
 
 // 计算动态类名
 const uploaderClass = computed(() => {
@@ -89,9 +91,7 @@ const uploaderClass = computed(() => {
 
 // 计算建议尺寸文本
 const sizeTip = computed(() => {
-  return props.shape === 'rectangle'
-    ? '建议尺寸：16 / 9'
-    : '建议尺寸：1 / 1'
+  return props.shape === 'rectangle' ? '建议尺寸：16 / 9' : '建议尺寸：1 / 1'
 })
 
 // ============================================================
@@ -99,21 +99,21 @@ const sizeTip = computed(() => {
 // ============================================================
 // 准备上传的回调
 const beforeAvatarUpload = (rawFile) => {
-    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png']
-    if (!allowedTypes.includes(rawFile.type)){
+  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png']
+  if (!allowedTypes.includes(rawFile.type)) {
     msg.error('必须为 jpg | png | jpeg 格式')
     return false
   } else if (rawFile.size / 1024 / 1024 > 2) {
     msg.error('图片不能超过 2MB')
     return false
   }
-   isProgressVisible.value = true
+  isProgressVisible.value = true
   return true
 }
 
 // 上传时的回调
 const handleProgress = (event) => {
-  percentage.value =  Math.floor(event.percent)
+  percentage.value = Math.floor(event.percent)
 }
 
 // 对外暴露 handleImage 方法，用与处理新增时清空图片，编辑时回显图片
@@ -128,17 +128,13 @@ const handleImage = (params) => {
 }
 
 defineExpose({
-    handleImage
+  handleImage
 })
-
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>
 
 <style>
-
 .avatar-uploader .avatar {
   display: block;
 }

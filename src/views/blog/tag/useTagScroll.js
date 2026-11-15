@@ -13,11 +13,11 @@ const PAGE_SIZE = 5
 export function useTagScroll() {
   const searchData = ref({})
   const tableData = ref([])
-  const page = ref(1)          // 已加载页码
+  const page = ref(1) // 已加载页码
   const total = ref(null)
-  const loading = ref(false)     // 首屏/替换式请求中（骨架屏依据）
+  const loading = ref(false) // 首屏/替换式请求中（骨架屏依据）
   const loadingMore = ref(false) // 翻页追加请求中（底部哨兵文案依据）
-  const hasMore = ref(false)   // 是否还有更多
+  const hasMore = ref(false) // 是否还有更多
   const scrollable = ref(false) // 内容是否真的超出容器（未超出则无"下滑加载"语境）
   const loadMoreRef = ref(null) // 触底哨兵元素
 
@@ -82,7 +82,9 @@ export function useTagScroll() {
   // ============================================================
   // 搜索和重置
   // ============================================================
-  const onSearch = () => { render() }
+  const onSearch = () => {
+    render()
+  }
 
   const onReset = () => {
     searchData.value = {}
@@ -112,10 +114,14 @@ export function useTagScroll() {
   }
 
   // 每次列表变化后重新检测（首屏不足 + 加载完成后继续补足 + 是否已可滚动）
-  watch(tableData, () => {
-    checkLoadMore()
-    checkScrollable()
-  }, { flush: 'post' })
+  watch(
+    tableData,
+    () => {
+      checkLoadMore()
+      checkScrollable()
+    },
+    { flush: 'post' }
+  )
 
   // 捕获阶段监听滚动：el-scrollbar 的滚动不冒泡，需 capture 才能捕获嵌套滚动
   onMounted(() => {
@@ -134,7 +140,15 @@ export function useTagScroll() {
   registerReload(render)
 
   return {
-    searchData, tableData, loading, loadingMore, skeletonCount, hasMore, scrollable, loadMoreRef,
-    onSearch, onReset,
+    searchData,
+    tableData,
+    loading,
+    loadingMore,
+    skeletonCount,
+    hasMore,
+    scrollable,
+    loadMoreRef,
+    onSearch,
+    onReset
   }
 }

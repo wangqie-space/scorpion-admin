@@ -2,7 +2,9 @@
 <template>
   <div class="logo logo-neon">
     <LogoIcon :hide-image="hideImage" />
-    <p v-if="!hideText" :style="hideImage ? {flex:'1', textAlign:'center', fontSize:'22px'} : {}">{{ settingStore.title }}</p>
+    <p v-if="!hideText" :style="hideImage ? { flex: '1', textAlign: 'center', fontSize: '22px' } : {}">
+      {{ settingStore.title }}
+    </p>
   </div>
 </template>
 
@@ -44,7 +46,8 @@ const settingStore = useSettingStore()
 }
 
 @keyframes neon-flicker {
-  0%, 100% {
+  0%,
+  100% {
     text-shadow:
       0 0 3px var(--logo-text-color, #fff),
       0 0 8px var(--logo-text-color, #fff),

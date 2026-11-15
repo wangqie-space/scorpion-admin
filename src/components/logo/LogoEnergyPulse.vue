@@ -2,7 +2,9 @@
 <template>
   <div class="logo logo-energy-pulse">
     <LogoIcon :hide-image="hideImage" />
-    <p v-if="!hideText" :style="hideImage ? {flex:'1', textAlign:'center', fontSize:'22px'} : {}">{{ settingStore.title }}</p>
+    <p v-if="!hideText" :style="hideImage ? { flex: '1', textAlign: 'center', fontSize: '22px' } : {}">
+      {{ settingStore.title }}
+    </p>
   </div>
 </template>
 
@@ -62,18 +64,45 @@ const settingStore = useSettingStore()
 
 // 能量波扫过：蓄力→释放→间歇
 @keyframes energy-sweep {
-  0%, 35%, 100% { background-position: 100% 0; }  // 暗态
-  52%           { background-position: 10% 0; }    // 释放
-  57%           { background-position: 0% 0; }     // 峰值
-  60%           { background-position: 100% 0; }   // 快速回落
+  0%,
+  35%,
+  100% {
+    background-position: 100% 0;
+  } // 暗态
+  52% {
+    background-position: 10% 0;
+  } // 释放
+  57% {
+    background-position: 0% 0;
+  } // 峰值
+  60% {
+    background-position: 100% 0;
+  } // 快速回落
 }
 
 // 光晕随脉冲膨胀收缩
 @keyframes energy-glow {
-  0%, 100% { text-shadow: none; }
-  35%      { text-shadow: 0 0 8px var(--el-color-primary-light-5); }   // 蓄力
-  50%      { text-shadow: 0 0 4px var(--logo-text-color, #fff), 0 0 16px var(--el-color-primary), 0 0 36px var(--el-color-primary-light-3); }  // 释放
-  57%      { text-shadow: 0 0 4px var(--logo-text-color, #fff), 0 0 16px var(--el-color-primary), 0 0 36px var(--el-color-primary-light-3); }  // 峰值
-  65%      { text-shadow: none; }                                        // 回落
+  0%,
+  100% {
+    text-shadow: none;
+  }
+  35% {
+    text-shadow: 0 0 8px var(--el-color-primary-light-5);
+  } // 蓄力
+  50% {
+    text-shadow:
+      0 0 4px var(--logo-text-color, #fff),
+      0 0 16px var(--el-color-primary),
+      0 0 36px var(--el-color-primary-light-3);
+  } // 释放
+  57% {
+    text-shadow:
+      0 0 4px var(--logo-text-color, #fff),
+      0 0 16px var(--el-color-primary),
+      0 0 36px var(--el-color-primary-light-3);
+  } // 峰值
+  65% {
+    text-shadow: none;
+  } // 回落
 }
 </style>

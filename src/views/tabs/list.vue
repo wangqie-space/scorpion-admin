@@ -6,23 +6,12 @@
     </span>
 
     <!-- 标签容器 -->
-    <div
-      ref="scrollbarDom"
-      class="scroll-container"
-      @wheel.prevent="handleWheel"
-    >
-      <div
-        ref="tabDom"
-        class="tab select-none"
-        :style="{ transform: `translateX(${translateX}px)` }"
-      >
+    <div ref="scrollbarDom" class="scroll-container" @wheel.prevent="handleWheel">
+      <div ref="tabDom" class="tab select-none" :style="{ transform: `translateX(${translateX}px)` }">
         <div
           v-for="(item, index) in tabs"
           :key="item.path"
-          :class="[
-            'scroll-item is-closable',
-            linkIsActive(item) && 'is-active'
-          ]"
+          :class="['scroll-item is-closable', linkIsActive(item) && 'is-active']"
           @contextmenu.prevent="openMenu(item, $event)"
           @click="tagOnClick(item)"
         >
@@ -30,11 +19,7 @@
             {{ item.title }}
           </span>
           <!-- 仪表盘（index === 0）不显示关闭按钮 -->
-          <span
-            v-if="item.path !== '/index'"
-            class="el-icon-close"
-            @click.stop="removeTab(item.path)"
-          >
+          <span v-if="item.path !== '/index'" class="el-icon-close" @click.stop="removeTab(item.path)">
             <el-icon><Close /></el-icon>
           </span>
         </div>
@@ -185,9 +170,13 @@ const linkIsActive = (tab) => {
 
 // 添加标签页
 const addTab = () => {
-  const { path, fullPath, meta: { title } } = route
+  const {
+    path,
+    fullPath,
+    meta: { title }
+  } = route
 
-    // 确保仪表盘始终存在
+  // 确保仪表盘始终存在
   ensureHomeTabExists()
 
   const itemTab = {
@@ -208,7 +197,7 @@ const addTab = () => {
 
 // 确保仪表盘标签存在
 const ensureHomeTabExists = () => {
-  const homeTab = tabs.value.find(tab => tab.path === '/index')
+  const homeTab = tabs.value.find((tab) => tab.path === '/index')
   if (!homeTab) {
     // 如果仪表盘不存在，添加仪表盘
     tabStore.addTabs({
@@ -228,10 +217,13 @@ const setActiveTab = () => {
 }
 
 // 监听路由
-watch(() => route.path, () => {
-  setActiveTab()
-  addTab()
-})
+watch(
+  () => route.path,
+  () => {
+    setActiveTab()
+    addTab()
+  }
+)
 
 // 点击标签页（fullPath 保留 query 参数，兼容旧数据无 fullPath 的情况）
 const tagOnClick = (item) => {
@@ -279,7 +271,7 @@ const adjustScrollPosition = () => {
   isShowArrow.value = tabWidth > scrollbarWidth
 
   // 确保当前激活的标签在可视区域内且完全显示
-  const activeIndex = tabs.value.findIndex(tab => tab.path === route.path)
+  const activeIndex = tabs.value.findIndex((tab) => tab.path === route.path)
   if (activeIndex !== -1) {
     moveActiveTabToView(activeIndex)
   }
@@ -453,13 +445,13 @@ const handleCommand = (command) => {
 // ============================================================
 // 关闭右侧标签页
 const closeRightTabs = (currentTab) => {
-  const currentIndex = tabs.value.findIndex(tab => tab.path === currentTab.path)
+  const currentIndex = tabs.value.findIndex((tab) => tab.path === currentTab.path)
   if (currentIndex !== -1) {
     const tabsToKeep = tabs.value.slice(0, currentIndex + 1)
     tabStore.setTabList(tabsToKeep)
 
     // 如果当前激活的标签在关闭的右侧，跳转到当前标签
-    if (tabs.value.findIndex(tab => tab.path === route.path) > currentIndex) {
+    if (tabs.value.findIndex((tab) => tab.path === route.path) > currentIndex) {
       router.push(currentTab.fullPath || currentTab.path)
     }
 
@@ -470,9 +462,9 @@ const closeRightTabs = (currentTab) => {
 // 关闭其他标签页 - 修复版本
 const closeOtherTabs = (currentTab) => {
   // 获取仪表盘标签（路径为 '/index'）
-  const homeTab = tabs.value.find(tab => tab.path === '/index')
+  const homeTab = tabs.value.find((tab) => tab.path === '/index')
   // 下拉菜单传入的 currentTab 只有 path，需取回完整标签数据（含 title/fullPath）
-  const targetTab = tabs.value.find(tab => tab.path === currentTab.path) || currentTab
+  const targetTab = tabs.value.find((tab) => tab.path === currentTab.path) || currentTab
 
   // 确保保留仪表盘和当前标签页
   const tabsToKeep = []
@@ -512,17 +504,19 @@ const closeOtherTabs = (currentTab) => {
 // 关闭全部标签页 - 修复版本
 const closeAllTabs = () => {
   // 保留仪表盘（路径为 '/index'）
-  const homeTab = tabs.value.find(tab => tab.path === '/index')
+  const homeTab = tabs.value.find((tab) => tab.path === '/index')
 
   // 如果仪表盘存在，只保留仪表盘；如果不存在，创建仪表盘
   if (homeTab) {
     tabStore.setTabList([homeTab])
   } else {
-    tabStore.setTabList([{
-      path: '/index',
-      fullPath: '/index',
-      title: '仪表盘'
-    }])
+    tabStore.setTabList([
+      {
+        path: '/index',
+        fullPath: '/index',
+        title: '仪表盘'
+      }
+    ])
   }
 
   if (route.path !== '/index') {
@@ -545,33 +539,35 @@ onMounted(() => {
   addTab()
 
   // 延迟执行，确保 DOM 完全渲染
-    setTimeout(() => {
-      adjustScrollPosition()
-    }, 100)
+  setTimeout(() => {
+    adjustScrollPosition()
+  }, 100)
 
-    eventBus.on('adjustTabScroll', async() => {
-      // await nextTick()
-      // await nextTick()
-      adjustScrollPosition()
-    })
+  eventBus.on('adjustTabScroll', async () => {
+    // await nextTick()
+    // await nextTick()
+    adjustScrollPosition()
+  })
 
   // 监听窗口大小变化
   window.addEventListener('resize', adjustScrollPosition)
 })
 
 // 添加路由变化后的延迟调整
-watch(() => route.path, () => {
-  // 路由变化后延迟调整滚动位置
-  setTimeout(() => {
-    adjustScrollPosition()
-  }, 150)
-})
+watch(
+  () => route.path,
+  () => {
+    // 路由变化后延迟调整滚动位置
+    setTimeout(() => {
+      adjustScrollPosition()
+    }, 150)
+  }
+)
 
 // 必须在 setup 同步阶段注册，放进 nextTick 会因组件实例已销毁而注册失败（监听器泄漏）
 onUnmounted(() => {
   eventBus.off('adjustTabScroll')
 })
-
 </script>
 
 <style lang="scss">

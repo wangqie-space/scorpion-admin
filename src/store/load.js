@@ -1,4 +1,4 @@
-import { defineStore } from "pinia"
+import { defineStore } from 'pinia'
 export const useLoadStore = defineStore({
   id: 'load',
 
@@ -9,7 +9,7 @@ export const useLoadStore = defineStore({
     loadedComponents: {}, // 改为动态键值对
     // t_setting：在 icons 组件加载之前排除以下动态名字路由的预加载
     excludeDynamicComponents: ['icon', 'sysMenu'],
-     // t_setting：在 icons 组件加载之前排除以下本地名字路由的预加载
+    // t_setting：在 icons 组件加载之前排除以下本地名字路由的预加载
     excludeLocalComponents: ['404'],
     plainComponent: []
   }),

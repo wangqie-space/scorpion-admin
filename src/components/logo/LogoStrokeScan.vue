@@ -5,8 +5,10 @@
     <p
       v-if="!hideText"
       :data-text="settingStore.title"
-      :style="hideImage ? {flex:'1', textAlign:'center', fontSize:'22px'} : {}"
-    >{{ settingStore.title }}</p>
+      :style="hideImage ? { flex: '1', textAlign: 'center', fontSize: '22px' } : {}"
+    >
+      {{ settingStore.title }}
+    </p>
   </div>
 </template>
 
@@ -86,7 +88,11 @@ const settingStore = useSettingStore()
 }
 
 @keyframes tech-scan {
-  0%   { mask-position: 100% 0; }
-  100% { mask-position: -150% 0; }
+  0% {
+    mask-position: 100% 0;
+  }
+  100% {
+    mask-position: -150% 0;
+  }
 }
 </style>

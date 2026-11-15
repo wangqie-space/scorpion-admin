@@ -40,7 +40,7 @@
         <span v-html="highlightMatch(item.value)"></span>
         <el-tag v-if="isTagSelected(item.value)" size="small" type="info">已添加</el-tag>
         <!-- 显示重复数量 -->
-        <el-tag v-if="item.count && item.count > 1" size="small" type="warning" style="margin-left: 4px;">
+        <el-tag v-if="item.count && item.count > 1" size="small" type="warning" style="margin-left: 4px">
           {{ item.count }}个
         </el-tag>
       </div>
@@ -176,7 +176,7 @@ const filteredSuggestions = computed(() => {
   // 如果启用多 ID 模式，按标题去重
   if (props.multipleIdMode) {
     const map = new Map()
-    suggestions.value.forEach(item => {
+    suggestions.value.forEach((item) => {
       const key = item.value
       if (map.has(key)) {
         const existing = map.get(key)
@@ -204,13 +204,11 @@ const filteredSuggestions = computed(() => {
 
     const result = Array.from(map.values())
     // 过滤已选择的
-    return result.filter(item => !selectedValues.includes(item.value))
+    return result.filter((item) => !selectedValues.includes(item.value))
   }
 
   // 原有逻辑：不过滤已选择的
-  return suggestions.value.filter(item =>
-    !isTagSelected(item.value)
-  )
+  return suggestions.value.filter((item) => !isTagSelected(item.value))
 })
 
 // ============================================================
@@ -252,14 +250,15 @@ const highlightMatch = (text) => {
   // 2. PinyinMatch（中文拼音）— 返回 [startIndex, endIndex]
   const pinyinResult = PinyinMatch.value?.match(text, query)
   if (pinyinResult && pinyinResult.length >= 2) {
-    const from = pinyinResult[0], to = pinyinResult[1] + 1
+    const from = pinyinResult[0],
+      to = pinyinResult[1] + 1
     return text.substring(0, from) + '<strong>' + text.substring(from, to) + '</strong>' + text.substring(to)
   }
 
   // 3. 复合词首字母匹配（使用 props.separators）
   const words = text.split(props.separators)
   if (words.length > 1) {
-    const initials = words.map(word => word[0]).join('')
+    const initials = words.map((word) => word[0]).join('')
     if (initials.toLowerCase().includes(lowerQuery)) {
       let html = ''
       let currentPos = 0
@@ -369,7 +368,7 @@ const fetchSuggestions = async (query) => {
     suggestions.value = data
     // 构建原始数据映射（用于多 ID 模式）
     rawDataMap.value.clear()
-    data.forEach(item => {
+    data.forEach((item) => {
       const key = item.value
       if (rawDataMap.value.has(key)) {
         const existing = rawDataMap.value.get(key)
@@ -392,7 +391,6 @@ const fetchSuggestions = async (query) => {
     showDropdown.value = suggestions.value.length > 0
     activeIndex.value = -1
     updateSuggestionsPosition()
-
   } catch (error) {
     console.error('获取建议失败:', error)
     suggestions.value = []
@@ -449,10 +447,10 @@ const handleBlur = (event) => {
       } else {
         // el-input-tag 可能在 blur 时自动加标签 — 只校验本次新增的标签
         if (!props.allowCustom) {
-          const newTags = modelValue.value.filter(t => !tagsBeforeBlur.includes(t))
+          const newTags = modelValue.value.filter((t) => !tagsBeforeBlur.includes(t))
           for (const tag of newTags) {
-            if (!suggestions.value.some(item => item.value === tag)) {
-              modelValue.value = modelValue.value.filter(t => t !== tag)
+            if (!suggestions.value.some((item) => item.value === tag)) {
+              modelValue.value = modelValue.value.filter((t) => t !== tag)
               msg.warning(props.customDisabledMessage)
             }
           }
@@ -501,7 +499,7 @@ const handleEnterMultipleIds = () => {
 
   const allIds = []
   const seenIds = new Set()
-  suggestions.value.forEach(item => {
+  suggestions.value.forEach((item) => {
     if (item.id !== undefined && item.id !== null && !seenIds.has(item.id)) {
       seenIds.add(item.id)
       allIds.push(item.id)
@@ -575,12 +573,12 @@ const handleKeydown = (event) => {
       if (showDropdown.value) {
         event.preventDefault()
         isKeyboardMode.value = true
-        hoverIndex.value = -1  // 排它（排除鼠标经过高亮）
+        hoverIndex.value = -1 // 排它（排除鼠标经过高亮）
         // 更新索引
         const newIndex = Math.min(activeIndex.value + 1, filteredSuggestions.value.length - 1)
         activeIndex.value = newIndex
         // 滚动到高亮项
-        nextTick(()=>{
+        nextTick(() => {
           scrollToHighlighted(newIndex)
         })
         // 滚动结束后退出键盘模式（比滚动延迟稍长）
@@ -595,13 +593,13 @@ const handleKeydown = (event) => {
       if (showDropdown.value) {
         event.preventDefault()
         isKeyboardMode.value = true
-        hoverIndex.value = -1  // 排它（排除鼠标经过高亮）
+        hoverIndex.value = -1 // 排它（排除鼠标经过高亮）
         event.preventDefault()
         // 更新索引
         const newIndex = Math.max(activeIndex.value - 1, 0)
         activeIndex.value = newIndex
         // 滚动到高亮项
-        nextTick(()=>{
+        nextTick(() => {
           scrollToHighlighted(newIndex)
         })
         // 滚动结束后退出键盘模式（比滚动延迟稍长）
@@ -657,7 +655,7 @@ const addTagFromSuggestion = (tagValue) => {
   // 添加标签
   modelValue.value = [...modelValue.value, trimmedValue]
 
-    // 多 ID 模式下，触发事件传递所有 ID
+  // 多 ID 模式下，触发事件传递所有 ID
   if (props.multipleIdMode) {
     const rawData = rawDataMap.value.get(trimmedValue)
     const ids = rawData?.ids || (item.id !== undefined && item.id !== null ? [item.id] : [])
@@ -679,10 +677,10 @@ const addCurrentInputAsTag = (inputValue) => {
   const trimmedValue = inputValue.trim()
   if (!trimmedValue) return
 
-   // 检查是否允许自定义输入
+  // 检查是否允许自定义输入
   if (!props.allowCustom) {
     // 检查输入的值是否在联想列表中
-    const existsInSuggestions = suggestions.value.some(item => item.value === trimmedValue)
+    const existsInSuggestions = suggestions.value.some((item) => item.value === trimmedValue)
     if (!existsInSuggestions) {
       msg.warning(props.customDisabledMessage)
       clearInput()
@@ -731,12 +729,12 @@ const clearInput = () => {
 
 // 处理标签移除
 const handleTagRemove = (tag, index) => {
-  console.log("处理标签移除事件", tag)
+  console.log('处理标签移除事件', tag)
   // modelValue.value = modelValue.value.filter((_, i) => i !== index)
-  modelValue.value = modelValue.value.filter(item => item !== tag)
+  modelValue.value = modelValue.value.filter((item) => item !== tag)
 
   // 通知父组件
-  if(props.multipleIdMode){
+  if (props.multipleIdMode) {
     emit('tag-removed', {
       tag: tag,
       remainingTags: modelValue.value
@@ -830,7 +828,7 @@ defineExpose({
     clearInput()
     showDropdown.value = false
     suggestions.value = []
-  },
+  }
   /* getTags: () => modelValue.value,
   setTags: (newTags) => {
     modelValue.value = [...newTags]

@@ -1,18 +1,18 @@
 <template>
-      <el-upload
-          class="avatar-uploader"
-          :class="uploaderClass"
-          :auto-upload="false"
-          name="cover"
-          :show-file-list="false"
-          :onChange="handleSelectAvatar"
-          >
-          <img v-if="imageUrl" :src="imageUrl" class="avatar" />
-          <el-icon v-else class="avatar-uploader-icon">
-              <Plus />
-          </el-icon>
-      </el-upload>
-      <span style="font-size:12px; color:#909399; margin-left:12px;">{{ sizeTip }}</span>
+  <el-upload
+    class="avatar-uploader"
+    :class="uploaderClass"
+    :auto-upload="false"
+    name="cover"
+    :show-file-list="false"
+    :onChange="handleSelectAvatar"
+  >
+    <img v-if="imageUrl" :src="imageUrl" class="avatar" />
+    <el-icon v-else class="avatar-uploader-icon">
+      <Plus />
+    </el-icon>
+  </el-upload>
+  <span style="font-size: 12px; color: #909399; margin-left: 12px">{{ sizeTip }}</span>
 </template>
 
 <script setup>
@@ -25,16 +25,16 @@ import msg from '@/components/msg'
 // ============================================================
 // 定义 props
 const props = defineProps({
-    // 父组件传递的回调函数，用于触发校验
-    onValidate: {
-        type: Function,
-        default: null
-    },
-    // 形状类型：'square' | 'rectangle'
-    shape: {
-      type: String,
-      default: 'square',
-    }
+  // 父组件传递的回调函数，用于触发校验
+  onValidate: {
+    type: Function,
+    default: null
+  },
+  // 形状类型：'square' | 'rectangle'
+  shape: {
+    type: String,
+    default: 'square'
+  }
 })
 
 const imageUrl = ref('')
@@ -50,9 +50,7 @@ const uploaderClass = computed(() => {
 
 // 计算建议尺寸文本
 const sizeTip = computed(() => {
-  return props.shape === 'rectangle'
-    ? '建议尺寸：16 / 9'
-    : '建议尺寸：1 / 1'
+  return props.shape === 'rectangle' ? '建议尺寸：16 / 9' : '建议尺寸：1 / 1'
 })
 
 // ============================================================
@@ -73,19 +71,18 @@ const validateFile = (rawFile) => {
 
 // 文件选择的回调
 const handleSelectAvatar = (file) => {
+  // 先进行校验
+  if (!validateFile(file.raw)) {
+    return // 校验失败，不继续执行
+  }
 
-    // 先进行校验
-    if (!validateFile(file.raw)) {
-      return // 校验失败，不继续执行
-    }
+  imageUrl.value = URL.createObjectURL(file.raw)
+  modelValue.value = file.raw
 
-    imageUrl.value = URL.createObjectURL(file.raw)
-    modelValue.value = file.raw
-
-    // 如果父组件传递了 onValidate 回调，则执行
-    if (props.onValidate && typeof props.onValidate === 'function') {
-        props.onValidate()
-    }
+  // 如果父组件传递了 onValidate 回调，则执行
+  if (props.onValidate && typeof props.onValidate === 'function') {
+    props.onValidate()
+  }
 }
 
 // 对外暴露 handleImage 方法，用与处理新增时清空图片，编辑时回显图片
@@ -100,14 +97,11 @@ const handleImage = (params) => {
 }
 
 defineExpose({
-    handleImage,
+  handleImage
 })
-
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>
 
 <style>
 .avatar-uploader .avatar {

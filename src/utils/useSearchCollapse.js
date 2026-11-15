@@ -13,24 +13,25 @@ import { useTabStore } from '@/store/tabs'
  * @returns {{ searchActiveNames: import('vue').Ref<string[]> }} 绑定到 el-collapse 的 v-model
  */
 export function useSearchCollapse() {
-    const settingStore = useSettingStore()
-    const tabStore = useTabStore()
-    const route = useRoute()
+  const settingStore = useSettingStore()
+  const tabStore = useTabStore()
+  const route = useRoute()
 
-    const saved = tabStore.collapseStates[route.path]
-    const searchActiveNames = ref(
-        saved !== undefined ? saved : (settingStore.collapseSearchEnabled ? [] : ['search'])
-    )
+  const saved = tabStore.collapseStates[route.path]
+  const searchActiveNames = ref(saved !== undefined ? saved : settingStore.collapseSearchEnabled ? [] : ['search'])
 
-    // 用户手动展开/折叠 → 记住当前标签页偏好
-    watch(searchActiveNames, (val) => {
-        tabStore.setCollapseState(route.path, val)
-    })
+  // 用户手动展开/折叠 → 记住当前标签页偏好
+  watch(searchActiveNames, (val) => {
+    tabStore.setCollapseState(route.path, val)
+  })
 
-    // 总开关变更 → 当前页即时归位
-    watch(() => settingStore.collapseSearchEnabled, (val) => {
-        searchActiveNames.value = val ? [] : ['search']
-    })
+  // 总开关变更 → 当前页即时归位
+  watch(
+    () => settingStore.collapseSearchEnabled,
+    (val) => {
+      searchActiveNames.value = val ? [] : ['search']
+    }
+  )
 
-    return { searchActiveNames }
+  return { searchActiveNames }
 }

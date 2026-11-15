@@ -1,20 +1,12 @@
 <template>
   <div class="image-reference">
     <div class="image-reference-header">
-      <el-button
-        size="small"
-        type="info"
-        v-if="showClear"
-        @click="handleClear"
-        plain
-      >
-        清空
-      </el-button>
+      <el-button size="small" type="info" v-if="showClear" @click="handleClear" plain> 清空 </el-button>
     </div>
 
     <el-form label-width="auto">
       <!-- ===== 搜索栏 ===== -->
-      <el-form-item >
+      <el-form-item>
         <SmartAutoComplete
           size="default"
           v-model="selectedArticle"
@@ -26,7 +18,7 @@
           :auto-search-on-enter="true"
           :allow-custom="false"
           custom-disabled-message="请输入已存在的文章标题"
-          :style="{ width: searchWidth, backgroundColor: userConfigStore.isDarkEnabled?'#000':'#fff' }"
+          :style="{ width: searchWidth, backgroundColor: userConfigStore.isDarkEnabled ? '#000' : '#fff' }"
           @dropdown-visible="handleDropdownVisible"
         />
       </el-form-item>
@@ -50,10 +42,7 @@
 
       <!-- ===== 图片列表 ===== -->
       <el-form-item v-else-if="filteredImageList.length > 0" label=" ">
-        <div
-          class="image-container"
-          :class="layout === 'horizontal' ? 'layout-horizontal' : 'layout-vertical'"
-        >
+        <div class="image-container" :class="layout === 'horizontal' ? 'layout-horizontal' : 'layout-vertical'">
           <div
             v-for="(img, index) in filteredImageList"
             :key="img.id || index"
@@ -65,11 +54,7 @@
             @click="!disabled && selectImage(index)"
             @dblclick="!disabled && handleInsert(img)"
           >
-            <el-image
-              :src="img.img || img.url"
-              :fit="'cover'"
-              loading="lazy"
-            >
+            <el-image :src="img.img || img.url" :fit="'cover'" loading="lazy">
               <template #error>
                 <div class="image-placeholder">
                   <el-icon><Picture /></el-icon>
@@ -80,7 +65,7 @@
 
             <div class="image-info">
               <span class="image-id">
-                {{ displayField === 'uuid' ? img.uuid : (img.targetId || img.id) }}
+                {{ displayField === 'uuid' ? img.uuid : img.targetId || img.id }}
               </span>
               <span class="image-type">{{ getTypeLabel(img.fileType) }}</span>
             </div>
@@ -90,25 +75,22 @@
             </div>
 
             <el-button
-                v-if="!disabled"
-                class="image-insert-btn"
-                size="small"
-                type="primary"
-                @click.stop="handleInsert(img)"
-                plain
-              >
-                <el-icon><Plus /></el-icon> 插入
-              </el-button>
+              v-if="!disabled"
+              class="image-insert-btn"
+              size="small"
+              type="primary"
+              @click.stop="handleInsert(img)"
+              plain
+            >
+              <el-icon><Plus /></el-icon> 插入
+            </el-button>
           </div>
         </div>
       </el-form-item>
 
       <!-- 空状态 -->
       <el-form-item v-else-if="selectedArticle.length > 0 && filteredImageList.length === 0" label=" ">
-        <el-empty
-          :description="emptyText"
-          :image-size="60"
-        />
+        <el-empty :description="emptyText" :image-size="60" />
       </el-form-item>
 
       <!-- 提示信息 -->
@@ -241,7 +223,7 @@ const filteredImageList = computed(() => {
   if (currentImageType.value === 'all') {
     return imageList.value
   }
-  return imageList.value.filter(img => img.fileType === currentImageType.value)
+  return imageList.value.filter((img) => img.fileType === currentImageType.value)
 })
 
 // ============================================================
@@ -259,7 +241,7 @@ const fetchArticleForImage = async (params) => {
 
     if (props.fetchArticlesApi) {
       const result = await props.fetchArticlesApi(query)
-      data = result.map(item => ({
+      data = result.map((item) => ({
         value: item.title || item.value,
         id: item.id
       }))
@@ -267,7 +249,7 @@ const fetchArticleForImage = async (params) => {
       const { getArticleContentBusinessDataApi } = await import('@/api/business')
       const res = await getArticleContentBusinessDataApi()
       if (res.code === 200) {
-        data = (res.data || []).map(item => ({
+        data = (res.data || []).map((item) => ({
           value: item.title,
           id: item.id
         }))
@@ -282,7 +264,7 @@ const fetchArticleForImage = async (params) => {
 
     const lowerQuery = query.toLowerCase()
     const PinyinMatch = await loadPinyinMatch()
-    return data.filter(item => {
+    return data.filter((item) => {
       const text = item.value
       const lowerText = text.toLowerCase()
 
@@ -295,7 +277,7 @@ const fetchArticleForImage = async (params) => {
       }
 
       if (words.length > 1) {
-        const initials = words.map(w => w[0]).join('')
+        const initials = words.map((w) => w[0]).join('')
         if (initials.includes(lowerQuery)) return true
       }
 
@@ -326,21 +308,25 @@ const handleDropdownVisible = (visible) => {
 /**
  * 监听文章选择：v-model 双向绑定，选中后加载对应文章图片
  */
-watch(selectedArticle, (newVal) => {
-  if (newVal.length > 0) {
-    const found = articleCache.value.find(item => item.value === newVal[0])
-    if (found) {
-      loadImages(found.id)
-      emit('select-article', { id: found.id, title: found.value })
+watch(
+  selectedArticle,
+  (newVal) => {
+    if (newVal.length > 0) {
+      const found = articleCache.value.find((item) => item.value === newVal[0])
+      if (found) {
+        loadImages(found.id)
+        emit('select-article', { id: found.id, title: found.value })
+      }
+    } else {
+      imageList.value = []
+      selectedIndex.value = -1
+      currentImageType.value = props.imageType
+      emit('remove-article')
+      emit('update:selected', false)
     }
-  } else {
-    imageList.value = []
-    selectedIndex.value = -1
-    currentImageType.value = props.imageType
-    emit('remove-article')
-    emit('update:selected', false)
-  }
-}, { deep: true })
+  },
+  { deep: true }
+)
 
 // ============================================================
 // 渲染（加载图片）
@@ -367,12 +353,8 @@ const loadImages = async (articleId) => {
         fileType: ''
       })
       if (res.code === 200) {
-        const allowedTypes = currentImageType.value === 'all'
-          ? ['cover', 'content']
-          : [currentImageType.value]
-        imageList.value = (res.data.items || []).filter(item =>
-          allowedTypes.includes(item.fileType) && item.img
-        )
+        const allowedTypes = currentImageType.value === 'all' ? ['cover', 'content'] : [currentImageType.value]
+        imageList.value = (res.data.items || []).filter((item) => allowedTypes.includes(item.fileType) && item.img)
       } else {
         imageList.value = []
       }
@@ -396,7 +378,7 @@ const loadByArticleId = async (id, title) => {
     if (title) {
       selectedArticle.value = [title]
     } else {
-      const found = articleCache.value.find(item => item.id === id)
+      const found = articleCache.value.find((item) => item.id === id)
       if (found) {
         selectedArticle.value = [found.value]
       } else {
@@ -410,16 +392,16 @@ const loadByArticleId = async (id, title) => {
 const getCurrentArticleId = () => {
   if (selectedArticle.value.length === 0) return null
   const title = selectedArticle.value[0]
-  const found = articleCache.value.find(item => item.value === title)
+  const found = articleCache.value.find((item) => item.value === title)
   return found ? found.id : null
 }
 
 const getTypeLabel = (type) => {
   const map = {
-    'cover': '封面',
-    'content': '内容图',
-    'carousel': '轮播图',
-    'avatar': '头像'
+    cover: '封面',
+    content: '内容图',
+    carousel: '轮播图',
+    avatar: '头像'
   }
   return map[type] || type || '未知'
 }
@@ -521,7 +503,6 @@ defineExpose({
   },
   getImageType: () => currentImageType.value
 })
-
 </script>
 
 <style scoped lang="scss">

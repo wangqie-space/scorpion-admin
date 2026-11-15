@@ -1,5 +1,5 @@
-import { h, defineComponent } from "vue"
-import { OnlineIcon, SingleIcon, IconFont } from "../index"
+import { h, defineComponent } from 'vue'
+import { OnlineIcon, SingleIcon, IconFont } from '../index'
 
 /**
  * 支持 `IconFont`、自定义 `svg` 以及 `iconify` 中所有的图标
@@ -8,20 +8,17 @@ import { OnlineIcon, SingleIcon, IconFont } from "../index"
  * @param attrs 可选 iconType 属性
  * @returns Component
  */
-export function useRenderIcon(icon, offline=true, attrs) {
+export function useRenderIcon(icon, offline = true, attrs) {
   // IconFont
   const ifReg = /^IF-/
   // typeof icon === "function" 属于 SVG
   if (ifReg.test(icon)) {
     // IconFont
     const name = icon.split(ifReg)[1]
-    const iconName = name.slice(
-      0,
-      name.indexOf(" ") == -1 ? name.length : name.indexOf(" ")
-    )
-    const iconType = name.slice(name.indexOf(" ") + 1, name.length)
+    const iconName = name.slice(0, name.indexOf(' ') == -1 ? name.length : name.indexOf(' '))
+    const iconType = name.slice(name.indexOf(' ') + 1, name.length)
     return defineComponent({
-      name: "IconFont",
+      name: 'IconFont',
       render() {
         return h(IconFont, {
           icon: iconName,
@@ -30,12 +27,12 @@ export function useRenderIcon(icon, offline=true, attrs) {
         })
       }
     })
-  } else if (typeof icon === "function" || typeof icon?.render === "function") {
+  } else if (typeof icon === 'function' || typeof icon?.render === 'function') {
     // svg
     return attrs ? h(icon, { ...attrs }) : icon
-  } else if (typeof icon === "object") {
+  } else if (typeof icon === 'object') {
     return defineComponent({
-      name: "OfflineIcon",
+      name: 'OfflineIcon',
       render() {
         return h(SingleIcon, {
           icon: icon,
@@ -46,10 +43,9 @@ export function useRenderIcon(icon, offline=true, attrs) {
   } else {
     // 通过是否存在 : 符号来判断是在线还是本地图标，存在即是在线图标，反之
     return defineComponent({
-      name: "Icon",
+      name: 'Icon',
       render() {
-        const IconifyIcon =
-          icon && offline ?  SingleIcon : OnlineIcon
+        const IconifyIcon = icon && offline ? SingleIcon : OnlineIcon
         return h(IconifyIcon, {
           icon: icon,
           ...attrs

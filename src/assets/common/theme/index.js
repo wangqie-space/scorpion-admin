@@ -13,26 +13,33 @@ function hexToRgb(hex) {
   return {
     r: parseInt(hex.substring(0, 2), 16),
     g: parseInt(hex.substring(2, 4), 16),
-    b: parseInt(hex.substring(4, 6), 16),
+    b: parseInt(hex.substring(4, 6), 16)
   }
 }
 
 /** RGB → #RRGGBB */
 function rgbToHex({ r, g, b }) {
-  const toHex = (n) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, '0')
+  const toHex = (n) =>
+    Math.round(Math.max(0, Math.min(255, n)))
+      .toString(16)
+      .padStart(2, '0')
   return '#' + toHex(r) + toHex(g) + toHex(b)
 }
 
 /** 线性混合 */
 function mix(c1, c2, ratio) {
-  const a = hexToRgb(c1), b = hexToRgb(c2)
+  const a = hexToRgb(c1),
+    b = hexToRgb(c2)
   return rgbToHex({ r: a.r + (b.r - a.r) * ratio, g: a.g + (b.g - a.g) * ratio, b: a.b + (b.b - a.b) * ratio })
 }
 
 /** WCAG 相对亮度 — 动态计算模式用 */
 function luminance(hex) {
   var rgb = hexToRgb(hex)
-  var f = function (c) { c = c / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4) }
+  var f = function (c) {
+    c = c / 255
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
+  }
   return 0.2126 * f(rgb.r) + 0.7152 * f(rgb.g) + 0.0722 * f(rgb.b)
 }
 
@@ -41,7 +48,11 @@ function luminance(hex) {
 // ============================================================
 function ensureEl(id) {
   let el = document.getElementById(id)
-  if (!el) { el = document.createElement('style'); el.id = id; document.head.appendChild(el) }
+  if (!el) {
+    el = document.createElement('style')
+    el.id = id
+    document.head.appendChild(el)
+  }
   return el
 }
 
@@ -60,7 +71,14 @@ export function applyTheme(themeName, _isDark) {
 
   const uiStore = useUiStore()
   const btnStyle = uiStore.uiMode || 'full'
-  const btnDepth = btnStyle === 'full' ? (uiStore.uiDepthFull != null ? uiStore.uiDepthFull : 0) : (uiStore.uiDepthPlain != null ? uiStore.uiDepthPlain : 35)
+  const btnDepth =
+    btnStyle === 'full'
+      ? uiStore.uiDepthFull != null
+        ? uiStore.uiDepthFull
+        : 0
+      : uiStore.uiDepthPlain != null
+        ? uiStore.uiDepthPlain
+        : 35
 
   const root = document.documentElement
   const types = ['primary', 'success', 'warning', 'danger', 'info']
@@ -82,7 +100,7 @@ export function applyTheme(themeName, _isDark) {
       textColor = luminance(c.bg) > 0.4 ? '#1a1a1a' : '#ffffff'
     } else {
       // text 为 { light, dark } 对象，兼容旧字符串格式
-      textColor = _isDark ? (c.text.dark || c.text) : (c.text.light || c.text)
+      textColor = _isDark ? c.text.dark || c.text : c.text.light || c.text
     }
     root.style.setProperty('--el-color-' + t + '-text', textColor)
 
@@ -105,7 +123,10 @@ export function applyTheme(themeName, _isDark) {
   // pageTheme 页面主题：比标签栏更深，形成页底层→标签层的视觉层次
   root.style.setProperty('--page-theme-bg', mix(primary, '#0a0a0f', _isDark ? 0.95 : 0.65))
   // 骨架屏闪烁色：深色用 dark-2（低调），浅色用 light-8（极淡）
-  root.style.setProperty('--skeleton-shimmer', _isDark ? 'var(--el-color-primary-dark-2)' : 'var(--el-color-primary-light-8)')
+  root.style.setProperty(
+    '--skeleton-shimmer',
+    _isDark ? 'var(--el-color-primary-dark-2)' : 'var(--el-color-primary-light-8)'
+  )
   root.style.setProperty('--sidebar-active-text', primary)
 
   // el-menu
@@ -162,78 +183,154 @@ function injectButtonCss(types) {
   for (var i = 0; i < types.length; i++) {
     var t = types[i]
     // full — 实心填充
-    css += '.ui-full .el-button--' + t + ':not(.is-disabled){' +
-      'color:var(--el-color-' + t + '-text)!important;' +
-      '--el-button-text-color:var(--el-color-' + t + '-text)!important;' +
-      '--el-button-bg-color:var(--el-color-' + t + '-solid-bg)!important;' +
-      '--el-button-border-color:var(--el-color-' + t + '-solid-bg)!important;' +
+    css +=
+      '.ui-full .el-button--' +
+      t +
+      ':not(.is-disabled){' +
+      'color:var(--el-color-' +
+      t +
+      '-text)!important;' +
+      '--el-button-text-color:var(--el-color-' +
+      t +
+      '-text)!important;' +
+      '--el-button-bg-color:var(--el-color-' +
+      t +
+      '-solid-bg)!important;' +
+      '--el-button-border-color:var(--el-color-' +
+      t +
+      '-solid-bg)!important;' +
       '}' +
-    // plain — 描边（hover bg/border 由 injectHoverCss 控制，避免覆盖 hoverLevel）
-    '.ui-plain .el-button--' + t + ':not(.is-disabled){' +
-      'color:var(--el-color-' + t + '-plain);' +
-      '--el-button-text-color:var(--el-color-' + t + '-plain);' +
-      '--el-button-bg-color:var(--el-color-' + t + '-plain-bg);' +
-      '--el-button-border-color:var(--el-color-' + t + '-plain);' +
-      '--el-button-hover-text-color:var(--el-color-' + t + '-text);' +
-      '--el-button-active-color:var(--el-color-' + t + '-plain);' +
+      // plain — 描边（hover bg/border 由 injectHoverCss 控制，避免覆盖 hoverLevel）
+      '.ui-plain .el-button--' +
+      t +
+      ':not(.is-disabled){' +
+      'color:var(--el-color-' +
+      t +
+      '-plain);' +
+      '--el-button-text-color:var(--el-color-' +
+      t +
+      '-plain);' +
+      '--el-button-bg-color:var(--el-color-' +
+      t +
+      '-plain-bg);' +
+      '--el-button-border-color:var(--el-color-' +
+      t +
+      '-plain);' +
+      '--el-button-hover-text-color:var(--el-color-' +
+      t +
+      '-text);' +
+      '--el-button-active-color:var(--el-color-' +
+      t +
+      '-plain);' +
       '}' +
-    // plain — hover 文字色直接写 color，CSS 变量可能被 EP 内部覆盖
-    '.ui-plain .el-button--' + t + ':not(.is-disabled):hover{' +
-      'color:var(--el-color-' + t + '-text)!important;' +
+      // plain — hover 文字色直接写 color，CSS 变量可能被 EP 内部覆盖
+      '.ui-plain .el-button--' +
+      t +
+      ':not(.is-disabled):hover{' +
+      'color:var(--el-color-' +
+      t +
+      '-text)!important;' +
       '}' +
-    // disabled — 全量直接覆写 property，不走 EP 变量机制
-    '.ui-full .el-button--' + t + '.is-disabled:not(.is-link){' +
+      // disabled — 全量直接覆写 property，不走 EP 变量机制
+      '.ui-full .el-button--' +
+      t +
+      '.is-disabled:not(.is-link){' +
       'color:var(--el-color-white)!important;' +
-      'background-color:var(--el-color-' + t + '-light-5)!important;' +
-      'border-color:var(--el-color-' + t + '-light-5)!important;' +
+      'background-color:var(--el-color-' +
+      t +
+      '-light-5)!important;' +
+      'border-color:var(--el-color-' +
+      t +
+      '-light-5)!important;' +
       '}' +
-    '.ui-plain .el-button--' + t + '.is-disabled:not(.is-link){' +
-      'color:var(--el-color-' + t + '-light-5)!important;' +
-      '--el-button-disabled-text-color:var(--el-color-' + t + '-light-5)!important;' +
+      '.ui-plain .el-button--' +
+      t +
+      '.is-disabled:not(.is-link){' +
+      'color:var(--el-color-' +
+      t +
+      '-light-5)!important;' +
+      '--el-button-disabled-text-color:var(--el-color-' +
+      t +
+      '-light-5)!important;' +
       '--el-button-disabled-bg-color:transparent!important;' +
       '}'
   }
   // link 按钮：full 模式下文字保持主色，不变黑白
   for (var j = 0; j < types.length; j++) {
     var tt = types[j]
-    css += '.ui-full .el-button--' + tt + '.is-link:not(.is-disabled){' +
-      'color:var(--el-color-' + tt + ')!important;' +
+    css +=
+      '.ui-full .el-button--' +
+      tt +
+      '.is-link:not(.is-disabled){' +
+      'color:var(--el-color-' +
+      tt +
+      ')!important;' +
       'background:transparent!important;' +
       'border-color:transparent!important;' +
-      '--el-button-text-color:var(--el-color-' + tt + ')!important;' +
+      '--el-button-text-color:var(--el-color-' +
+      tt +
+      ')!important;' +
       '}' +
-    // plain — 保持主色
-    '.ui-plain .el-button--' + tt + '.is-link:not(.is-disabled){' +
-      'color:var(--el-color-' + tt + ')!important;' +
+      // plain — 保持主色
+      '.ui-plain .el-button--' +
+      tt +
+      '.is-link:not(.is-disabled){' +
+      'color:var(--el-color-' +
+      tt +
+      ')!important;' +
       'background:transparent!important;' +
       'border-color:transparent!important;' +
-      '--el-button-text-color:var(--el-color-' + tt + ')!important;' +
+      '--el-button-text-color:var(--el-color-' +
+      tt +
+      ')!important;' +
       '}' +
-    // text 按钮：无底色，两种 uiMode 统一用主色（-plain 恒定偏黑，深色底下看不清）
-    // 不写 background，保住 EP 原生 hover 淡底
-    '.ui-full .el-button--' + tt + '.is-text:not(.is-disabled),' +
-      '.ui-plain .el-button--' + tt + '.is-text:not(.is-disabled){' +
-      'color:var(--el-color-' + tt + ')!important;' +
-      '--el-button-text-color:var(--el-color-' + tt + ')!important;' +
+      // text 按钮：无底色，两种 uiMode 统一用主色（-plain 恒定偏黑，深色底下看不清）
+      // 不写 background，保住 EP 原生 hover 淡底
+      '.ui-full .el-button--' +
+      tt +
+      '.is-text:not(.is-disabled),' +
+      '.ui-plain .el-button--' +
+      tt +
+      '.is-text:not(.is-disabled){' +
+      'color:var(--el-color-' +
+      tt +
+      ')!important;' +
+      '--el-button-text-color:var(--el-color-' +
+      tt +
+      ')!important;' +
       '}' +
-    // hover —— EP 只换底色不换字色，需显式钉住，否则被上面 plain 的 :hover 白字命中
-    '.ui-full .el-button--' + tt + '.is-text:not(.is-disabled):hover,' +
-      '.ui-plain .el-button--' + tt + '.is-text:not(.is-disabled):hover{' +
-      'color:var(--el-color-' + tt + ')!important;' +
+      // hover —— EP 只换底色不换字色，需显式钉住，否则被上面 plain 的 :hover 白字命中
+      '.ui-full .el-button--' +
+      tt +
+      '.is-text:not(.is-disabled):hover,' +
+      '.ui-plain .el-button--' +
+      tt +
+      '.is-text:not(.is-disabled):hover{' +
+      'color:var(--el-color-' +
+      tt +
+      ')!important;' +
       '}' +
-    // link disabled — 恢复原生灰色低调样式
-    '.el-button--' + tt + '.is-link.is-disabled{' +
+      // link disabled — 恢复原生灰色低调样式
+      '.el-button--' +
+      tt +
+      '.is-link.is-disabled{' +
       'color:var(--el-text-color-placeholder)!important;' +
       '}'
   }
   // 默认按钮（无 type，如 icon 按钮的 is-plain）跟随 uiMode
-  var defBtn = '.el-button.is-plain:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info)'
-  css += '.ui-full ' + defBtn + '{' +
+  var defBtn =
+    '.el-button.is-plain:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info)'
+  css +=
+    '.ui-full ' +
+    defBtn +
+    '{' +
     '--el-button-hover-bg-color:var(--el-color-primary)!important;' +
     '--el-button-hover-border-color:var(--el-color-primary)!important;' +
     '--el-button-hover-text-color:var(--el-color-primary-text)!important;' +
     '}' +
-    '.ui-plain ' + defBtn + '{' +
+    '.ui-plain ' +
+    defBtn +
+    '{' +
     '--el-button-hover-bg-color:var(--el-color-primary-plain-bg)!important;' +
     '--el-button-hover-border-color:var(--el-color-primary-plain)!important;' +
     '--el-button-hover-text-color:var(--el-color-primary-plain)!important;' +
@@ -250,13 +347,34 @@ function injectHoverCss(types, level) {
   var css = ''
   for (var i = 0; i < types.length; i++) {
     var t = types[i]
-    css += '.el-button--' + t + ':not(.is-plain){' +
-      '--el-button-hover-bg-color:var(--el-color-' + t + '-light-' + level + ');' +
-      '--el-button-hover-border-color:var(--el-color-' + t + '-light-' + level + ');' +
+    css +=
+      '.el-button--' +
+      t +
+      ':not(.is-plain){' +
+      '--el-button-hover-bg-color:var(--el-color-' +
+      t +
+      '-light-' +
+      level +
+      ');' +
+      '--el-button-hover-border-color:var(--el-color-' +
+      t +
+      '-light-' +
+      level +
+      ');' +
       '}' +
-      '.el-button--' + t + '.is-plain{' +
-      '--el-button-hover-bg-color:var(--el-color-' + t + '-light-' + level + ');' +
-      '--el-button-hover-border-color:var(--el-color-' + t + '-light-' + level + ');' +
+      '.el-button--' +
+      t +
+      '.is-plain{' +
+      '--el-button-hover-bg-color:var(--el-color-' +
+      t +
+      '-light-' +
+      level +
+      ');' +
+      '--el-button-hover-border-color:var(--el-color-' +
+      t +
+      '-light-' +
+      level +
+      ');' +
       '}'
   }
   _hoverCssEl.textContent = css
@@ -267,8 +385,9 @@ function injectHoverCss(types, level) {
 // ============================================================
 var _checkCssEl = null
 function injectCheckCss() {
-  var radioSel = '.el-radio-button.is-active .el-radio-button__inner,' +
-                 '.el-radio-button__original-radio:checked+.el-radio-button__inner'
+  var radioSel =
+    '.el-radio-button.is-active .el-radio-button__inner,' +
+    '.el-radio-button__original-radio:checked+.el-radio-button__inner'
   _checkCssEl = ensureEl('theme-check-fix')
   _checkCssEl.textContent =
     // checkbox
@@ -314,13 +433,17 @@ function injectCheckCss() {
     'color:var(--el-color-primary)!important;' +
     '}' +
     // radio-button
-    '.ui-full ' + radioSel + '{' +
+    '.ui-full ' +
+    radioSel +
+    '{' +
     'color:var(--el-color-primary-text)!important;' +
     'background-color:var(--el-color-primary-solid-bg)!important;' +
     'border-color:var(--el-color-primary-solid-bg)!important;' +
     'box-shadow:-1px 0 0 0 var(--el-color-primary-solid-bg)!important;' +
     '}' +
-    '.ui-plain ' + radioSel + '{' +
+    '.ui-plain ' +
+    radioSel +
+    '{' +
     'color:var(--el-color-primary-plain)!important;' +
     'background-color:var(--el-color-primary-plain-bg)!important;' +
     'border-color:var(--el-color-primary-plain)!important;' +
@@ -363,15 +486,27 @@ function injectDropdownCss() {
   _dropdownCssEl = ensureEl('theme-dropdown-fix')
   var item = '.el-dropdown-menu__item:not(.is-disabled)'
   _dropdownCssEl.textContent =
-    '.ui-full ' + item + ':focus,' +
-    '.ui-full ' + item + ':hover,' +
-    '.ui-full ' + item + '.is-active{' +
+    '.ui-full ' +
+    item +
+    ':focus,' +
+    '.ui-full ' +
+    item +
+    ':hover,' +
+    '.ui-full ' +
+    item +
+    '.is-active{' +
     'color:var(--el-color-primary-text)!important;' +
     'background-color:var(--el-color-primary-solid-bg)!important;' +
     '}' +
-    '.ui-plain ' + item + ':focus,' +
-    '.ui-plain ' + item + ':hover,' +
-    '.ui-plain ' + item + '.is-active{' +
+    '.ui-plain ' +
+    item +
+    ':focus,' +
+    '.ui-plain ' +
+    item +
+    ':hover,' +
+    '.ui-plain ' +
+    item +
+    '.is-active{' +
     'color:var(--el-color-primary-plain)!important;' +
     'background-color:var(--el-color-primary-plain-bg)!important;' +
     '}'
@@ -384,16 +519,19 @@ var _inputCssEl = null
 function injectInputCss() {
   _inputCssEl = ensureEl('theme-input-fix')
   // 覆盖 el-input / el-select 内嵌 input 的 focus 状态
-  var focusSel = '.el-input.is-focus .el-input__wrapper,' +
-                 '.el-input .el-input__wrapper.is-focus,' +
-                 '.el-select .el-input.is-focus .el-input__wrapper'
+  var focusSel =
+    '.el-input.is-focus .el-input__wrapper,' +
+    '.el-input .el-input__wrapper.is-focus,' +
+    '.el-select .el-input.is-focus .el-input__wrapper'
   _inputCssEl.textContent =
     // full — 实心主色边框
     '.ui-full .el-input .el-input__wrapper:hover,' +
     '.ui-full .el-select .el-input .el-input__wrapper:hover{' +
     'box-shadow:0 0 0 1px var(--el-color-primary-solid-bg) inset!important;' +
     '}' +
-    '.ui-full ' + focusSel + '{' +
+    '.ui-full ' +
+    focusSel +
+    '{' +
     'box-shadow:0 0 0 1px var(--el-color-primary) inset!important;' +
     '}' +
     // plain — 描边主色边框
@@ -401,7 +539,9 @@ function injectInputCss() {
     '.ui-plain .el-select .el-input .el-input__wrapper:hover{' +
     'box-shadow:0 0 0 1px var(--el-color-primary-plain) inset!important;' +
     '}' +
-    '.ui-plain ' + focusSel + '{' +
+    '.ui-plain ' +
+    focusSel +
+    '{' +
     'box-shadow:0 0 0 1px var(--el-color-primary-plain) inset!important;' +
     '}' +
     // el-tree 内 input 不受全局规则影响（由 tree-line-* 接管）
@@ -459,26 +599,48 @@ function injectMessageCss() {
     { cls: 'primary', v: 'primary' },
     { cls: 'success', v: 'success' },
     { cls: 'warning', v: 'warning' },
-    { cls: 'error',   v: 'danger' },
-    { cls: 'info',    v: 'info' },
+    { cls: 'error', v: 'danger' },
+    { cls: 'info', v: 'info' }
   ]
   var css = ''
   for (var i = 0; i < types.length; i++) {
     var t = types[i]
-    css += '.ui-full .msg-' + t.cls + '{' +
-      '--el-message-bg-color:var(--el-color-' + t.v + '-solid-bg);' +
-      '--el-message-text-color:var(--el-color-' + t.v + '-text);' +
-      '--el-message-border-color:var(--el-color-' + t.v + '-solid-bg);' +
-      '--el-message-close-icon-color:var(--el-color-' + t.v + '-text);' +
+    css +=
+      '.ui-full .msg-' +
+      t.cls +
+      '{' +
+      '--el-message-bg-color:var(--el-color-' +
+      t.v +
+      '-solid-bg);' +
+      '--el-message-text-color:var(--el-color-' +
+      t.v +
+      '-text);' +
+      '--el-message-border-color:var(--el-color-' +
+      t.v +
+      '-solid-bg);' +
+      '--el-message-close-icon-color:var(--el-color-' +
+      t.v +
+      '-text);' +
       '}' +
-      '.ui-plain .msg-' + t.cls + '{' +
-      '--el-message-bg-color:var(--el-color-' + t.v + '-plain-bg);' +
-      '--el-message-text-color:var(--el-color-' + t.v + '-plain);' +
-      '--el-message-border-color:var(--el-color-' + t.v + '-plain);' +
-      '--el-message-close-icon-color:var(--el-color-' + t.v + '-plain);' +
+      '.ui-plain .msg-' +
+      t.cls +
+      '{' +
+      '--el-message-bg-color:var(--el-color-' +
+      t.v +
+      '-plain-bg);' +
+      '--el-message-text-color:var(--el-color-' +
+      t.v +
+      '-plain);' +
+      '--el-message-border-color:var(--el-color-' +
+      t.v +
+      '-plain);' +
+      '--el-message-close-icon-color:var(--el-color-' +
+      t.v +
+      '-plain);' +
       '}'
   }
-  css += '.msg-dark{' +
+  css +=
+    '.msg-dark{' +
     '--el-message-bg-color:#303133;--el-message-text-color:#eee;' +
     '--el-message-border-color:#606266;' +
     '}' +
@@ -512,38 +674,82 @@ function injectModalCss(types, hoverLevel) {
     var msgBox = '.el-message-box__btns .el-button--' + t
     var pop = '.el-popconfirm__action .el-button--' + t
     // full — hover 跟随 hoverLevel
-    css += '.ui-full ' + msgBox + ',' + '.ui-full ' + pop + '{' +
-      'color:var(--el-color-' + t + '-text)!important;' +
-      '--el-button-bg-color:var(--el-color-' + t + '-solid-bg)!important;' +
-      '--el-button-border-color:var(--el-color-' + t + '-solid-bg)!important;' +
+    css +=
+      '.ui-full ' +
+      msgBox +
+      ',' +
+      '.ui-full ' +
+      pop +
+      '{' +
+      'color:var(--el-color-' +
+      t +
+      '-text)!important;' +
+      '--el-button-bg-color:var(--el-color-' +
+      t +
+      '-solid-bg)!important;' +
+      '--el-button-border-color:var(--el-color-' +
+      t +
+      '-solid-bg)!important;' +
       '--el-button-hover-text-color:var(--el-color-white)!important;' +
-      '--el-button-hover-bg-color:var(--el-color-' + t + '-light-' + hoverLevel + ')!important;' +
-      '--el-button-hover-border-color:var(--el-color-' + t + '-light-' + hoverLevel + ')!important;' +
+      '--el-button-hover-bg-color:var(--el-color-' +
+      t +
+      '-light-' +
+      hoverLevel +
+      ')!important;' +
+      '--el-button-hover-border-color:var(--el-color-' +
+      t +
+      '-light-' +
+      hoverLevel +
+      ')!important;' +
       '}' +
-    // plain — hover 跟随 hoverLevel
-    '.ui-plain ' + msgBox + ',' + '.ui-plain ' + pop + '{' +
-      'color:var(--el-color-' + t + '-plain)!important;' +
-      '--el-button-text-color:var(--el-color-' + t + '-plain)!important;' +
-      '--el-button-bg-color:var(--el-color-' + t + '-plain-bg)!important;' +
-      '--el-button-border-color:var(--el-color-' + t + '-plain)!important;' +
+      // plain — hover 跟随 hoverLevel
+      '.ui-plain ' +
+      msgBox +
+      ',' +
+      '.ui-plain ' +
+      pop +
+      '{' +
+      'color:var(--el-color-' +
+      t +
+      '-plain)!important;' +
+      '--el-button-text-color:var(--el-color-' +
+      t +
+      '-plain)!important;' +
+      '--el-button-bg-color:var(--el-color-' +
+      t +
+      '-plain-bg)!important;' +
+      '--el-button-border-color:var(--el-color-' +
+      t +
+      '-plain)!important;' +
       '--el-button-hover-text-color:var(--el-color-white)!important;' +
-      '--el-button-hover-bg-color:var(--el-color-' + t + '-light-' + hoverLevel + ')!important;' +
+      '--el-button-hover-bg-color:var(--el-color-' +
+      t +
+      '-light-' +
+      hoverLevel +
+      ')!important;' +
       '}'
   }
   // 取消按钮（默认 el-button）hover 保持中性，不跟随主题色
-  var cancel = '.el-message-box__btns .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info),' +
-               '.el-popconfirm__action .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info)'
-  css += cancel + '{' +
+  var cancel =
+    '.el-message-box__btns .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info),' +
+    '.el-popconfirm__action .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info)'
+  css +=
+    cancel +
+    '{' +
     '--el-button-hover-text-color:var(--el-text-color-primary)!important;' +
     '--el-button-hover-bg-color:var(--el-fill-color-light)!important;' +
     '--el-button-hover-border-color:var(--el-border-color)!important;' +
     '--el-button-active-border-color:var(--el-border-color)!important;' +
     '--el-button-active-bg-color:var(--el-fill-color-light)!important;' +
     '}' +
-    cancel + ':focus,' + cancel + ':focus-visible{' +
+    cancel +
+    ':focus,' +
+    cancel +
+    ':focus-visible{' +
     'outline:none!important;box-shadow:none!important;' +
     '}' +
-    cancel + ':active{' +
+    cancel +
+    ':active{' +
     'border-color:var(--el-border-color)!important;' +
     '}'
   _modalCssEl.textContent = css
@@ -649,10 +855,7 @@ function injectBadgeCss() {
 var _loadingCssEl = null
 function injectLoadingCss() {
   _loadingCssEl = ensureEl('theme-loading-fix')
-  _loadingCssEl.textContent =
-    'html:where(.dark) .el-loading-mask{' +
-    'background-color:rgba(45,45,45,.8);' +
-    '}'
+  _loadingCssEl.textContent = 'html:where(.dark) .el-loading-mask{' + 'background-color:rgba(45,45,45,.8);' + '}'
 }
 
 // ============================================================
@@ -664,15 +867,32 @@ function injectTagCss(types) {
   var css = ''
   for (var i = 0; i < types.length; i++) {
     var t = types[i]
-    css += '.ui-full .el-tag--' + t + '{' +
-      'color:var(--el-color-' + t + '-text)!important;' +
-      'background-color:var(--el-color-' + t + '-solid-bg)!important;' +
-      'border-color:var(--el-color-' + t + '-solid-bg)!important;' +
+    css +=
+      '.ui-full .el-tag--' +
+      t +
+      '{' +
+      'color:var(--el-color-' +
+      t +
+      '-text)!important;' +
+      'background-color:var(--el-color-' +
+      t +
+      '-solid-bg)!important;' +
+      'border-color:var(--el-color-' +
+      t +
+      '-solid-bg)!important;' +
       '}' +
-      '.ui-plain .el-tag--' + t + '{' +
-      'color:var(--el-color-' + t + '-plain)!important;' +
-      'background-color:var(--el-color-' + t + '-plain-bg)!important;' +
-      'border-color:var(--el-color-' + t + '-plain)!important;' +
+      '.ui-plain .el-tag--' +
+      t +
+      '{' +
+      'color:var(--el-color-' +
+      t +
+      '-plain)!important;' +
+      'background-color:var(--el-color-' +
+      t +
+      '-plain-bg)!important;' +
+      'border-color:var(--el-color-' +
+      t +
+      '-plain)!important;' +
       '}'
   }
   _tagCssEl.textContent = css

@@ -1,4 +1,4 @@
-import { useIconStore } from "@/store/icon"
+import { useIconStore } from '@/store/icon'
 /**
  * 通用分析函数
  */
@@ -46,7 +46,6 @@ export async function analyzeComponent(importPath) {
     })
 
     return hasValidIcon
-
   } catch (error) {
     console.warn(`无法分析组件 ${importPath}:`, error.message)
     return false
@@ -86,7 +85,7 @@ function collectElementPlusIcons(content, elementIcons, importPath) {
   ]
 
   // 应用所有正则模式
-  iconPatterns.forEach(pattern => {
+  iconPatterns.forEach((pattern) => {
     let match
     while ((match = pattern.exec(cleanContent)) !== null) {
       // 处理多个捕获组的情况（如三元表达式）
@@ -104,7 +103,7 @@ function collectElementPlusIcons(content, elementIcons, importPath) {
 
   // 添加到当前文件的图标数组
   if (foundIcons.length > 0) {
-    foundIcons.forEach(icon => {
+    foundIcons.forEach((icon) => {
       elementIcons.push({
         icon,
         files: [importPath]
@@ -125,11 +124,10 @@ function isValidElementIconName(name) {
   const elementIconWhitelist = elIcons
 
   // 基本格式验证
-  const isValidFormat = (
+  const isValidFormat =
     /^[A-Z][A-Za-z0-9]*$/.test(name) && // 首字母大写，只包含字母数字
     name.length >= 3 && // 长度至少 3 个字符
     name.length <= 20 // 长度不超过 20 个字符
-  )
 
   // 必须在白名单中
   const isInWhitelist = elementIconWhitelist.includes(name)
@@ -138,7 +136,7 @@ function isValidElementIconName(name) {
 
   if (!isValid) {
     if (isValidFormat) {
-      console.log(`图标不在白名单中: ${name }`)
+      console.log(`图标不在白名单中: ${name}`)
     } else {
       console.log(`图标格式无效: ${name}`)
     }
@@ -282,7 +280,7 @@ function saveAllIconsToStore(svgIcons, alibabaIcons, elementIcons, importPath) {
     const uniqueSvgIcons = []
     const seen = new Set()
 
-    svgIcons.forEach(icon => {
+    svgIcons.forEach((icon) => {
       const key = `${icon.name}-${icon.color}`
       if (!seen.has(key)) {
         seen.add(key)
@@ -295,7 +293,7 @@ function saveAllIconsToStore(svgIcons, alibabaIcons, elementIcons, importPath) {
     const finalSvgIcons = []
     const finalSeen = new Set()
 
-    allSvgIcons.forEach(icon => {
+    allSvgIcons.forEach((icon) => {
       const key = `${icon.name}-${icon.color}`
       if (!finalSeen.has(key)) {
         finalSeen.add(key)
@@ -312,7 +310,7 @@ function saveAllIconsToStore(svgIcons, alibabaIcons, elementIcons, importPath) {
     const uniqueAlibabaIcons = []
     const seen = new Set()
 
-    alibabaIcons.forEach(icon => {
+    alibabaIcons.forEach((icon) => {
       const key = `${icon.type}-${icon.icon}-${icon.color}`
       if (!seen.has(key)) {
         seen.add(key)
@@ -325,7 +323,7 @@ function saveAllIconsToStore(svgIcons, alibabaIcons, elementIcons, importPath) {
     const finalAlibabaIcons = []
     const finalSeen = new Set()
 
-    allAlibabaIcons.forEach(icon => {
+    allAlibabaIcons.forEach((icon) => {
       const key = `${icon.type}-${icon.icon}-${icon.color}`
       if (!finalSeen.has(key)) {
         finalSeen.add(key)
@@ -345,12 +343,12 @@ function saveAllIconsToStore(svgIcons, alibabaIcons, elementIcons, importPath) {
     const iconMap = new Map()
 
     // 先添加现有数据到 Map
-    iconStore.elementIcons.forEach(item => {
+    iconStore.elementIcons.forEach((item) => {
       iconMap.set(item.icon, [...item.files])
     })
 
     // 合并新数据
-    elementIcons.forEach(item => {
+    elementIcons.forEach((item) => {
       if (iconMap.has(item.icon)) {
         // 合并文件数组（去重）
         const existingFiles = iconMap.get(item.icon)

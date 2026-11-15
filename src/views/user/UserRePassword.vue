@@ -7,14 +7,7 @@
         </div>
       </template>
 
-      <el-form
-        ref="formRef"
-        :model="formModel"
-        :rules="rules"
-        label-width="120px"
-        class="password-form"
-        size="small"
-      >
+      <el-form ref="formRef" :model="formModel" :rules="rules" label-width="120px" class="password-form" size="small">
         <el-form-item label="原密码" prop="oldPassword">
           <el-input
             v-model="formModel.oldPassword"
@@ -52,7 +45,7 @@
               :percentage="passwordStrength.percentage"
               :status="passwordStrength.status"
               :show-text="false"
-              style="width: 200px;"
+              style="width: 200px"
             />
             <el-text :type="passwordStrength.color" size="small">
               {{ passwordStrength.text }}
@@ -61,18 +54,8 @@
         </el-form-item>
 
         <el-form-item>
-          <el-button
-            type="primary"
-            @click="handleSubmit"
-            :loading="loading"
-            size="small"
-            plain
-          >
-            确认修改
-          </el-button>
-          <el-button type="info" @click="handleReset" size="small" plain>
-            重置
-          </el-button>
+          <el-button type="primary" @click="handleSubmit" :loading="loading" size="small" plain> 确认修改 </el-button>
+          <el-button type="info" @click="handleReset" size="small" plain> 重置 </el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -162,9 +145,7 @@ const validateConfirmPassword = (rule, value, callback) => {
 }
 
 const rules = reactive({
-  oldPassword: [
-    { required: true, message: '请输入原密码', trigger: 'blur' }
-  ],
+  oldPassword: [{ required: true, message: '请输入原密码', trigger: 'blur' }],
   newPassword: [
     { required: true, message: '请输入新密码', trigger: 'blur' },
     { pattern: PASSWORD_REGEX, message: PASSWORD_MESSAGE, trigger: 'blur' },
@@ -188,15 +169,11 @@ const handleSubmit = async () => {
     await formRef.value.validate()
 
     // 确认对话框
-    await ElMessageBox.confirm(
-      '确定要修改密码吗？修改后需要重新登录。',
-      '修改密码确认',
-      {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }
-    )
+    await ElMessageBox.confirm('确定要修改密码吗？修改后需要重新登录。', '修改密码确认', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
 
     loading.value = true
 
@@ -224,7 +201,6 @@ const handleSubmit = async () => {
     clearRoute(userStore.userMenu)
     userStore.clearUserStore()
     router.replace('/login')
-
   } catch (error) {
     if (error === 'cancel') {
       // 用户取消操作

@@ -20,12 +20,12 @@ export function useNoticeList({ fetchApi, label, isScrollMode, pageSize }) {
   const list = ref([])
   const total = ref(0)
   const pageNum = ref(1)
-  const loading = ref(false)      // 首次 / 重置加载
-  const loadingMore = ref(false)  // 触底加载更多
+  const loading = ref(false) // 首次 / 重置加载
+  const loadingMore = ref(false) // 触底加载更多
   const hasMore = computed(() => list.value.length < total.value)
-  const containerRef = ref(null)  // 滚动容器（同时作为 IntersectionObserver 的 root）
-  const sentinelRef = ref(null)   // 触底哨兵
-  const scrollable = ref(false)   // 列表是否超出容器（供模板判断要不要显示滚动提示）
+  const containerRef = ref(null) // 滚动容器（同时作为 IntersectionObserver 的 root）
+  const sentinelRef = ref(null) // 触底哨兵
+  const scrollable = ref(false) // 列表是否超出容器（供模板判断要不要显示滚动提示）
 
   // ============================================================
   // 渲染
@@ -77,15 +77,22 @@ export function useNoticeList({ fetchApi, label, isScrollMode, pageSize }) {
 
   // 哨兵进入滚动容器视口即加载下一页；哨兵为 v-if 渲染，出现 / 消失时重建观察器
   let observer = null
-  watch([sentinelRef, containerRef], ([sentinel, root]) => {
-    observer?.disconnect()
-    observer = null
-    if (!sentinel || !root) return
-    observer = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) loadMore()
-    }, { root })
-    observer.observe(sentinel)
-  }, { flush: 'post' })
+  watch(
+    [sentinelRef, containerRef],
+    ([sentinel, root]) => {
+      observer?.disconnect()
+      observer = null
+      if (!sentinel || !root) return
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) loadMore()
+        },
+        { root }
+      )
+      observer.observe(sentinel)
+    },
+    { flush: 'post' }
+  )
 
   onUnmounted(() => observer?.disconnect())
 

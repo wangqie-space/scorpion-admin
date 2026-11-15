@@ -4,7 +4,8 @@
     <!-- ===== 展开/折叠工具栏 ===== -->
     <div class="cct-toolbar">
       <el-button text size="small" @click="handleToggleExpand">
-        <el-icon><component :is="isAllExpanded ? 'Fold' : 'Expand'" /></el-icon> {{ isAllExpanded ? '全部折叠' : '全部展开' }}
+        <el-icon><component :is="isAllExpanded ? 'Fold' : 'Expand'" /></el-icon>
+        {{ isAllExpanded ? '全部折叠' : '全部展开' }}
       </el-button>
     </div>
 
@@ -53,7 +54,7 @@ import ConfigControl from './ConfigControl.vue'
 const { groups } = useConfigItems()
 
 // 默认全部折叠
-const allKeys = groups.map(g => g.key)
+const allKeys = groups.map((g) => g.key)
 const activeNames = ref([])
 
 // ============================================================
@@ -146,7 +147,7 @@ const handleToggleExpand = () => {
   padding: 12px 20px;
   border-bottom: 1px solid var(--el-border-color-lighter);
   gap: 16px;
-  transition: background .1s;
+  transition: background 0.1s;
 
   &:last-child {
     border-bottom: none;

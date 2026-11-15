@@ -12,32 +12,39 @@ import '@/plugins/echarts' // 注册所用图表类型与组件（随图表所�
 // ============================================================
 const props = defineProps({
   xData: { type: Array, default: () => [] },
-  y1: { type: Array, default: () => [] },
+  y1: { type: Array, default: () => [] }
 })
 
 const chartRef = ref(null)
 let chartInstance = null
 let themeObserver = null
 
-const cssVar = (name) => getComputedStyle(document.documentElement)
-  .getPropertyValue(name).trim()
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
 const buildOption = () => ({
   color: [cssVar('--el-color-primary')],
-  tooltip: { trigger: 'axis', borderWidth: 0, borderRadius: 8, padding: [12], backgroundColor: cssVar('--el-bg-color-overlay') },
+  tooltip: {
+    trigger: 'axis',
+    borderWidth: 0,
+    borderRadius: 8,
+    padding: [12],
+    backgroundColor: cssVar('--el-bg-color-overlay')
+  },
   grid: { left: 0, right: 10, bottom: 10, top: 10, containLabel: true },
   xAxis: {
-    data: props.xData, type: 'category',
+    data: props.xData,
+    type: 'category',
     axisLabel: { color: cssVar('--el-text-color-secondary') },
     axisLine: { lineStyle: { color: cssVar('--el-border-color-lighter') } },
-    axisTick: { show: false },
+    axisTick: { show: false }
   },
   yAxis: {
-    type: 'value', minInterval: 1,
+    type: 'value',
+    minInterval: 1,
     axisLabel: { color: cssVar('--el-text-color-secondary') },
-    splitLine: { lineStyle: { type: 'dashed', color: cssVar('--el-border-color-lighter') } },
+    splitLine: { lineStyle: { type: 'dashed', color: cssVar('--el-border-color-lighter') } }
   },
-  series: [{ type: 'bar', name: '发布量', data: props.y1, barWidth: '40%' }],
+  series: [{ type: 'bar', name: '发布量', data: props.y1, barWidth: '40%' }]
 })
 
 // ============================================================
@@ -70,5 +77,8 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
-.chart-box { width: 100%; height: 320px; }
+.chart-box {
+  width: 100%;
+  height: 320px;
+}
 </style>

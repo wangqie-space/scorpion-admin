@@ -21,7 +21,7 @@ export const useUiStore = defineStore({
     /** 文字色模式：'preset'（配置文件）| 'dynamic'（自动计算亮度） */
     textColorMode: 'preset',
     /** 退出时暂存主题名，供登录页读取（避开 userConfig 被清空后丢失） */
-    lastTheme: 'default',
+    lastTheme: 'default'
   }),
 
   // ============================================================
@@ -48,7 +48,7 @@ export const useUiStore = defineStore({
     },
     setLastTheme(theme) {
       this.lastTheme = theme
-    },
+    }
   },
 
   // ============================================================
@@ -56,6 +56,6 @@ export const useUiStore = defineStore({
   // ============================================================
   persist: {
     key: 'ui-store',
-    paths: ['uiMode', 'uiDepthFull', 'uiDepthPlain', 'hoverFull', 'hoverPlain', 'textColorMode', 'lastTheme'],
-  },
+    paths: ['uiMode', 'uiDepthFull', 'uiDepthPlain', 'hoverFull', 'hoverPlain', 'textColorMode', 'lastTheme']
+  }
 })

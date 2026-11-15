@@ -1,5 +1,5 @@
-import { useUserStore } from "@/store/user"
-import { useConfigStore } from "@/store/config"
+import { useUserStore } from '@/store/user'
+import { useConfigStore } from '@/store/config'
 
 /**
  * 判断当前用户是否拥有指定权限
@@ -7,8 +7,8 @@ import { useConfigStore } from "@/store/config"
  * 注意：内部依赖 Pinia store，只能在组件 setup / 指令钩子等运行时调用
  */
 export const hasPerm = (permissions) => {
-    const store = useUserStore()
-    return store.userPerm.includes(permissions)
+  const store = useUserStore()
+  return store.userPerm.includes(permissions)
 }
 
 /**
@@ -18,7 +18,7 @@ export const hasPerm = (permissions) => {
  * @param {string[]} perms — 列内全部 v-perm 按钮的权限 key
  */
 export const showPermColumn = (perms) => {
-    if (useConfigStore().buttonPermissionMode !== 'hide') return true
-    const store = useUserStore()
-    return perms.some((p) => store.userPerm.includes(p))
+  if (useConfigStore().buttonPermissionMode !== 'hide') return true
+  const store = useUserStore()
+  return perms.some((p) => store.userPerm.includes(p))
 }

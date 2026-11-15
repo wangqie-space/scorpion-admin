@@ -106,7 +106,11 @@
   .token .operator {
     background-color: transparent !important;
   }
-  .token.operator, .token.entity, .token.url, .language-css .token.string, .style .token.string {
+  .token.operator,
+  .token.entity,
+  .token.url,
+  .language-css .token.string,
+  .style .token.string {
     background-color: transparent !important;
   }
 }
@@ -121,12 +125,13 @@
   tr:nth-child(2n) {
     background-color: var(--el-fill-color-light) !important;
   }
-  th, td {
+  th,
+  td {
     border-color: var(--el-border-color-lighter);
   }
   code:not(pre code) {
-      background-color: (var(--el-fill-color-light)) !important;
-      color: rgb(var(--el-border-color-lighte)) !important;
+    background-color: (var(--el-fill-color-light)) !important;
+    color: rgb(var(--el-border-color-lighte)) !important;
   }
 }
 
@@ -135,7 +140,7 @@
   display: none;
 }
 .v-md-copy-code-btn.copied::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 50%;
   top: 45%;

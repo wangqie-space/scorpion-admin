@@ -11,7 +11,7 @@ let readyPromise = Promise.resolve()
  * @returns {Promise<void>}
  */
 export function whenBatchIconsReady() {
-    return readyPromise
+  return readyPromise
 }
 
 /**
@@ -20,13 +20,13 @@ export function whenBatchIconsReady() {
  * @returns {Promise<void>}
  */
 export function addBatchIconList(icons) {
-    // t_store_icon：iconifyBachOffline.js(所有批量图标)
-    // 存入 store（与图标数据加载无关，保持同步，供 IconCollect 使用）
-    const iconStore = useIconStore()
-    iconStore.setBatchIcons([...icons])
+  // t_store_icon：iconifyBachOffline.js(所有批量图标)
+  // 存入 store（与图标数据加载无关，保持同步，供 IconCollect 使用）
+  const iconStore = useIconStore()
+  iconStore.setBatchIcons([...icons])
 
-    readyPromise = registerIcons(icons)
-    return readyPromise
+  readyPromise = registerIcons(icons)
+  return readyPromise
 }
 
 /**
@@ -35,14 +35,14 @@ export function addBatchIconList(icons) {
  * @returns {Promise<void>}
  */
 async function registerIcons(icons) {
-    const groups = {}
-    for (const fullName of icons) {
-        const [prefix, name] = fullName.split(':')
-        const iconData = await getIconData(prefix, name)
-        if (!iconData) continue
-        if (!groups[prefix]) groups[prefix] = { prefix, icons: {} }
-        groups[prefix].icons[name] = iconData
-    }
+  const groups = {}
+  for (const fullName of icons) {
+    const [prefix, name] = fullName.split(':')
+    const iconData = await getIconData(prefix, name)
+    if (!iconData) continue
+    if (!groups[prefix]) groups[prefix] = { prefix, icons: {} }
+    groups[prefix].icons[name] = iconData
+  }
 
-    Object.values(groups).forEach((group) => addCollection(group))
+  Object.values(groups).forEach((group) => addCollection(group))
 }

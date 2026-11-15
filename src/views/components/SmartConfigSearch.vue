@@ -17,12 +17,7 @@
         @keydown="handleKeydown"
       />
       <!-- 复刻 el-input 的 clear：mousedown 阻止失焦，点击只清词不收起结果面板 -->
-      <el-icon
-        v-if="showClear"
-        class="scs-input-clear"
-        @mousedown.prevent="noop"
-        @click="query = ''"
-      >
+      <el-icon v-if="showClear" class="scs-input-clear" @mousedown.prevent="noop" @click="query = ''">
         <CircleClose />
       </el-icon>
     </div>
@@ -91,7 +86,7 @@ const noop = () => {}
 // ============================================================
 const { groups } = useConfigItems()
 
-const searchIndex = groups.flatMap(group => {
+const searchIndex = groups.flatMap((group) => {
   const result = []
 
   // 分组本身作为一个可搜索条目
@@ -103,15 +98,13 @@ const searchIndex = groups.flatMap(group => {
     desc: `「${group.label}」分类下的全部配置项`,
     breadcrumb: [group.key],
     icon: group.icon,
-    isGroup: true,
+    isGroup: true
   })
 
-  for (const item of (group.items || [])) {
+  for (const item of group.items || []) {
     const cfgKey = item.key
     const parts = cfgKey.split('.')
-    const breadcrumb = parts.length > 1
-      ? [group.key, ...parts]
-      : [group.key, cfgKey]
+    const breadcrumb = parts.length > 1 ? [group.key, ...parts] : [group.key, cfgKey]
 
     result.push({
       groupKey: group.key,
@@ -121,7 +114,7 @@ const searchIndex = groups.flatMap(group => {
       desc: item.desc,
       breadcrumb,
       icon: item.icon,
-      isGroup: false,
+      isGroup: false
     })
   }
 
@@ -133,7 +126,7 @@ const configStore = useConfigStore()
 
 // 去重键 = 分组 + 相对路径。同名 key 在不同分组下并存时各自保留一条，
 // 若只按相对路径去重，后声明的分组会把先声明的覆盖掉，导致另一分组搜不出来
-const existingKeys = new Set(searchIndex.map(s => `${s.groupKey}.${s.configKey}`))
+const existingKeys = new Set(searchIndex.map((s) => `${s.groupKey}.${s.configKey}`))
 
 // 展平为**不含分组前缀**的相对路径，与 configItems 的 item.key 格式保持一致
 const flattenState = (obj, prefix = '') => {
@@ -156,16 +149,21 @@ const extraKeys = computed(() => {
   for (const [topKey, topValue] of Object.entries(state)) {
     if (topKey.startsWith('$') || topKey === 'loading' || topKey === 'numberLimits') continue
 
-    const group = groups.find(g => g.key === topKey)
+    const group = groups.find((g) => g.key === topKey)
 
     if (topValue !== null && typeof topValue === 'object' && !Array.isArray(topValue)) {
       const groupLabel = group ? group.label : topKey
       // 非已知 group 时，补一个分组条目（对齐 searchIndex 的 isGroup 条目）
       if (!group) {
         extras.push({
-          groupKey: topKey, groupLabel, configKey: topKey,
-          label: topKey, desc: `「${topKey}」分类下的全部配置项`,
-          breadcrumb: [topKey], icon: null, isGroup: true,
+          groupKey: topKey,
+          groupLabel,
+          configKey: topKey,
+          label: topKey,
+          desc: `「${topKey}」分类下的全部配置项`,
+          breadcrumb: [topKey],
+          icon: null,
+          isGroup: true
         })
       }
 
@@ -174,16 +172,24 @@ const extraKeys = computed(() => {
         // 已由 configItems 声明过（同一分组同名 key）→ 跳过，避免重复条目
         if (existingKeys.has(`${topKey}.${configKey}`)) continue
         extras.push({
-          groupKey: topKey, groupLabel, configKey,
-          label: '', desc: typeof value === 'object' ? '对象' : String(value),
+          groupKey: topKey,
+          groupLabel,
+          configKey,
+          label: '',
+          desc: typeof value === 'object' ? '对象' : String(value),
           breadcrumb: [topKey, ...configKey.split('.')],
-          icon: null, isGroup: false,
+          icon: null,
+          isGroup: false
         })
       }
     }
   }
 
-  if (extras.length) console.log('SmartConfigSearch extraKeys:', extras.map(e => e.configKey))
+  if (extras.length)
+    console.log(
+      'SmartConfigSearch extraKeys:',
+      extras.map((e) => e.configKey)
+    )
   return extras
 })
 
@@ -204,19 +210,19 @@ const filteredItems = computed(() => {
     return false
   }
 
-  return fullSearchIndex.value.filter(item => {
+  return fullSearchIndex.value.filter((item) => {
     if (matchText(item.label)) return true
     if (matchText(item.desc)) return true
     if (matchText(item.configKey)) return true
-    if (item.breadcrumb.some(b => matchText(b))) return true
+    if (item.breadcrumb.some((b) => matchText(b))) return true
     return false
   })
 })
 
 const displayList = computed(() => {
   if (query.value.trim()) return filteredItems.value
-  return recentList.value.filter(r =>
-    fullSearchIndex.value.some(s => s.configKey === r.configKey && s.groupKey === r.groupKey)
+  return recentList.value.filter((r) =>
+    fullSearchIndex.value.some((s) => s.configKey === r.configKey && s.groupKey === r.groupKey)
   )
 })
 
@@ -232,13 +238,20 @@ const doHighlight = (text) => {
   // 1. 直接包含匹配
   const idx = text.toLowerCase().indexOf(lowerQuery)
   if (idx !== -1) {
-    return text.substring(0, idx) + '<strong>' + text.substring(idx, idx + q.length) + '</strong>' + text.substring(idx + q.length)
+    return (
+      text.substring(0, idx) +
+      '<strong>' +
+      text.substring(idx, idx + q.length) +
+      '</strong>' +
+      text.substring(idx + q.length)
+    )
   }
 
   // 2. 拼音匹配 — PinyinMatch 返回 [startIndex, endIndex]
   const pinyinResult = PinyinMatch.value?.match(text, q)
   if (pinyinResult && pinyinResult.length >= 2) {
-    const from = pinyinResult[0], to = pinyinResult[1] + 1
+    const from = pinyinResult[0],
+      to = pinyinResult[1] + 1
     return text.substring(0, from) + '<strong>' + text.substring(from, to) + '</strong>' + text.substring(to)
   }
 
@@ -247,8 +260,8 @@ const doHighlight = (text) => {
 
 const highlightMatch = (item) => {
   const q = query.value.trim()
-  const keyHtml = q ? doHighlight(item.configKey || '') : (item.configKey || '')
-  const labelHtml = q ? doHighlight(item.label || '') : (item.label || '')
+  const keyHtml = q ? doHighlight(item.configKey || '') : item.configKey || ''
+  const labelHtml = q ? doHighlight(item.label || '') : item.label || ''
   return `<span>${keyHtml}</span><br><span>${labelHtml}</span>`
 }
 
@@ -263,9 +276,18 @@ const highlightDesc = (item) => {
 const emit = defineEmits(['select'])
 
 const handleSelect = (item) => {
-  const exists = recentList.value.findIndex(r => r.configKey === item.configKey && r.groupKey === item.groupKey)
+  const exists = recentList.value.findIndex((r) => r.configKey === item.configKey && r.groupKey === item.groupKey)
   if (exists !== -1) recentList.value.splice(exists, 1)
-  recentList.value.unshift({ configKey: item.configKey, groupKey: item.groupKey, groupLabel: item.groupLabel, label: item.label, desc: item.desc, breadcrumb: item.breadcrumb, icon: item.icon, isGroup: item.isGroup })
+  recentList.value.unshift({
+    configKey: item.configKey,
+    groupKey: item.groupKey,
+    groupLabel: item.groupLabel,
+    label: item.label,
+    desc: item.desc,
+    breadcrumb: item.breadcrumb,
+    icon: item.icon,
+    isGroup: item.isGroup
+  })
   if (recentList.value.length > MAX_RECENT) recentList.value.pop()
 
   emit('select', item)
@@ -285,9 +307,14 @@ const resetState = () => {
   inputRef.value?.blur()
 }
 
-const handleFocus = () => { isFocused.value = true; activeIndex.value = 0 }
+const handleFocus = () => {
+  isFocused.value = true
+  activeIndex.value = 0
+}
 
-const handleClearRecent = () => { recentList.value = [] }
+const handleClearRecent = () => {
+  recentList.value = []
+}
 
 // 放大镜只负责聚焦；清空交给右侧 clear 按钮，避免同一个动作用两种方式触发
 const handleIconClick = () => {
@@ -352,7 +379,7 @@ onUnmounted(() => document.removeEventListener('mousedown', handleClickOutside))
   border: 1px solid var(--el-border-color);
   border-radius: 6px;
   background: var(--el-bg-color-overlay);
-  transition: border-color .2s;
+  transition: border-color 0.2s;
 
   &.is-focused {
     border-color: var(--el-color-primary);
@@ -410,15 +437,24 @@ onUnmounted(() => document.removeEventListener('mousedown', handleClickOutside))
   background: var(--el-bg-color-overlay);
   border: 1px solid var(--el-border-color);
   border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   max-height: 320px;
   overflow-y: auto;
   z-index: 2000;
 
-  &::-webkit-scrollbar { width: 4px !important; }
-  &::-webkit-scrollbar-thumb { background: var(--el-fill-color) !important; border-radius: 2px !important; }
-  &::-webkit-scrollbar-thumb:hover { background: var(--el-border-color-hover) !important; }
-  &::-webkit-scrollbar-track { background: transparent !important; }
+  &::-webkit-scrollbar {
+    width: 4px !important;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--el-fill-color) !important;
+    border-radius: 2px !important;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--el-border-color-hover) !important;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
 }
 
 .scs-results-header {
@@ -432,7 +468,9 @@ onUnmounted(() => document.removeEventListener('mousedown', handleClickOutside))
 
 .scs-results-header-clear {
   cursor: pointer;
-  &:hover { color: var(--el-color-primary); }
+  &:hover {
+    color: var(--el-color-primary);
+  }
 }
 
 .scs-result-item {
@@ -441,11 +479,16 @@ onUnmounted(() => document.removeEventListener('mousedown', handleClickOutside))
   gap: 10px;
   padding: 10px 12px;
   cursor: pointer;
-  transition: background .1s;
+  transition: background 0.1s;
   border-bottom: 1px solid var(--el-border-color-lighter);
 
-  &:last-child { border-bottom: none; }
-  &:hover, &.is-active { background: var(--el-fill-color-light); }
+  &:last-child {
+    border-bottom: none;
+  }
+  &:hover,
+  &.is-active {
+    background: var(--el-fill-color-light);
+  }
 }
 
 .scs-result-icon {

@@ -1,6 +1,6 @@
 <template>
- <!-- ===== 写博客入口 ===== -->
- <ArticleEdit ref="maskRef" @reRender="render"></ArticleEdit>
+  <!-- ===== 写博客入口 ===== -->
+  <ArticleEdit ref="maskRef" @reRender="render"></ArticleEdit>
 </template>
 
 <script setup>
@@ -16,18 +16,15 @@ const maskRef = ref()
 // 方法
 // ============================================================
 /** 写博客入口不需要列表刷新，仅占位 */
-const render = () => { }
+const render = () => {}
 
 // ============================================================
 // 生命周期
 // ============================================================
 onMounted(() => {
-    maskRef.value.openMask()
-    maskRef.value.handleToggle({})
+  maskRef.value.openMask()
+  maskRef.value.handleToggle({})
 })
-
 </script>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>

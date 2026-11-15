@@ -3,8 +3,7 @@
  * 颜色使用 Element Plus CSS 变量，跟随主题切换
  */
 
-const cssVar = (name) => getComputedStyle(document.documentElement)
-  .getPropertyValue(name).trim()
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
 /** 动态取整：数据全 0 → 5000；否则按数量级上浮到美观数值 */
 const ceilToNice = (val) => {
@@ -22,44 +21,37 @@ export const createLineChart = (props = {}) => {
   const { xData = [], y1 = [], y2 = [], y3 = [] } = props
 
   // 动态计算 y 轴上限：取所有系列最大值，上浮 10% 再取整
-  const dataMax = Math.max(
-    ...y1, ...y2, ...y3,
-    0,
-  )
+  const dataMax = Math.max(...y1, ...y2, ...y3, 0)
   const yMax = ceilToNice(dataMax * 1.1)
   const yInterval = yMax / 5
 
   return {
-    color: [
-      cssVar('--el-color-primary'),
-      cssVar('--el-color-success'),
-      cssVar('--el-color-warning'),
-    ],
+    color: [cssVar('--el-color-primary'), cssVar('--el-color-success'), cssVar('--el-color-warning')],
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'cross' },
       backgroundColor: cssVar('--el-bg-color-overlay'),
       textStyle: {
         color: cssVar('--el-text-color-regular'),
-        fontSize: "12px",
+        fontSize: '12px',
         fontWeight: '400'
       },
       borderWidth: 0,
-      extraCssText: 'font-size:12px;',
+      extraCssText: 'font-size:12px;'
     },
     legend: {
       right: 10,
       top: 0,
       itemWidth: 18,
       itemHeight: 9,
-      textStyle: { color: cssVar('--el-text-color-regular') },
+      textStyle: { color: cssVar('--el-text-color-regular') }
     },
     grid: {
       left: 0,
       right: 10,
       bottom: 10,
       top: 40,
-      containLabel: true,
+      containLabel: true
     },
     xAxis: {
       data: xData,
@@ -67,7 +59,7 @@ export const createLineChart = (props = {}) => {
       boundaryGap: false,
       axisLabel: { color: cssVar('--el-text-color-secondary'), fontSize: 10 },
       axisLine: { lineStyle: { color: cssVar('--el-border-color-lighter') } },
-      axisTick: { show: false },
+      axisTick: { show: false }
     },
     yAxis: {
       type: 'value',
@@ -78,9 +70,9 @@ export const createLineChart = (props = {}) => {
       splitLine: {
         lineStyle: {
           type: 'dashed',
-          color: cssVar('--el-border-color-lighter'),
-        },
-      },
+          color: cssVar('--el-border-color-lighter')
+        }
+      }
     },
     series: [
       {
@@ -89,7 +81,7 @@ export const createLineChart = (props = {}) => {
         data: y1,
         smooth: true,
         symbol: 'circle',
-        symbolSize: 6,
+        symbolSize: 6
       },
       {
         type: 'line',
@@ -97,7 +89,7 @@ export const createLineChart = (props = {}) => {
         data: y2,
         smooth: true,
         symbol: 'circle',
-        symbolSize: 6,
+        symbolSize: 6
       },
       {
         type: 'line',
@@ -105,8 +97,8 @@ export const createLineChart = (props = {}) => {
         data: y3,
         smooth: true,
         symbol: 'circle',
-        symbolSize: 6,
-      },
-    ],
+        symbolSize: 6
+      }
+    ]
   }
 }

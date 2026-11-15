@@ -13,10 +13,10 @@ import msg from '@/components/msg'
 import { useRenderIcon } from '@/components/MyIcon/src/hook'
 
 // 各类消息的 toast 图标（组件定义只建一次，不必每条消息重建）
-const NOTICE_ICON = useRenderIcon('ri:megaphone-line')     // 公告推送 / 上线通知
-const TEXT_ICON = useRenderIcon('ri:robot-2-line')         // 纯文本播报：任务结果、强退/退出反馈
-const TASK_ICON = useRenderIcon('ri:task-line')            // 任务消息
-const SYSTEM_ICON = useRenderIcon('ri:settings-3-line')    // 系统消息
+const NOTICE_ICON = useRenderIcon('ri:megaphone-line') // 公告推送 / 上线通知
+const TEXT_ICON = useRenderIcon('ri:robot-2-line') // 纯文本播报：任务结果、强退/退出反馈
+const TASK_ICON = useRenderIcon('ri:task-line') // 任务消息
+const SYSTEM_ICON = useRenderIcon('ri:settings-3-line') // 系统消息
 const FALLBACK_ICON = useRenderIcon('ri:information-line') // 未知类型兜底
 
 class WebSocketManager {
@@ -27,9 +27,9 @@ class WebSocketManager {
     this.reconnectInterval = 5000
     this.reconnectTimer = null
     this.isConnecting = false
-    this.isManualClose = false  // 是否手动关闭
+    this.isManualClose = false // 是否手动关闭
     this.hasLoggedFailOnce = false // 是否已提示过一次连接失败，避免刷屏
-    this.cachedOnlineUsers = null  // 缓存在线用户
+    this.cachedOnlineUsers = null // 缓存在线用户
   }
 
   // 拼接 WebSocket 地址：优先用 VITE_WS_URL（生产经 nginx 注入真实 IP 头），否则按当前页面主机名 + 8800 端口（本地 dev 直连）
@@ -47,7 +47,8 @@ class WebSocketManager {
   }
 
   // 初始化 WebSocket 连接
-  init(userId, role = 'admin') { // 管理端默认 role='admin'
+  init(userId, role = 'admin') {
+    // 管理端默认 role='admin'
     if (!userId) {
       console.warn('没有用户 ID，无法初始化 WebSocket')
       return
@@ -94,7 +95,7 @@ class WebSocketManager {
 
         // 只在应该重连且不是手动关闭才重连
         if (this.shouldReconnectOnClose(event.code) && !this.isManualClose) {
-            this.handleReconnect(userId, role)
+          this.handleReconnect(userId, role)
         }
       }
 
@@ -106,7 +107,6 @@ class WebSocketManager {
         }
         this.isConnecting = false
       }
-
     } catch (error) {
       console.error('创建 WebSocket 失败:', error)
       this.isConnecting = false
@@ -114,10 +114,10 @@ class WebSocketManager {
   }
 
   getSocket() {
-        return this.socket
+    return this.socket
   }
 
-    // 判断是否应该重连
+  // 判断是否应该重连
   shouldReconnectOnClose(code) {
     // 1000：正常关闭，不重连
     if (code === 1000) return false
@@ -138,7 +138,9 @@ class WebSocketManager {
   handleReconnect(userId, role) {
     if (this.reconnectAttempts < this.maxReconnectAttempts) {
       this.reconnectAttempts++
-      console.log(`后台服务不可用，自动重连中（第${this.reconnectAttempts}/${this.maxReconnectAttempts}次），${this.reconnectInterval / 1000}s 后重试`)
+      console.log(
+        `后台服务不可用，自动重连中（第${this.reconnectAttempts}/${this.maxReconnectAttempts}次），${this.reconnectInterval / 1000}s 后重试`
+      )
       this.clearReconnectTimer()
       this.reconnectTimer = setTimeout(() => {
         this.init(userId, role)
@@ -157,7 +159,7 @@ class WebSocketManager {
         msg.primary({
           message: messageData.replace(/\n/g, '<br><br>'),
           dangerouslyUseHTMLString: true,
-          duration: 5000,  // 消息显示时间长一点
+          duration: 5000, // 消息显示时间长一点
           customClass: 'message-right-top',
           icon: TEXT_ICON
         })
@@ -176,7 +178,6 @@ class WebSocketManager {
 
       // 4. 处理对象格式消息（通知、在线用户列表等）
       this.handleObjectMessage(data)
-
     } catch (error) {
       console.error('解析 WebSocket 消息失败:', error)
     }
@@ -188,8 +189,7 @@ class WebSocketManager {
     const messageType = arr[0]
 
     switch (messageType) {
-      case 'comment':  // 评论消息
-
+      case 'comment': // 评论消息
         // 获取配置 store
         const configStore = useConfigStore()
         // 检查评论通知是否开启
@@ -197,20 +197,19 @@ class WebSocketManager {
           return
         }
 
-        const commentUser = arr[1]  // 评论人
-        const commentContent = arr[2]  // 评论内容
+        const commentUser = arr[1] // 评论人
+        const commentContent = arr[2] // 评论内容
         // 格式：评论人：\n 评论内容
         const commentMessage = `${commentUser} 发来了评论：<br><br>${commentContent}`
         msg.primary({
           message: commentMessage,
           dangerouslyUseHTMLString: true,
-          duration: 5000,  // 评论消息显示时间长一点
+          duration: 5000, // 评论消息显示时间长一点
           customClass: 'message-right-top msg-min-width'
         })
         break
 
-      case 'online':  // 上线通知（文案后端拼好：欢迎语 / 「管理员 张三 上线了」）
-
+      case 'online': // 上线通知（文案后端拼好：欢迎语 / 「管理员 张三 上线了」）
         // 获取配置 store（case 间共享块作用域，不能复用 comment 的 configStore）
         const onlineConfigStore = useConfigStore()
         // 检查上线通知是否开启
@@ -219,15 +218,15 @@ class WebSocketManager {
         }
 
         msg.primary({
-          message: arr[1],  // 整句已由后端拼好，昵称已 HTML 转义
+          message: arr[1], // 整句已由后端拼好，昵称已 HTML 转义
           dangerouslyUseHTMLString: true,
-          duration: 5000,  // 上线消息显示时间长一点
+          duration: 5000, // 上线消息显示时间长一点
           customClass: 'message-right-top',
           icon: NOTICE_ICON
         })
         break
 
-      case 'task':  // 任务消息
+      case 'task': // 任务消息
         const taskTitle = arr[1]
         const taskContent = arr[2]
         const taskMessage = `${taskTitle}\n${taskContent}`
@@ -238,7 +237,7 @@ class WebSocketManager {
         })
         break
 
-      case 'system':  // 系统消息
+      case 'system': // 系统消息
         const systemMsg = arr[1]
         msg.primary({
           message: systemMsg,
@@ -248,28 +247,34 @@ class WebSocketManager {
         break
 
       case 'carousel':
-        const carouselStatus = arr[1]    // SUCCESS 或 FAILED
-        const carouselMessage = arr[2]   // 消息内容
-        const businessId = arr[3]        // 轮播 ID
+        const carouselStatus = arr[1] // SUCCESS 或 FAILED
+        const carouselMessage = arr[2] // 消息内容
+        const businessId = arr[3] // 轮播 ID
         // 进度消息
         if (carouselStatus === 'PROGRESS') {
-            const progress = parseInt(carouselMessage)
-            window.dispatchEvent(new CustomEvent('carousel-upload-progress', {
-                detail: { carouselId: businessId, progress: progress }
-            }))
-            return
+          const progress = parseInt(carouselMessage)
+          window.dispatchEvent(
+            new CustomEvent('carousel-upload-progress', {
+              detail: { carouselId: businessId, progress: progress }
+            })
+          )
+          return
         }
 
         if (carouselStatus === 'SUCCESS') {
           // 上传成功
-          window.dispatchEvent(new CustomEvent('carousel-upload-complete', {
-            detail: { message: carouselMessage, carouselId: businessId }
-          }))
-        }else if (carouselStatus === 'FAILED') {
+          window.dispatchEvent(
+            new CustomEvent('carousel-upload-complete', {
+              detail: { message: carouselMessage, carouselId: businessId }
+            })
+          )
+        } else if (carouselStatus === 'FAILED') {
           // 上传失败
-          window.dispatchEvent(new CustomEvent('carousel-upload-failed', {
-            detail: { message: carouselMessage, carouselId: businessId }
-          }))
+          window.dispatchEvent(
+            new CustomEvent('carousel-upload-failed', {
+              detail: { message: carouselMessage, carouselId: businessId }
+            })
+          )
         }
         break
 
@@ -279,14 +284,16 @@ class WebSocketManager {
         msg.primary({
           message: `你收到一条通知：<br><br>${noticeTitle}`,
           dangerouslyUseHTMLString: true,
-          duration: 5000,  // 公告消息显示时间长一点
+          duration: 5000, // 公告消息显示时间长一点
           customClass: 'message-right-top msg-min-width',
           icon: NOTICE_ICON
         })
         // 触发全局事件，NoticeBell 组件监听此事件更新未读数
-        window.dispatchEvent(new CustomEvent('notice-push', {
-          detail: { noticeId, title: noticeTitle }
-        }))
+        window.dispatchEvent(
+          new CustomEvent('notice-push', {
+            detail: { noticeId, title: noticeTitle }
+          })
+        )
         break
 
       default:
@@ -318,9 +325,11 @@ class WebSocketManager {
         this.cachedOnlineUsers = data
         // console.log('缓存在线用户数据：', data)
         // 触发全局事件
-        window.dispatchEvent(new CustomEvent('online-users-update', {
+        window.dispatchEvent(
+          new CustomEvent('online-users-update', {
             detail: data
-        }))
+          })
+        )
         break
       case 'permission_changed':
         // 权限变更推送：管理员调整角色权限后，实时刷新按钮与操作列显隐
@@ -338,7 +347,7 @@ class WebSocketManager {
 
   // 获取缓存
   getCachedOnlineUsers() {
-      return this.cachedOnlineUsers
+    return this.cachedOnlineUsers
   }
 
   // 显示强制退出对话框

@@ -2,13 +2,7 @@
  * ECharts 按需注册插件
  */
 import { BarChart, LineChart, PieChart } from 'echarts/charts'
-import {
-  DatasetComponent,
-  GridComponent,
-  LegendComponent,
-  TitleComponent,
-  TooltipComponent,
-} from 'echarts/components'
+import { DatasetComponent, GridComponent, LegendComponent, TitleComponent, TooltipComponent } from 'echarts/components'
 import { use } from 'echarts/core'
 import { LabelLayout, UniversalTransition } from 'echarts/features'
 import { SVGRenderer } from 'echarts/renderers'
@@ -24,5 +18,5 @@ use([
   LegendComponent,
   LabelLayout,
   UniversalTransition,
-  SVGRenderer,
+  SVGRenderer
 ])

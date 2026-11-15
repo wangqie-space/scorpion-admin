@@ -22,11 +22,20 @@ import GaugeRing from './GaugeRing.vue'
 const gaugeColors = ['primary', 'success', 'danger']
 
 defineProps({
-  items: { type: Array, default: () => [] },
+  items: { type: Array, default: () => [] }
 })
 </script>
 
 <style scoped lang="scss">
-.gauge-title { font-size: 15px; font-weight: 600; color: var(--el-text-color-primary); }
-.gauge-row { display: flex; justify-content: space-around; align-items: flex-start; padding: 12px 0; }
+.gauge-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+}
+.gauge-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 12px 0;
+}
 </style>

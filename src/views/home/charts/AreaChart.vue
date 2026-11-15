@@ -16,7 +16,7 @@ import '@/plugins/echarts' // 注册所用图表类型与组件（随图表所�
 const props = defineProps({
   xData: { type: Array, default: () => [] },
   y1: { type: Array, default: () => [] },
-  hasData: { type: Boolean, default: true },
+  hasData: { type: Boolean, default: true }
 })
 
 const chartRef = ref(null)
@@ -41,34 +41,48 @@ const buildOption = () => ({
         <span style="font-size:13px;color:${cssVar('--el-text-color-regular')}">访问</span>
         </div>
         <div style="font-size:12px;color:${cssVar('--el-text-color-secondary')};margin-top:4px">${p.name}</div>`
-    },
+    }
   },
   grid: { left: 0, right: 10, bottom: 20, top: 20, containLabel: true },
   xAxis: {
-    data: props.xData, type: 'category', boundaryGap: false,
+    data: props.xData,
+    type: 'category',
+    boundaryGap: false,
     axisLabel: { color: cssVar('--el-text-color-secondary'), fontSize: 11 },
     axisLine: { show: false },
-    axisTick: { show: false },
+    axisTick: { show: false }
   },
   yAxis: {
-    type: 'value', minInterval: 1, splitNumber: 3,
+    type: 'value',
+    minInterval: 1,
+    splitNumber: 3,
     axisLabel: { show: false },
-    splitLine: { lineStyle: { color: cssVar('--el-border-color-lighter') } },
+    splitLine: { lineStyle: { color: cssVar('--el-border-color-lighter') } }
   },
-  series: [{
-    type: 'line', data: props.y1, smooth: true, symbol: 'circle', symbolSize: 8,
-    lineStyle: { color: cssVar('--el-color-primary'), width: 3, shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.15)' },
-    itemStyle: { color: cssVar('--el-color-primary'), borderColor: cssVar('--el-bg-color'), borderWidth: 2 },
-    areaStyle: {
-      color: {
-        type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
-        colorStops: [
-          { offset: 0, color: cssVar('--el-color-primary-light-3') },
-          { offset: 1, color: cssVar('--el-color-primary-light-9') },
-        ],
-      },
-    },
-  }],
+  series: [
+    {
+      type: 'line',
+      data: props.y1,
+      smooth: true,
+      symbol: 'circle',
+      symbolSize: 8,
+      lineStyle: { color: cssVar('--el-color-primary'), width: 3, shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.15)' },
+      itemStyle: { color: cssVar('--el-color-primary'), borderColor: cssVar('--el-bg-color'), borderWidth: 2 },
+      areaStyle: {
+        color: {
+          type: 'linear',
+          x: 0,
+          y: 0,
+          x2: 0,
+          y2: 1,
+          colorStops: [
+            { offset: 0, color: cssVar('--el-color-primary-light-3') },
+            { offset: 1, color: cssVar('--el-color-primary-light-9') }
+          ]
+        }
+      }
+    }
+  ]
 })
 
 // ============================================================
@@ -101,12 +115,20 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
-.area-chart-wrapper { position: relative; }
-.area-chart-box { width: 100%; height: 190px; }
+.area-chart-wrapper {
+  position: relative;
+}
+.area-chart-box {
+  width: 100%;
+  height: 190px;
+}
 .chart-empty-hint {
-  position: absolute; top: 50%; left: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 14px; color: var(--el-text-color-placeholder);
+  font-size: 14px;
+  color: var(--el-text-color-placeholder);
   pointer-events: none;
 }
 </style>

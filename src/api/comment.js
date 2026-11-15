@@ -25,24 +25,21 @@ export const getCommentsApi = (pageNum, pageSize, searchData, signal) =>
  * @param {Number} [data.toCommentUserId] 回复的目标评论用户 ID
  * @returns {Promise}
  */
-export const addCommentApi = ( data ) =>
-  http.post('/admin/msg/comment', data)
+export const addCommentApi = (data) => http.post('/admin/msg/comment', data)
 
 /**
  * 根据 ID 查询单个评论
  * @param {Number} id 评论 ID
  * @returns {Promise}
  */
-export const getCommentByIdApi = (id) =>
-  http.get(`/admin/msg/comment/${id}`)
+export const getCommentByIdApi = (id) => http.get(`/admin/msg/comment/${id}`)
 
 /**
  * 删除评论
  * @param {Number|Number[]} ids 评论 ID 或 ID 数组
  * @returns {Promise}
  */
-export const removeCommentApi = (ids) =>
-http.delete(`/admin/msg/comment/${ids}`)
+export const removeCommentApi = (ids) => http.delete(`/admin/msg/comment/${ids}`)
 
 /**
  * 批量审核评论（通过/驳回）
@@ -52,9 +49,9 @@ http.delete(`/admin/msg/comment/${ids}`)
  */
 export const auditCommentsApi = (ids, status) => {
   return http({
-      url: `/admin/msg/comment/audit?status=${status}`,
-      method: 'put',
-      data: ids
+    url: `/admin/msg/comment/audit?status=${status}`,
+    method: 'put',
+    data: ids
   })
 }
 
@@ -66,8 +63,8 @@ export const auditCommentsApi = (ids, status) => {
  */
 export const auditCommentApi = (id, status) => {
   return http({
-      url: `/admin/msg/comment/audit/${id}/${status}`,
-      method: 'put'
+    url: `/admin/msg/comment/audit/${id}/${status}`,
+    method: 'put'
   })
 }
 
@@ -78,8 +75,8 @@ export const auditCommentApi = (id, status) => {
  */
 export const getCommentStatisticsApi = (params) => {
   return http({
-      url: '/admin/msg/comment/statistics',
-      method: 'get',
-      params
+    url: '/admin/msg/comment/statistics',
+    method: 'get',
+    params
   })
 }

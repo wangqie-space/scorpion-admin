@@ -9,20 +9,19 @@ import http from '@/utils/request'
  * @returns {Promise}
  */
 export const fileMetaListApi = (pageNum, pageSize, searchData, signal) =>
-    http.get(`/admin/resource/meta`, {
-        params: {
-            pageNum,
-            pageSize,
-            ...searchData
-        },
-        timeout: 35000,
-        signal
-    })
+  http.get(`/admin/resource/meta`, {
+    params: {
+      pageNum,
+      pageSize,
+      ...searchData
+    },
+    timeout: 35000,
+    signal
+  })
 
 /**
  * 恢复被软删除的文件元数据
  * @param {Number} id 文件元数据 ID
  * @returns {Promise}
  */
-export const recoverFileMetaApi = (id) =>
-    http.put(`/admin/resource/meta/recover/${id}`)
+export const recoverFileMetaApi = (id) => http.put(`/admin/resource/meta/recover/${id}`)

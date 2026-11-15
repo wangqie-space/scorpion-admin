@@ -1,67 +1,75 @@
 <template>
   <div class="common-layout">
     <el-container>
-      <el-aside :style="{ backgroundColor: 'var(--sidebar-bg)' }" :class="{ 'menu-theme-off': !settingStore.menuThemeColor, 'mobile-sidebar': isMobile, 'is-collapsed': userConfigStore.collapse_enabled }">
-          <Logo></Logo>
-          <el-scrollbar class=scrollbar>
-        <el-menu router
-          ref="menuRef"
-          active-text-color="var(--el-color-primary)"
-          :default-active="handelUrl"
-          text-color="var(--sidebar-text)"
-          mode="vertical"
-          :collapse="userConfigStore.collapse_enabled"
-          :collapse-transition="false"
-          @open="handleExclusiveMenuOpen"
-          @close="handleMenuClose"
-        >
-          <el-menu-item index="/index">
-                   <el-icon> <SingleIcon :icon="'ri:dashboard-3-line'"></SingleIcon> </el-icon> <span>仪表盘</span>
-          </el-menu-item>
+      <el-aside
+        :style="{ backgroundColor: 'var(--sidebar-bg)' }"
+        :class="{
+          'menu-theme-off': !settingStore.menuThemeColor,
+          'mobile-sidebar': isMobile,
+          'is-collapsed': userConfigStore.collapse_enabled
+        }"
+      >
+        <Logo></Logo>
+        <el-scrollbar class="scrollbar">
+          <el-menu
+            router
+            ref="menuRef"
+            active-text-color="var(--el-color-primary)"
+            :default-active="handelUrl"
+            text-color="var(--sidebar-text)"
+            mode="vertical"
+            :collapse="userConfigStore.collapse_enabled"
+            :collapse-transition="false"
+            @open="handleExclusiveMenuOpen"
+            @close="handleMenuClose"
+          >
+            <el-menu-item index="/index">
+              <el-icon> <SingleIcon :icon="'ri:dashboard-3-line'"></SingleIcon> </el-icon> <span>仪表盘</span>
+            </el-menu-item>
 
-          <menu-tree :listData="listData"></menu-tree>
+            <menu-tree :listData="listData"></menu-tree>
 
-          <!-- 多级菜单 -->
-          <el-sub-menu index="/user">
-                <template #title>
-                    <el-icon> <SingleIcon icon="ri:pass-valid-line"></SingleIcon> </el-icon> <span>个人中心</span>
-                </template>
-			          <!-- 展开的每一个菜单项 -->
-                <el-menu-item index="/user/profile">
-                    <el-icon> <SingleIcon icon="ri:file-user-fill"></SingleIcon> </el-icon> <span>基本资料</span>
-                </el-menu-item>
-                <el-menu-item index="/user/rePassword">
-					          <el-icon> <SingleIcon icon="ep:lock"></SingleIcon> </el-icon> <span>重置密码</span>
-                </el-menu-item>
+            <!-- 多级菜单 -->
+            <el-sub-menu index="/user">
+              <template #title>
+                <el-icon> <SingleIcon icon="ri:pass-valid-line"></SingleIcon> </el-icon> <span>个人中心</span>
+              </template>
+              <!-- 展开的每一个菜单项 -->
+              <el-menu-item index="/user/profile">
+                <el-icon> <SingleIcon icon="ri:file-user-fill"></SingleIcon> </el-icon> <span>基本资料</span>
+              </el-menu-item>
+              <el-menu-item index="/user/rePassword">
+                <el-icon> <SingleIcon icon="ep:lock"></SingleIcon> </el-icon> <span>重置密码</span>
+              </el-menu-item>
             </el-sub-menu>
 
             <el-sub-menu v-if="showDemoPages" index="/template">
-                <template #title>
-                  <el-icon> <singleIcon icon="ri:zzz-fill"></singleIcon> </el-icon>
-                  <span>模板页面</span>
-                </template>
+              <template #title>
+                <el-icon> <singleIcon icon="ri:zzz-fill"></singleIcon> </el-icon>
+                <span>模板页面</span>
+              </template>
 
-                <el-menu-item
-                  v-for="item in tempMenuConfig"
-                  :key="item.path"
-                  :index="item.path"
-                >
-                  <el-icon> <singleIcon icon="ri:zzz-fill"></singleIcon> </el-icon>
-                  <span>{{ item.title }}</span>
-                </el-menu-item>
+              <el-menu-item v-for="item in tempMenuConfig" :key="item.path" :index="item.path">
+                <el-icon> <singleIcon icon="ri:zzz-fill"></singleIcon> </el-icon>
+                <span>{{ item.title }}</span>
+              </el-menu-item>
             </el-sub-menu>
 
             <el-menu-item v-if="showDemoPages" index="/test">
-                   <el-icon> <SingleIcon icon="ri:bard-line"></SingleIcon> </el-icon> <span>测试页面</span>
+              <el-icon> <SingleIcon icon="ri:bard-line"></SingleIcon> </el-icon> <span>测试页面</span>
             </el-menu-item>
-        </el-menu>
-      </el-scrollbar>
+          </el-menu>
+        </el-scrollbar>
       </el-aside>
       <!-- 移动端展开时遮罩，点击遮罩收起 -->
-      <div v-if="isMobile && !userConfigStore.collapse_enabled" class="sidebar-mask" @click="userConfigStore.toggleCollapse" />
+      <div
+        v-if="isMobile && !userConfigStore.collapse_enabled"
+        class="sidebar-mask"
+        @click="userConfigStore.toggleCollapse"
+      />
       <el-container>
         <el-header :class="{ 'page-theme': settingStore.pageTheme }">
-            <ToolBar></ToolBar>
+          <ToolBar></ToolBar>
         </el-header>
         <el-main class="main-container" :class="{ 'page-theme': settingStore.pageTheme }">
           <Tabs></Tabs>
@@ -104,9 +112,7 @@ const userStore = useUserStore()
 // 模板页面与测试页：开关开启且为管理员才显示
 const showDemoPages = computed(() => SHOW_DEMO_PAGES && userStore.isSuperAdmin)
 
-const listData = computed(()=>
-  userStore.userMenu
-)
+const listData = computed(() => userStore.userMenu)
 
 // 配置存储
 const userConfigStore = useUserConfigStore()
@@ -140,30 +146,36 @@ const isConfigRoute = computed(() => route.path.startsWith('/config'))
 
 const isDestroy = ref(true)
 
-const settingStore =  useSettingStore()
-watch(()=>settingStore.refresh, ()=>{
-  isDestroy.value = false
-  nextTick(()=>{
-    isDestroy.value = true
-  })
-})
+const settingStore = useSettingStore()
+watch(
+  () => settingStore.refresh,
+  () => {
+    isDestroy.value = false
+    nextTick(() => {
+      isDestroy.value = true
+    })
+  }
+)
 
 // 手风琴开启时立即折叠非激活菜单
-watch(() => settingStore.menuAccordion, (val) => {
-  if (!val) return
-  nextTick(() => {
-    const ids = []
-    const found = collectAncestors(userStore.userMenu, route.path, ids)
-    if (!found) {
-      const parts = route.path.split('/').filter(Boolean)
-      if (parts.length > 1) ids.push('/' + parts[0])
-      else if (tempMenuConfig.some(item => item.path === route.path)) ids.push('/template')
-    }
-    // 关闭所有已展开的 sub-menu，只保留激活链路
-    const toClose = openedSubMenus.value.filter(i => !ids.includes(i))
-    toClose.forEach(i => menuRef.value?.close(i))
-  })
-})
+watch(
+  () => settingStore.menuAccordion,
+  (val) => {
+    if (!val) return
+    nextTick(() => {
+      const ids = []
+      const found = collectAncestors(userStore.userMenu, route.path, ids)
+      if (!found) {
+        const parts = route.path.split('/').filter(Boolean)
+        if (parts.length > 1) ids.push('/' + parts[0])
+        else if (tempMenuConfig.some((item) => item.path === route.path)) ids.push('/template')
+      }
+      // 关闭所有已展开的 sub-menu，只保留激活链路
+      const toClose = openedSubMenus.value.filter((i) => !ids.includes(i))
+      toClose.forEach((i) => menuRef.value?.close(i))
+    })
+  }
+)
 
 // 处理菜单的默认展开
 const handelUrl = ref('/')
@@ -201,12 +213,12 @@ const handleExclusiveMenuOpen = (index, indexPath) => {
 
   // 关闭所有不在当前 indexPath 链路中的已展开子菜单
   // 排除自身及子孙：以当前 index 为前缀的菜单也不关闭（如展开 /system 时不关闭 /system/user）
-  const toClose = openedSubMenus.value.filter(i => {
+  const toClose = openedSubMenus.value.filter((i) => {
     if (indexPath.includes(i)) return false
     if (i.startsWith(index + '/')) return false
     return true
   })
-  toClose.forEach(i => menuRef.value.close(i))
+  toClose.forEach((i) => menuRef.value.close(i))
 }
 
 /**
@@ -214,7 +226,7 @@ const handleExclusiveMenuOpen = (index, indexPath) => {
  * @param {string} index - 关闭的子菜单 index
  */
 const handleMenuClose = (index) => {
-  openedSubMenus.value = openedSubMenus.value.filter(i => i !== index)
+  openedSubMenus.value = openedSubMenus.value.filter((i) => i !== index)
 }
 
 /**
@@ -244,31 +256,33 @@ const collectAncestors = (list, targetPath, ids) => {
 }
 
 // 路由变化时自动滚动侧边栏 + 排它菜单清理
-watch(() => route.path, () => {
-  handelUrl.value = route.path
-  nextTick(() => {
-    // 手风琴模式：收集祖先 + 排它折叠
-    if (settingStore.menuAccordion) {
-      const ids = []
-      const found = collectAncestors(userStore.userMenu, route.path, ids)
-      if (!found) {
-        const parts = route.path.split('/').filter(Boolean)
-        if (parts.length > 1) {
-          ids.push('/' + parts[0])
-        } else if (tempMenuConfig.some(item => item.path === route.path)) {
-          ids.push('/template')
+watch(
+  () => route.path,
+  () => {
+    handelUrl.value = route.path
+    nextTick(() => {
+      // 手风琴模式：收集祖先 + 排它折叠
+      if (settingStore.menuAccordion) {
+        const ids = []
+        const found = collectAncestors(userStore.userMenu, route.path, ids)
+        if (!found) {
+          const parts = route.path.split('/').filter(Boolean)
+          if (parts.length > 1) {
+            ids.push('/' + parts[0])
+          } else if (tempMenuConfig.some((item) => item.path === route.path)) {
+            ids.push('/template')
+          }
         }
+        const toClose = openedSubMenus.value.filter((i) => !ids.includes(i))
+        toClose.forEach((i) => menuRef.value?.close(i))
       }
-      const toClose = openedSubMenus.value.filter(i => !ids.includes(i))
-      toClose.forEach(i => menuRef.value?.close(i))
-    }
-    const activeEl = menuRef.value?.$el?.querySelector('.is-active')
-    if (activeEl) {
-      activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }
-  })
-})
-
+      const activeEl = menuRef.value?.$el?.querySelector('.is-active')
+      if (activeEl) {
+        activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+    })
+  }
+)
 </script>
 
 <style lang="scss" scoped>

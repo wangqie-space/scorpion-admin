@@ -27,9 +27,7 @@
         </el-radio-group>
 
         <!-- 原始上传筛选 -->
-        <el-checkbox v-model="filterOriginal" @change="handleFilterChange" size="small">
-          仅原始上传
-        </el-checkbox>
+        <el-checkbox v-model="filterOriginal" @change="handleFilterChange" size="small"> 仅原始上传 </el-checkbox>
       </div>
     </div>
 
@@ -47,16 +45,36 @@
         size="small"
         v-model="copyFormat"
         :data="copyFormatOptions"
-        style="width: 160px; margin-left: 12px;"
+        style="width: 160px; margin-left: 12px"
         placeholder="复制格式（默认 md）"
       />
 
       <!-- 排序 -->
-      <SmartSelector size="small" v-model="sortField" :data="softFields" style="width: 200px; margin-left: 16px;" placeholder="请选择排序">
+      <SmartSelector
+        size="small"
+        v-model="sortField"
+        :data="softFields"
+        style="width: 200px; margin-left: 16px"
+        placeholder="请选择排序"
+      >
       </SmartSelector>
-      <span style="display: inline-flex; gap: 0;">
-        <el-button size="small" :type="sortOrder === 'ASC' ? 'primary' : ''" icon="Top" @click="setSortOrder('ASC')" circle plain />
-        <el-button size="small" :type="sortOrder === 'DESC' ? 'primary' : ''" icon="Bottom" @click="setSortOrder('DESC')" circle plain />
+      <span style="display: inline-flex; gap: 0">
+        <el-button
+          size="small"
+          :type="sortOrder === 'ASC' ? 'primary' : ''"
+          icon="Top"
+          @click="setSortOrder('ASC')"
+          circle
+          plain
+        />
+        <el-button
+          size="small"
+          :type="sortOrder === 'DESC' ? 'primary' : ''"
+          icon="Bottom"
+          @click="setSortOrder('DESC')"
+          circle
+          plain
+        />
         <el-button size="small" type="info" icon="Refresh" @click="onReset" circle plain />
       </span>
     </div>
@@ -70,13 +88,7 @@
         @mouseenter="hoveredId = img.id"
         @mouseleave="hoveredId = null"
       >
-        <el-image
-          :src="img.img"
-          :fit="'cover'"
-          class="image-preview"
-          loading="lazy"
-          @click="openPreview(index)"
-        >
+        <el-image :src="img.img" :fit="'cover'" class="image-preview" loading="lazy" @click="openPreview(index)">
           <template #error>
             <div class="image-placeholder">
               <el-icon><Picture /></el-icon>
@@ -134,7 +146,7 @@
         layout="jumper, sizes, total, ->, prev, pager, next"
         @current-change="handlePageChange"
         @size-change="handleSizeChange"
-        style="margin-top: 20px; justify-content: flex-end;"
+        style="margin-top: 20px; justify-content: flex-end"
       />
     </div>
   </div>
@@ -176,10 +188,10 @@ const searchIds = ref('')
 const sortField = ref('create_time')
 const sortOrder = ref('DESC')
 const softFields = ref([
-    { label: '请选择排序', value: '', disabled: true },
-    { label: '业务主键 ID', value: 'target_id' },
-    { label: '创建时间', value: 'create_time' },
-    { label: '修改时间', value: 'update_time' }
+  { label: '请选择排序', value: '', disabled: true },
+  { label: '业务主键 ID', value: 'target_id' },
+  { label: '创建时间', value: 'create_time' },
+  { label: '修改时间', value: 'update_time' }
 ])
 
 // 缓存业务数据
@@ -198,22 +210,22 @@ const previewIndex = ref(0)
 
 const getFileTypeLabel = (type) => {
   const map = {
-    'avatar': '头像',
-    'cover': '封面',
-    'carousel': '轮播图',
-    'content': '内容',
-    'notice': '公告'
+    avatar: '头像',
+    cover: '封面',
+    carousel: '轮播图',
+    content: '内容',
+    notice: '公告'
   }
   return map[type] || type
 }
 
 const getFileTypeTag = (type) => {
   const map = {
-    'avatar': 'primary',
-    'cover': 'success',
-    'carousel': 'warning',
-    'content': 'info',
-    'notice': 'info'
+    avatar: 'primary',
+    cover: 'success',
+    carousel: 'warning',
+    content: 'info',
+    notice: 'info'
   }
   return map[type] || ''
 }
@@ -265,7 +277,7 @@ const fetchImages = async () => {
       imageList.value = res.data.items || []
       total.value = res.data.total || 0
       // 同步更新预览列表，过滤无效 URL 防止闪屏
-      previewSrcList.value = imageList.value.map(i => i.img).filter(Boolean)
+      previewSrcList.value = imageList.value.map((i) => i.img).filter(Boolean)
     } else {
       msg.error(res.msg || '查询失败')
     }
@@ -303,7 +315,7 @@ const loadBusinessData = async () => {
   try {
     const res = await getAllBusinessDataApi()
     if (res.code === 200) {
-      businessDataCache.value = (res.data || []).map(item => ({
+      businessDataCache.value = (res.data || []).map((item) => ({
         value: item.title,
         id: item.id
       }))
@@ -326,7 +338,7 @@ const fetchBusinessData = async (params) => {
 
   const lowerQuery = query.toLowerCase()
   const PinyinMatch = await loadPinyinMatch()
-  return businessDataCache.value.filter(item => {
+  return businessDataCache.value.filter((item) => {
     const text = item.value
     const lowerText = text.toLowerCase()
     if (lowerText.includes(lowerQuery)) return true
@@ -336,7 +348,7 @@ const fetchBusinessData = async (params) => {
       if (word.startsWith(lowerQuery)) return true
     }
     if (words.length > 1) {
-      const initials = words.map(w => w[0]).join('')
+      const initials = words.map((w) => w[0]).join('')
       if (initials.includes(lowerQuery)) return true
     }
     return false
@@ -446,7 +458,7 @@ const handleSetBackground = (img) => {
 const copyFormatOptions = [
   { label: '复制格式（默认 md）', value: '' },
   { label: 'UUID', value: 'uuid' },
-  { label: 'OSS 路径', value: 'ossPath' },
+  { label: 'OSS 路径', value: 'ossPath' }
 ]
 
 const handleCopy = async (img) => {
@@ -640,7 +652,7 @@ onMounted(() => {
     white-space: nowrap;
     flex: 1;
     min-width: 0;
-    margin-right: auto;  // 把右侧内容推到最右
+    margin-right: auto; // 把右侧内容推到最右
   }
 
   // 操作按钮组 — 绝对定位，始终水平居中于 footer
@@ -650,8 +662,8 @@ onMounted(() => {
     gap: 0;
     position: absolute;
     left: 50%;
-    transform: translateX(-50%);  // ← 真正水平居中，与 tag / info 无关
-    background: rgba(0, 0, 0, 0.25);  // 按钮组暗底（调浅）
+    transform: translateX(-50%); // ← 真正水平居中，与 tag / info 无关
+    background: rgba(0, 0, 0, 0.25); // 按钮组暗底（调浅）
     border-radius: 4px;
     backdrop-filter: blur(3px);
 
@@ -662,8 +674,12 @@ onMounted(() => {
       text-align: center;
       border-radius: 0;
 
-      &:first-child { border-radius: 3px 0 0 3px; }
-      &:last-child  { border-radius: 0 3px 3px 0; }
+      &:first-child {
+        border-radius: 3px 0 0 3px;
+      }
+      &:last-child {
+        border-radius: 0 3px 3px 0;
+      }
 
       &.is-disabled {
         cursor: not-allowed;
@@ -751,7 +767,7 @@ onMounted(() => {
   border-right: 1px solid rgba(255, 255, 255, 0.2);
 }
 .ui-plain .image-footer-actions .el-button:hover:not(.is-disabled) {
-  border-color: 1px solid var(--el-color-primary-plain)!important;
+  border-color: 1px solid var(--el-color-primary-plain) !important;
   color: var(--el-color-primary-plain) !important;
   background: var(--el-color-primary-plain-bg) !important;
 }

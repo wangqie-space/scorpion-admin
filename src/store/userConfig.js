@@ -1,6 +1,6 @@
-import { defineStore } from "pinia"
-import { getUserConfigApi, updateUserConfigValueApi } from "@/api/userConfig"
-import { useUserStore } from "./user"
+import { defineStore } from 'pinia'
+import { getUserConfigApi, updateUserConfigValueApi } from '@/api/userConfig'
+import { useUserStore } from './user'
 import { applyTheme } from '@/assets/common/theme'
 
 export const useUserConfigStore = defineStore({
@@ -17,7 +17,7 @@ export const useUserConfigStore = defineStore({
     // 以后新增配置项在这里添加 ↓
 
     // 缓存控制标志
-    hasLoadedConfig: false,
+    hasLoadedConfig: false
   }),
 
   // ============================================================
@@ -152,7 +152,7 @@ export const useUserConfigStore = defineStore({
       // 重置为默认值
       this.$reset()
       // console.log('【userConfig】配置缓存已清除');
-    },
+    }
   },
 
   // ============================================================

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useRouter } from "vue-router"
-import noExist from "@/assets/images/404.svg?component"
+import { useRouter } from 'vue-router'
+import noExist from '@/assets/images/404.svg?component'
 
 defineOptions({
-  name: "404"
+  name: '404'
 })
 
 // ============================================================

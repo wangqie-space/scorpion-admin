@@ -17,7 +17,12 @@
       <template v-for="group in groups" :key="group.key">
         <div v-if="activeGroup === group.key" class="cs-panel">
           <h2 class="cs-panel-title">{{ group.label }}</h2>
-          <div v-for="item in group.items" :key="item.key" class="cs-row" :class="{ 'cs-row--radio': item.type === 'radio' && item.options?.length > 3 }">
+          <div
+            v-for="item in group.items"
+            :key="item.key"
+            class="cs-row"
+            :class="{ 'cs-row--radio': item.type === 'radio' && item.options?.length > 3 }"
+          >
             <div class="cs-row-info">
               <span class="cs-row-label">{{ item.label }}</span>
               <span class="cs-row-desc">{{ item.desc }}</span>
@@ -84,7 +89,7 @@ const activeGroup = ref('client')
   cursor: pointer;
   font-size: 14px;
   color: var(--el-text-color-regular);
-  transition: all .15s;
+  transition: all 0.15s;
   border-right: 3px solid transparent;
   margin-right: -1px;
 
