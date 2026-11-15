@@ -492,7 +492,8 @@ router.beforeEach((to, from, next) => {
                 // 权限收回后清理不在当前路由表中的标签页
                 cleanupTabsByCurrentRoutes()
             }else {
-                msg.error(error|| '加载菜单失败')
+                // 字符串错误（业务码 / HTTP 错误）拦截器已弹窗，避免同一错误弹两遍
+                if (typeof error !== 'string') msg.error(error || '加载菜单失败')
                 abortNavigation(next) // 阻止导航
             }
 

@@ -116,8 +116,18 @@ instance.interceptors.response.use(
             // 认证已由 handleAuthExpired 处理：带标记 reject，避免下游（loadMenu catch）重复弹窗
             return Promise.reject({ __authExpired: true, message: (err.response.data && err.response.data.message) || '请重新登录' })
         }
-        alert('服务异常')
-        return Promise.reject(err) // 异步的状态转化成失败的状态
+        // 按错误类型给出可读提示，不透传 axios 原文（如 Request failed with status code 500）
+        let message
+        if (err.code === 'ECONNABORTED') {
+            message = '请求超时，请检查网络连接'
+        } else if (['ERR_NETWORK', 'ERR_CONNECTION_REFUSED'].includes(err.code) || err.message === 'Network Error') {
+            message = '网络连接失败，请检查网络'
+        } else {
+            message = '服务异常，请稍后重试'
+        }
+        msg.error(message)
+        // 与业务码分支一致 reject 字符串，下游直接展示 error 时不会带出 axios 原文
+        return Promise.reject(message) // 异步的状态转化成失败的状态
     }
 )
 
