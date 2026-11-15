@@ -173,7 +173,7 @@
 
             <template #footer>
                 <span class="dialog-footer">
-                    <el-button size="small" type="info" @click="dialogVisible = false; hasSelectedArticle = (imageReferenceRef?.getImageList()?.length || 0) > 0" plain>取消</el-button>
+                    <el-button size="small" type="info" @click="handleDialogCancel" plain>取消</el-button>
                     <el-button size="small" type="warning" :disabled="submitting" :loading="submitting" @click="handlePublish(1)" plain>草稿</el-button>
                     <el-button size="small" type="primary" :disabled="submitting" :loading="submitting" @click="handlePublish(0)" plain>发布</el-button>
                 </span>
@@ -366,6 +366,12 @@ const handleCloseMask = () => {
     maskVisible.value = false
   }
   hasSelectedArticle.value = false
+}
+
+// 取消：关闭弹窗并立即同步摘要选中态。@close 要等关闭动画结束才触发，不能只靠它
+const handleDialogCancel = () => {
+  dialogVisible.value = false
+  hasSelectedArticle.value = (imageReferenceRef.value?.getImageList()?.length || 0) > 0
 }
 
 const handleOpenDialog = () => {
