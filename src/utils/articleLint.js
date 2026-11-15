@@ -1,7 +1,15 @@
 // 非代码块口径与文档级规则：散文标点、断行 R1–R7、空行、标题；对外暴露 lintArticle
 
 import { isBlank, maskRanges, mergeRanges, protectRanges, findSpacing, findPunct, issue } from './articleLintShared'
-import { inlineCodeRanges, findCodeGap, createCodeState, parseContent, lintCodeLine } from './articleLintCode'
+import {
+  inlineCodeRanges,
+  findCodeGap,
+  createCodeState,
+  parseContent,
+  lintCodeLine,
+  lintClassBlocks,
+  lintFenceIndent
+} from './articleLintCode'
 
 /** 散文区里属于代码的部分：行内代码、链接目标、HTML 标签 */
 const proseRanges = (line) => {
@@ -35,6 +43,10 @@ const scanContent = (content, out) => {
     if (flag.type !== 'code') continue
     lintCodeLine(line, lineNo, flag, state, out)
   }
+
+  // 整段代码块的规则：js/vue 顶格、class 块的空行位置，都按围栏单独扫
+  lintFenceIndent(lines, flags, out)
+  lintClassBlocks(lines, flags, out)
 
   // 断行：标题、代码块、表格、引言、图片前后各一个空行 — 相邻元素共用一个空行，按边界去重
   const gaps = new Set()

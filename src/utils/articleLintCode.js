@@ -2,6 +2,7 @@
 
 import {
   isHan,
+  isBlank,
   isMasked,
   protectRanges,
   maskRanges,
@@ -65,6 +66,7 @@ const codeStyle = (lang) => {
   if (/^(xml|html|htm|xhtml|svg|wxml)$/.test(l)) return 'html'
   if (/^(bash|sh|shell|zsh|yml|yaml|properties|ini|conf|dockerfile|toml|python|py|ruby|rb|perl|pl|makefile)$/.test(l))
     return 'hash'
+  if (/^(ahk|autohotkey|ahkv2)$/.test(l)) return 'ahk'
   if (/^(text|txt|plain|plaintext|log|diff|markdown|md|latex|tex)$/.test(l)) return 'none'
   return 'slash'
 }
@@ -134,7 +136,8 @@ const scanCodeLine = (line, style, st) => {
       continue
     }
     if (st.quote) {
-      if (line[i] === '\\') {
+      // AHK 用反引号转义，其余语言用反斜杠
+      if (line[i] === '\\' || (style === 'ahk' && line[i] === '`')) {
         i += 2
         continue
       }
@@ -169,6 +172,25 @@ const scanCodeLine = (line, style, st) => {
         close('comment', i, e + 3)
         i = e + 3
         continue
+      }
+      i++
+      continue
+    }
+    if (style === 'ahk') {
+      // AHK v2：; 在行首或前置空白才算注释，字符串用双引号
+      if (ch === ';' && (i === 0 || /[ \t]/.test(line[i - 1]))) {
+        close('comment', i, line.length)
+        return spans
+      }
+      if (ch === '/' && line[i + 1] === '*') {
+        st.block = true
+        st.blockStart = i
+        i += 2
+        continue
+      }
+      if (ch === '"') {
+        st.quote = ch
+        st.quoteStart = i
       }
       i++
       continue
@@ -496,7 +518,7 @@ export const lintCodeLine = (line, lineNo, flag, state, out) => {
   // 单标签闭合不分语言，html / vue 模板 / jsx 都要查
   emit(findTagClose(line, spans, masked), 'tag')
   if (lineKind === 'template') emit(findTemplateAttrExpr(line, spans, masked))
-  if ((flag.style === 'slash' || flag.style === 'hash') && lineKind !== 'template') {
+  if ((flag.style === 'slash' || flag.style === 'hash' || flag.style === 'ahk') && lineKind !== 'template') {
     emit(findComma(line, spans, masked))
     emit(findCommaBefore(line, spans, masked))
     // 冒号只查 js 与 css；bash 的端口映射、yaml 的键值都不按这条算
@@ -583,5 +605,220 @@ export const lintCodeLine = (line, lineNo, flag, state, out) => {
     }
     if (!ok) out.push(issue('content', 'error', 'indent', lineNo, message, line, 0, indent))
     state.blockChecked = true
+  }
+}
+
+/** js 与 vue 代码块必须顶格，与仓内源文件风格一致 */
+const FLUSH_LANGS = /^(js|javascript|vue)$/i
+
+/** 代码行切注释、字符串与正则区间：缩进与结构判断共用 */
+const scanLineSpans = (line, flag, state) => {
+  const spans = scanCodeLine(line, flag.style, state)
+  if (flag.kind === 'js') {
+    for (const [start, end] of regexRanges(line)) spans.push({ type: 'regex', start, end })
+  }
+  return spans
+}
+
+/** 括号、方括号、花括号的总深度，用于判断一行是否属于顶层 */
+const structDelta = (text) => {
+  let d = 0
+  for (const c of text) {
+    if (c === '{' || c === '(' || c === '[') d++
+    else if (c === '}' || c === ')' || c === ']') d--
+  }
+  return d
+}
+
+const VOID_TAGS = /^(br|hr|img|input|meta|link|source|area|base|col|embed|param|track|wbr)$/i
+
+/** vue 模板里的标签层级：自闭合与空元素不计层，标签可跨行 */
+const tagDelta = (code, st) => {
+  let d = 0
+  let i = 0
+  while (i < code.length) {
+    const c = code[i]
+    if (!st.inTag) {
+      if (c === '<') {
+        st.inTag = true
+        st.buf = '<'
+      }
+      i++
+      continue
+    }
+    if (c === '>') {
+      const m = /^<\s*(\/?)\s*([A-Za-z][\w:-]*)/.exec(st.buf)
+      if (m) {
+        if (m[1] === '/') d--
+        else if (!/\/\s*$/.test(st.buf) && !VOID_TAGS.test(m[2])) d++
+      }
+      st.inTag = false
+      st.buf = ''
+      i++
+      continue
+    }
+    st.buf += c
+    i++
+  }
+  return d
+}
+
+/** 顶层代码行必须顶格；块内、续行与 vue 模板的嵌套标签不判 */
+export const lintFenceIndent = (lines, flags, out) => {
+  for (let i = 0; i < lines.length; i++) {
+    if (flags[i].type !== 'fence-open') continue
+    let end = i + 1
+    while (end < lines.length && flags[end].type === 'code') end++
+    if (FLUSH_LANGS.test(flags[i].lang || '')) {
+      const isVue = /^vue$/i.test(flags[i].lang || '')
+      const state = createCodeState()
+      let depth = 0
+      let htmlDepth = 0
+      let zone = 'template'
+      const tagState = { inTag: false, buf: '' }
+      let prevCode = ''
+      for (let k = i + 1; k < end; k++) {
+        const raw = lines[k]
+        const code = codeOnly(raw, scanLineSpans(raw, flags[k], state))
+        const trimmed = code.trim()
+        const inMarkup = isVue && zone === 'template'
+        if (!trimmed) {
+          depth += structDelta(code)
+          if (inMarkup) htmlDepth += tagDelta(code, tagState)
+          continue
+        }
+        // 行首闭合符号决定该行实际属于哪一层，</ 也按一层闭合算
+        let lead = 0
+        while (lead < trimmed.length && ')]}'.includes(trimmed[lead])) lead++
+        if (trimmed.startsWith('</')) lead++
+        const effective = (inMarkup ? htmlDepth + depth : depth) - lead
+        const indent = /^[ \t]*/.exec(raw)[0].length
+        // 续行：本行以运算符开头，或上一行以运算符/开括号结尾（++/-- 是后缀，不算续行）
+        const prevContinues = /(=>|[=+\-*/%&|?:,.([])$/.test(prevCode) && !/(\+\+|--)$/.test(prevCode)
+        const continuation = /^[.\-+*/%&|?:]/.test(trimmed) || prevContinues
+        if (effective <= 0 && indent > 0 && !continuation) {
+          out.push(issue('content', 'error', 'indent', k + 1, '代码应顶格，行首不应有缩进', raw, 0, indent))
+        }
+        depth += structDelta(code)
+        if (isVue) {
+          if (zone === 'template') {
+            htmlDepth += tagDelta(code, tagState)
+            if (/<script\b/i.test(trimmed)) {
+              zone = 'script'
+              tagState.inTag = false
+            } else if (/<style\b/i.test(trimmed)) {
+              zone = 'style'
+              tagState.inTag = false
+            }
+          } else if (zone === 'script' && /<\/script>/i.test(trimmed)) {
+            zone = 'template'
+            htmlDepth--
+          } else if (zone === 'style' && /<\/style>/i.test(trimmed)) {
+            zone = 'template'
+            htmlDepth--
+          }
+        }
+        prevCode = trimmed
+      }
+    }
+    i = end
+  }
+}
+
+/** class 块规则支持的语言 */
+const CLASS_LANGS = /^(java|js|javascript|jsx|ts|typescript|tsx|ahk|autohotkey|ahkv2)$/i
+
+/** 去掉注释与字符串后的代码文本，括号计数只认真正的代码 */
+const codeOnly = (line, spans) => {
+  if (!spans.length) return line
+  const chars = line.split('')
+  for (const s of spans) for (let i = s.start; i < s.end; i++) chars[i] = ' '
+  return chars.join('')
+}
+
+const braceDelta = (text) => {
+  let d = 0
+  for (const c of text) {
+    if (c === '{') d++
+    else if (c === '}') d--
+  }
+  return d
+}
+
+const isClassDecl = (text) =>
+  /^(?:(?:export|default|public|protected|private|final|abstract|sealed|static|strictfp)\s+)*class\s+[A-Za-z_$][\w$]*/i.test(
+    text
+  )
+
+/** 类体成员：只有单个方法时 class { 后不空行，多个成员时空一行，class } 前不留空行 */
+const reportClass = (lines, texts, deltas, start, open, close, out) => {
+  const members = []
+  let d = deltas[open]
+  for (let j = open + 1; j < close; j++) {
+    if (d === 1) {
+      const t = texts[j].trim()
+      if (t && !t.startsWith('@')) members.push(t.endsWith('{'))
+    }
+    d += deltas[j]
+  }
+  const methods = members.filter(Boolean).length
+  const others = members.length - methods
+  const next = open + 1
+  if (next < close) {
+    const nextBlank = isBlank(lines[start + next])
+    if (methods === 1 && others === 0 && nextBlank) {
+      out.push(issue('content', 'error', 'class', start + open + 1, '类体只有单个方法时，class { 后不应有空行', ''))
+    }
+    if (members.length >= 2 && !nextBlank) {
+      out.push(issue('content', 'error', 'class', start + open + 1, 'class { 后应有一个空行', ''))
+    }
+  }
+  if (close - 1 > open && isBlank(lines[start + close - 1])) {
+    out.push(issue('content', 'error', 'class', start + close + 1, 'class } 前不应有空行', ''))
+  }
+}
+
+const analyzeClassFence = (lines, flags, start, end, out) => {
+  const state = createCodeState()
+  const texts = []
+  const deltas = []
+  for (let k = start; k <= end; k++) {
+    const text = codeOnly(lines[k], scanLineSpans(lines[k], flags[k], state))
+    texts.push(text)
+    deltas.push(braceDelta(text))
+  }
+
+  let depth = 0
+  for (let k = start; k <= end; k++) {
+    const text = texts[k - start]
+    if (depth === 0 && text.includes('{') && isClassDecl(text.trim())) {
+      const open = k - start
+      let d = deltas[open]
+      let close = null
+      for (let j = open + 1; d > 0 && j < deltas.length; j++) {
+        d += deltas[j]
+        if (d <= 0) close = j
+      }
+      if (close !== null) {
+        reportClass(lines, texts, deltas, start, open, close, out)
+        k = start + close
+        depth = 0
+        continue
+      }
+    }
+    depth += deltas[k - start]
+  }
+}
+
+/** class 块规则：只分析围栏内顶层 class，按语言族区分 */
+export const lintClassBlocks = (lines, flags, out) => {
+  for (let i = 0; i < lines.length; i++) {
+    if (flags[i].type !== 'fence-open') continue
+    let end = i + 1
+    while (end < lines.length && flags[end].type === 'code') end++
+    if (CLASS_LANGS.test(flags[i].lang || '') && end > i + 1) {
+      analyzeClassFence(lines, flags, i + 1, end - 1, out)
+    }
+    i = end
   }
 }
