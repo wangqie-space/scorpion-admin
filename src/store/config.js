@@ -145,6 +145,7 @@ export const useConfigStore = defineStore({
       },
       code_block: {
         line_number_enabled: true,
+        scrollbar_enabled: false,
       },
       icon_enabled: true,
       button_permission_mode: 'hide',
@@ -534,6 +535,9 @@ export const useConfigStore = defineStore({
     getCodeBlockLineNumberEnabled()    { return this.getValue('code_block.line_number_enabled') ?? true },
     toggleCodeBlockLineNumberEnabled() { this.updateConfig('code_block.line_number_enabled', !(this.getValue('code_block.line_number_enabled') ?? true)) },
 
+    getCodeBlockScrollbarEnabled()     { return this.getValue('code_block.scrollbar_enabled') ?? false },
+    toggleCodeBlockScrollbarEnabled()  { this.updateConfig('code_block.scrollbar_enabled', !(this.getValue('code_block.scrollbar_enabled') ?? false)) },
+
     // ===== comment =====
 
     getArticleCommentEnabled()     { return this.getValue('comment.article_comment_enabled') ?? true },
@@ -729,6 +733,7 @@ export const useConfigStore = defineStore({
 
     // ===== code_block (admin 组) =====
     isCodeBlockLineNumberEnabled() { return this.getValue('code_block.line_number_enabled') ?? true },
+    isCodeBlockScrollbarEnabled()  { return this.getValue('code_block.scrollbar_enabled') ?? false },
 
     // ===== comment (client 组) =====
     isArticleCommentEnabled()    { return this.getValue('comment.article_comment_enabled') === true },
