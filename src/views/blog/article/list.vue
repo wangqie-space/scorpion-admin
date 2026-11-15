@@ -162,6 +162,7 @@ import { ref, watch, defineAsyncComponent, computed, onBeforeUnmount } from 'vue
 import CateSelect from '@/views/components/CateSelect.vue'
 import SmartSelector from '@/views/components/SmartSelector.vue'
 import { useUserConfigStore } from '@/store/userConfig'
+import { useConfigStore } from '@/store/config'
 import { useArticleDraftStore } from '@/store/articleDraft'
 import { dayjs, ElMessageBox } from 'element-plus'
 import msg from '@/components/msg'
@@ -174,6 +175,7 @@ import cover from '@/assets/images/cover-rect.png'
 // 数据
 // ============================================================
 const userConfigStore = useUserConfigStore()
+const configStore = useConfigStore()
 // 懒加载文章编辑器（完整 markdown 编辑器），仅打开新增/编辑弹窗时加载
 const ArticleEdit = defineAsyncComponent(() => import('@/views/components/ArticleEdit.vue'))
 const draftStore = useArticleDraftStore()
@@ -466,7 +468,7 @@ const MarkdownPreview = computed(() => {
   const theme = userConfigStore.isDarkEnabled ? 'vuepress' : 'github'
   return defineAsyncComponent(() =>
     import('@/utils/markdown-config').then((m) =>
-      m.createMarkdownPreview(theme, true),
+      m.createMarkdownPreview(theme, true, configStore.isCodeBlockLineNumberEnabled),
     ),
   )
 })

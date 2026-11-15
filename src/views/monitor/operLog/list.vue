@@ -166,6 +166,7 @@
 import { operlogEnumsListApi, operlogListApi, operLogRemoveApi } from '@/api/log'
 import { reactive, ref, computed, watch, defineAsyncComponent, onBeforeUnmount } from 'vue'
 import { useUserConfigStore } from '@/store/userConfig'
+import { useConfigStore } from '@/store/config'
 import { useSearchCollapse } from '@/utils/useSearchCollapse'
 import { useTableAutoHeight } from '@/utils/useTableAutoHeight'
 import msg from '@/components/msg'
@@ -173,6 +174,7 @@ import msg from '@/components/msg'
 // 数据
 // ============================================================
 const userConfigStore = useUserConfigStore()
+const configStore = useConfigStore()
 
 // 搜索面板折叠：标签页偏好优先，无偏好回退总开关
 const { searchActiveNames } = useSearchCollapse()
@@ -184,7 +186,7 @@ const MarkdownPreview = computed(() => {
   const theme = userConfigStore.isDarkEnabled ? 'vuepress' : 'github'
   return defineAsyncComponent(() =>
     import('@/utils/markdown-config').then((m) =>
-      m.createMarkdownPreview(theme, true),
+      m.createMarkdownPreview(theme, true, configStore.isCodeBlockLineNumberEnabled),
     ),
   )
 })

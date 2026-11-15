@@ -17,7 +17,9 @@
 import { uploadApi } from '@/api/article'
 import { computed } from 'vue'
 import { useUserConfigStore } from '@/store/userConfig'
+import { useConfigStore } from '@/store/config'
 const userConfigStore = useUserConfigStore()
+const configStore = useConfigStore()
 import { createMarkdownPreview } from '@/utils/markdown-config'
 
 // ============================================================
@@ -26,7 +28,7 @@ import { createMarkdownPreview } from '@/utils/markdown-config'
 // 使用 computed 每次重新创建组件
 const MarkdownPreview = computed(() => {
   console.log('创建主题:', userConfigStore.isDarkEnabled?"vuepress":"github")
-  return createMarkdownPreview(userConfigStore.isDarkEnabled?"vuepress":"github")
+  return createMarkdownPreview(userConfigStore.isDarkEnabled?"vuepress":"github", false, configStore.isCodeBlockLineNumberEnabled)
 })
 
 const props = defineProps({

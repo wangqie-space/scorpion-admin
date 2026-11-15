@@ -143,6 +143,9 @@ export const useConfigStore = defineStore({
         tag_limit: 16,
         save_edit: false,
       },
+      code_block: {
+        line_number_enabled: true,
+      },
       icon_enabled: true,
       button_permission_mode: 'hide',
       config_view_mode: 'card',
@@ -526,6 +529,11 @@ export const useConfigStore = defineStore({
     getArticleSaveEdit()           { return this.getValue('article.save_edit') === true },
     toggleArticleSaveEdit()        { this.updateConfig('article.save_edit', !this.getValue('article.save_edit')) },
 
+    // ===== code_block =====
+
+    getCodeBlockLineNumberEnabled()    { return this.getValue('code_block.line_number_enabled') ?? true },
+    toggleCodeBlockLineNumberEnabled() { this.updateConfig('code_block.line_number_enabled', !(this.getValue('code_block.line_number_enabled') ?? true)) },
+
     // ===== comment =====
 
     getArticleCommentEnabled()     { return this.getValue('comment.article_comment_enabled') ?? true },
@@ -718,6 +726,9 @@ export const useConfigStore = defineStore({
     articleCarouselLimit()    { return this.getValue('article.carousel_limit') ?? 3 },
     articleTagLimit()         { return this.getValue('article.tag_limit') ?? 16 },
     isArticleSaveEdit()       { return this.getValue('article.save_edit') === true },
+
+    // ===== code_block (admin 组) =====
+    isCodeBlockLineNumberEnabled() { return this.getValue('code_block.line_number_enabled') ?? true },
 
     // ===== comment (client 组) =====
     isArticleCommentEnabled()    { return this.getValue('comment.article_comment_enabled') === true },

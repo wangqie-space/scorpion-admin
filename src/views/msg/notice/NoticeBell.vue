@@ -129,7 +129,7 @@ const MarkdownPreview = computed(() => {
   const theme = userConfigStore.isDarkEnabled ? 'vuepress' : 'github'
   return defineAsyncComponent(() =>
     import('@/utils/markdown-config').then((m) =>
-      m.createMarkdownPreview(theme, true),
+      m.createMarkdownPreview(theme, true, configStore.isCodeBlockLineNumberEnabled),
     ),
   )
 })

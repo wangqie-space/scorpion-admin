@@ -358,6 +358,7 @@ import {
 import { View } from '@element-plus/icons-vue'
 import { getAllUsersApi, getAllRolesApi } from '@/api/business'
 import { useUserConfigStore } from '@/store/userConfig'
+import { useConfigStore } from '@/store/config'
 import { useSearchCollapse } from '@/utils/useSearchCollapse'
 import { loadPinyinMatch } from '@/utils/pinyinMatch'
 import dayjs from 'dayjs'
@@ -568,6 +569,7 @@ const prevTargetType = ref(null)             // 切换前的推送范围
 const prevTargetUserType = ref(null)         // 切换前的目标用户类型
 
 const userConfigStore = useUserConfigStore()
+const configStore = useConfigStore()
 
 // 搜索面板折叠：标签页偏好优先，无偏好回退总开关
 const { searchActiveNames } = useSearchCollapse()
@@ -580,7 +582,7 @@ const MarkdownPreview = computed(() => {
   const theme = userConfigStore.isDarkEnabled ? 'vuepress' : 'github'
   return defineAsyncComponent(() =>
     import('@/utils/markdown-config').then((m) =>
-      m.createMarkdownPreview(theme, true),
+      m.createMarkdownPreview(theme, true, configStore.isCodeBlockLineNumberEnabled),
     ),
   )
 })

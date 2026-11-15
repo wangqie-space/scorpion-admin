@@ -1,3 +1,4 @@
+import createLineNumbertPlugin from '@kangc/v-md-editor/lib/plugins/line-number/index'
 import createCopyCodePlugin from '@kangc/v-md-editor/lib/plugins/copy-code/index'
 import '@kangc/v-md-editor/lib/plugins/copy-code/copy-code.css'
 import VMdEditor from '@kangc/v-md-editor'
@@ -40,9 +41,10 @@ Object.entries(hljsLanguages).forEach(([name, language]) => hljs.registerLanguag
  * 创建 Markdown 编辑器/预览器组件
  * @param {string} theme - 主题 'github' | 'vuepress'
  * @param {boolean} isPreview - true=仅预览模式（VMdPreview） / false=编辑模式（VMdEditor）
+ * @param {boolean} lineNumberEnabled - 代码块是否显示行号
  * @returns {object} Vue 组件
  */
-export function createMarkdownPreview(theme = 'github', isPreview = false) {
+export function createMarkdownPreview(theme = 'github', isPreview = false, lineNumberEnabled = false) {
   const base = isPreview ? VMdPreview : VMdEditor
 
   if (theme === 'github') {
@@ -53,7 +55,8 @@ export function createMarkdownPreview(theme = 'github', isPreview = false) {
     base.use(vuepressTheme, { Prism, codeHighlightExtensionMap: { vue: 'markup' } })
   }
 
-  return base.use(createCopyCodePlugin())
+  const composed = base.use(createCopyCodePlugin())
+  return lineNumberEnabled ? composed.use(createLineNumbertPlugin()) : composed
 }
 
 // 默认导出 github 主题的预览器
