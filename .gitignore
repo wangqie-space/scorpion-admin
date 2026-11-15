@@ -20,6 +20,7 @@ CONVENTIONS.md
 .playwright-mcp
 .comment-style-lint
 .commit-msg-lint
+.prettier-lint
 /docs
 
 node_modules
