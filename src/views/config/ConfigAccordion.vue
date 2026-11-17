@@ -23,7 +23,7 @@
             v-for="item in group.items"
             :key="item.key"
             class="ca-item"
-            :class="{ 'ca-item--radio': item.type === 'radio' }"
+            :class="{ 'ca-item--radio': item.type === 'radio', 'ca-item--tags': item.type === 'tags' }"
           >
             <div class="ca-item-top">
               <el-icon class="ca-item-icon"><component :is="item.icon" /></el-icon>
@@ -207,6 +207,19 @@ const handleToggleExpand = () => {
   .ca-item-ctrl {
     width: 100%;
     padding-top: 4px;
+  }
+}
+
+// tags 型配置项：独占整行，否则固定宽度控件会把 label/desc 挤成逐字折行
+.ca-item--tags {
+  grid-column: 1 / -1;
+
+  .ca-item-ctrl {
+    flex: 0 1 520px;
+  }
+
+  :deep(.config-tag-input) {
+    width: 100%;
   }
 }
 </style>

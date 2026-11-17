@@ -436,7 +436,11 @@ const handleOpen = async () => {
   if (!valid) return
 
   // 标题/正文不合规时先弹条目列表，不直接进文章信息弹窗
-  const result = lintArticle({ title: blogData.value.title, content: blogData.value.content })
+  const result = lintArticle({
+    title: blogData.value.title,
+    content: blogData.value.content,
+    titleCaseWhitelist: configStore.getArticleTitleCaseWhitelist()
+  })
   if (result.total) {
     lintResult.value = result
     lintVisible.value = true

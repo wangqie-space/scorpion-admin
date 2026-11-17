@@ -111,7 +111,7 @@ const scanContent = (content, out) => {
   }
 }
 
-export const lintArticle = ({ title, content }) => {
+export const lintArticle = ({ title, content, titleCaseWhitelist = '' }) => {
   const errors = []
   const warnings = []
   const text = title || ''
@@ -120,9 +120,17 @@ export const lintArticle = ({ title, content }) => {
   if (spacing) errors.push(issue('title', 'error', 'spacing', 1, spacing.message, text, spacing.start, spacing.end))
   const punct = findPunct(text, 0, text.length, masked, false)
   if (punct) errors.push(issue('title', 'error', 'punct', 1, punct.message, text, punct.start, punct.end))
+  // 白名单内的词大小写固定，跳过首字母警告；值兼容逗号分隔字符串与数组
+  const allow = new Set(
+    String(titleCaseWhitelist || '')
+      .split(',')
+      .map((word) => word.trim().toLowerCase())
+      .filter(Boolean)
+  )
   // 标题里每个英文单词的首字母都要大写，单词之间任何符号都算分隔
   for (const m of text.matchAll(/[A-Za-z][A-Za-z0-9_-]*/g)) {
     if (!/^[a-z]/.test(m[0])) continue
+    if (allow.has(m[0].toLowerCase())) continue
     const at = m.index
     const message = `英文单词「${m[0]}」建议首字母大写`
     warnings.push(issue('title', 'warning', 'lowercase', 1, message, text, at, at + m[0].length))

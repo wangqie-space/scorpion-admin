@@ -144,6 +144,7 @@ export const useConfigStore = defineStore({
         carousel_limit: 3,
         tag_limit: 16,
         save_edit: false,
+        title_case_whitelist: '',
         custom_tag_enabled: false
       },
       code_block: {
@@ -626,6 +627,10 @@ export const useConfigStore = defineStore({
     },
     toggleArticleSaveEdit() {
       this.updateConfig('article.save_edit', !this.getValue('article.save_edit'))
+    },
+
+    getArticleTitleCaseWhitelist() {
+      return this.getValue('article.title_case_whitelist') || ''
     },
 
     getArticleCustomTagEnabled() {

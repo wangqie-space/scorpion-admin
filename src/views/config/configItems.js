@@ -437,6 +437,15 @@ export function useConfigItems() {
           set: (v) => config.updateConfig('article.save_edit', v)
         },
         {
+          key: 'article.title_case_whitelist',
+          type: 'tags',
+          label: '标题大小写白名单',
+          desc: '这些词不提示首字母大写，回车添加',
+          icon: Document,
+          get: () => config.getValue('article.title_case_whitelist'),
+          set: (v) => config.updateConfig('article.title_case_whitelist', v)
+        },
+        {
           key: 'article.custom_tag_enabled',
           type: 'switch',
           label: '自定义标签',
