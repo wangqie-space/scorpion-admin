@@ -41,6 +41,15 @@ export const userUpdateInfoApi = (params) => {
 }
 
 /**
+ * 绑定/更换邮箱（需邮箱验证码）
+ * @param {Object} params 新邮箱与验证码
+ * @returns {Promise}
+ */
+export const userChangeEmailApi = (params) => {
+  return http.put('/admin/email', params)
+}
+
+/**
  * 修改用户密码
  * @param {Object} params 密码参数
  * @returns {Promise}

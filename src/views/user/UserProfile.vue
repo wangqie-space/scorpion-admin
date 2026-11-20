@@ -45,8 +45,13 @@
             </el-col>
 
             <el-col :xs="24" :sm="12">
-              <el-form-item label="邮箱" prop="email">
-                <el-input v-model="userInfo.email" :disabled="!editMode" placeholder="请输入邮箱" />
+              <el-form-item label="邮箱">
+                <div class="email-field">
+                  <el-input v-model="userInfo.email" disabled placeholder="未绑定邮箱" />
+                  <el-button v-if="editMode" size="small" type="primary" plain @click="openEmailDialog">
+                    {{ userInfo.email ? '更换' : '绑定' }}
+                  </el-button>
+                </div>
               </el-form-item>
             </el-col>
 
@@ -134,14 +139,41 @@
         </el-card>
       </el-col>
     </el-row>
+
+    <!-- ===== 绑定/更换邮箱弹窗 ===== -->
+    <el-dialog
+      v-model="emailDialogVisible"
+      :title="userInfo.email ? '更换邮箱' : '绑定邮箱'"
+      width="420px"
+      @closed="resetCountdown"
+    >
+      <el-form ref="emailFormRef" :model="emailForm" :rules="emailRules" label-width="90px" size="small">
+        <el-form-item label="新邮箱" prop="email">
+          <el-input v-model="emailForm.email" placeholder="请输入新邮箱" prefix-icon="Message" />
+        </el-form-item>
+        <el-form-item label="验证码" prop="verifyCode">
+          <div class="code-field">
+            <el-input v-model="emailForm.verifyCode" maxlength="6" placeholder="请输入验证码" prefix-icon="Key" />
+            <el-button :disabled="countdown > 0" @click="handleSendCode">
+              {{ countdown > 0 ? `${countdown} 秒后重试` : '获取验证码' }}
+            </el-button>
+          </div>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button size="small" @click="emailDialogVisible = false">取消</el-button>
+        <el-button size="small" type="primary" :loading="emailLoading" @click="handleChangeEmail">确定</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import { useUserStore } from '@/store/user'
 import avatar from '@/assets/images/avatar-circle.png'
-import { userInfoApi, userStatsApi, userUpdateInfoApi } from '@/api/admin'
+import { userInfoApi, userStatsApi, userUpdateInfoApi, userChangeEmailApi } from '@/api/admin'
+import { emailCodeSendApi } from '@/api/email'
 import msg from '@/components/msg'
 
 // ============================================================
@@ -169,28 +201,48 @@ const profileStats = ref({
 // 备份原始数据用于取消编辑时恢复
 const originalUserInfo = ref({})
 
+// 邮箱绑定/更换弹窗
+const emailDialogVisible = ref(false)
+const emailFormRef = ref()
+const emailLoading = ref(false)
+const emailForm = reactive({ email: '', verifyCode: '' })
+const countdown = ref(0)
+let countdownTimer = null
+
 // ============================================================
 // 表单校验
 // ============================================================
 const rules = reactive({
-  email: [
-    // 允许为空：清空后提交空串，后端置 null
-    {
-      validator: (rule, value, callback) => {
-        if (!value) return callback()
-        const emailRegex =
-          /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-        if (!emailRegex.test(value)) return callback(new Error('请输入正确的邮箱地址'))
-        callback()
-      },
-      trigger: 'blur'
-    }
-  ],
   phone: [
     // 允许为空：清空后提交空串，后端置 null
     { pattern: /^(1[3-9]\d{9})?$/, message: '请输入正确的手机号码', trigger: 'blur' }
   ],
   nickname: [{ required: true, message: '请输入昵称', trigger: 'blur' }]
+})
+
+// 绑定/更换邮箱弹窗校验
+const emailRules = reactive({
+  email: [
+    { required: true, message: '请输入邮箱', trigger: 'blur' },
+    {
+      pattern:
+        /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
+      message: '请输入正确的邮箱地址',
+      trigger: 'blur'
+    },
+    // 与当前邮箱相同无意义，避免白走一轮验证码
+    {
+      validator: (rule, value, callback) => {
+        if (value && value === userInfo.email) return callback(new Error('新邮箱不能与当前邮箱相同'))
+        callback()
+      },
+      trigger: 'blur'
+    }
+  ],
+  verifyCode: [
+    { required: true, message: '请输入验证码', trigger: 'blur' },
+    { pattern: /^\d{6}$/, message: '验证码必须是 6 位数字', trigger: 'blur' }
+  ]
 })
 
 // ============================================================
@@ -282,6 +334,74 @@ const handleCancel = () => {
   imgUrl.value = originalUserInfo.value.avatar
 }
 
+// 关闭弹窗时重置倒计时，避免下次打开仍被上一次的计时挡住
+const resetCountdown = () => {
+  if (countdownTimer) {
+    clearInterval(countdownTimer)
+    countdownTimer = null
+  }
+  countdown.value = 0
+}
+
+// 打开弹窗：清空上次输入与校验状态
+const openEmailDialog = () => {
+  emailDialogVisible.value = true
+  emailForm.email = ''
+  emailForm.verifyCode = ''
+  emailFormRef.value?.clearValidate()
+}
+
+// 发送验证码：先只校验邮箱字段，成功后启动 60 秒倒计时
+const handleSendCode = async () => {
+  if (!emailFormRef.value) return
+  try {
+    await emailFormRef.value.validateField('email')
+  } catch {
+    return
+  }
+
+  try {
+    await emailCodeSendApi({ email: emailForm.email })
+    countdown.value = 60
+    countdownTimer = setInterval(() => {
+      countdown.value--
+      if (countdown.value <= 0) {
+        clearInterval(countdownTimer)
+        countdownTimer = null
+      }
+    }, 1000)
+  } catch (error) {
+    // 接口错误已由 request.js 拦截器统一提示
+    console.error('发送验证码失败:', error)
+  }
+}
+
+// 提交绑定/更换：后端验码、查重、落库一次完成，成功后刷新回显
+const handleChangeEmail = async () => {
+  if (!emailFormRef.value) return
+  try {
+    await emailFormRef.value.validate()
+  } catch {
+    return
+  }
+
+  emailLoading.value = true
+  try {
+    await userChangeEmailApi({ email: emailForm.email, verifyCode: emailForm.verifyCode })
+    const res = await userInfoApi()
+    Object.assign(userStore.userInfo, res.data.userInfo)
+    Object.assign(userInfo, res.data.userInfo)
+    Object.assign(originalUserInfo.value, { ...userInfo })
+    emailDialogVisible.value = false
+    msg.success('邮箱已更新')
+  } catch (error) {
+    // 接口错误已由 request.js 拦截器统一提示（如 223 验证码错误 / 236 邮箱已被占用）
+    console.error('更换邮箱失败:', error)
+  } finally {
+    emailLoading.value = false
+  }
+}
+
 // ============================================================
 // 生命周期
 // ============================================================
@@ -292,6 +412,10 @@ onMounted(async () => {
 
   // 获取统计数据
   await fetchProfileStats()
+})
+
+onUnmounted(() => {
+  resetCountdown()
 })
 </script>
 
@@ -342,6 +466,13 @@ onMounted(async () => {
 .info-form {
   width: 100%;
   max-width: 800px;
+}
+
+.email-field,
+.code-field {
+  display: flex;
+  gap: 8px;
+  width: 100%;
 }
 
 .action-buttons {

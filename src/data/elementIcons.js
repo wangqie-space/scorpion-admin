@@ -36,6 +36,7 @@ import {
   UserFilled,
   Iphone,
   Message,
+  Key,
   Comment
 } from '@element-plus/icons-vue'
 
@@ -79,6 +80,7 @@ const AllIcons = {
   UserFilled,
   Iphone,
   Message,
+  Key,
   Comment
 }
 
