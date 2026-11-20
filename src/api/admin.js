@@ -83,3 +83,12 @@ export const userForgotPwdApi = (params) => {
 export const adminLogoutApi = () => {
   return http.get('/admin/logout')
 }
+
+/**
+ * 注销账号（需邮箱验证码）
+ * @param {Object} params 邮箱验证码
+ * @returns {Promise}
+ */
+export const userCancelApi = (params) => {
+  return http.post('/admin/cancel', params)
+}

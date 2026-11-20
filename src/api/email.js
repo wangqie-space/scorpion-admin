@@ -19,3 +19,9 @@ export const emailResetCodeSendApi = () => http.post('/admin/email/password-code
  * @returns {Promise}
  */
 export const forgotEmailCodeSendApi = (params) => http.post('/admin/email/forgot-code', params)
+
+/**
+ * 发送注销账号验证码（收件邮箱取当前账号绑定的邮箱）
+ * @returns {Promise}
+ */
+export const emailCancelCodeSendApi = () => http.post('/admin/email/cancel-code')

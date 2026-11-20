@@ -4,9 +4,12 @@
       <template #header>
         <div class="card-header">
           <span class="title">个人信息</span>
-          <el-button size="small" type="primary" icon="Edit" @click="editMode = !editMode" plain>
-            {{ editMode ? '取消编辑' : '编辑资料' }}
-          </el-button>
+          <div class="header-actions">
+            <el-button size="small" type="danger" icon="Delete" @click="openCancelDialog" plain>注销账号</el-button>
+            <el-button size="small" type="primary" icon="Edit" @click="editMode = !editMode" plain>
+              {{ editMode ? '取消编辑' : '编辑资料' }}
+            </el-button>
+          </div>
         </div>
       </template>
 
@@ -156,15 +159,36 @@
         <el-button size="small" type="primary" :loading="emailLoading" @click="handleChangeEmail">确定</el-button>
       </template>
     </el-dialog>
+
+    <!-- ===== 注销账号弹窗 ===== -->
+    <el-dialog v-model="cancelDialogVisible" title="注销账号" width="420px" class="cancel-dialog">
+      <el-alert type="error" :closable="false" show-icon title="注销后账号将被删除且无法恢复" class="cancel-tip" />
+      <el-form ref="cancelFormRef" :model="cancelForm" :rules="cancelRules" label-width="90px" size="small">
+        <SmartEmailCodeField
+          v-model:email="cancelForm.email"
+          v-model:code="cancelForm.verifyCode"
+          type="cancel"
+          email-label="邮箱"
+          email-disabled
+          email-placeholder="未绑定邮箱"
+        />
+      </el-form>
+      <template #footer>
+        <el-button size="small" @click="cancelDialogVisible = false">取消</el-button>
+        <el-button size="small" type="danger" :loading="cancelLoading" @click="handleCancelAccount">确认注销</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
+import { ElMessageBox } from 'element-plus'
 import { useUserStore } from '@/store/user'
 import avatar from '@/assets/images/avatar-circle.png'
-import { userInfoApi, userStatsApi, userUpdateInfoApi, userChangeEmailApi } from '@/api/admin'
+import { userInfoApi, userStatsApi, userUpdateInfoApi, userChangeEmailApi, userCancelApi } from '@/api/admin'
 import SmartEmailCodeField from '@/components/SmartEmailCodeField.vue'
+import websocketManager from '@/server/websocketManager'
 import msg from '@/components/msg'
 
 // ============================================================
@@ -198,6 +222,12 @@ const emailFormRef = ref()
 const emailLoading = ref(false)
 const emailForm = reactive({ email: '', verifyCode: '' })
 
+// 注销账号弹窗
+const cancelDialogVisible = ref(false)
+const cancelFormRef = ref()
+const cancelLoading = ref(false)
+const cancelForm = reactive({ email: '', verifyCode: '' })
+
 // ============================================================
 // 表单校验
 // ============================================================
@@ -208,6 +238,12 @@ const rules = reactive({
   ],
   nickname: [{ required: true, message: '请输入昵称', trigger: 'blur' }]
 })
+
+// 验证码规则（邮箱绑定/注销共用）
+const verifyCodeRules = [
+  { required: true, message: '请输入验证码', trigger: 'blur' },
+  { pattern: /^\d{6}$/, message: '验证码必须是 6 位数字', trigger: 'blur' }
+]
 
 // 绑定/更换邮箱弹窗校验
 const emailRules = reactive({
@@ -228,10 +264,12 @@ const emailRules = reactive({
       trigger: 'blur'
     }
   ],
-  verifyCode: [
-    { required: true, message: '请输入验证码', trigger: 'blur' },
-    { pattern: /^\d{6}$/, message: '验证码必须是 6 位数字', trigger: 'blur' }
-  ]
+  verifyCode: verifyCodeRules
+})
+
+// 注销账号弹窗校验（邮箱锁定为当前账号，只校验验证码）
+const cancelRules = reactive({
+  verifyCode: verifyCodeRules
 })
 
 // ============================================================
@@ -357,6 +395,55 @@ const handleChangeEmail = async () => {
   }
 }
 
+// 打开注销弹窗：邮箱锁定为当前账号邮箱
+const openCancelDialog = () => {
+  if (!userInfo.email) {
+    msg.warning('请先绑定邮箱后再注销账号')
+    return
+  }
+  cancelForm.email = userInfo.email
+  cancelForm.verifyCode = ''
+  cancelDialogVisible.value = true
+  cancelFormRef.value?.clearValidate()
+}
+
+// 注销不可逆：先校验验证码，再弹一次确认
+const handleCancelAccount = async () => {
+  if (!cancelFormRef.value) return
+  try {
+    await cancelFormRef.value.validate()
+  } catch {
+    return
+  }
+
+  try {
+    await ElMessageBox.confirm('注销后账号将被删除且无法恢复，确定要继续吗？', '确认注销账号', {
+      type: 'warning',
+      confirmButtonText: '确认注销',
+      cancelButtonText: '取消',
+      confirmButtonClass: 'el-button--danger'
+    })
+  } catch {
+    return
+  }
+
+  // 连点会重复提交，确认后到请求结束前直接拦住
+  if (cancelLoading.value) return
+  cancelLoading.value = true
+  try {
+    await userCancelApi({ verifyCode: cancelForm.verifyCode })
+    cancelDialogVisible.value = false
+    msg.success('账号已注销')
+    // 复用统一退出清理：清 token/动态路由/用户信息并跳登录页
+    websocketManager.logoutAndRedirect()
+  } catch (error) {
+    // 接口错误已由 request.js 拦截器统一提示
+    console.error('注销账号失败:', error)
+  } finally {
+    cancelLoading.value = false
+  }
+}
+
 // ============================================================
 // 生命周期
 // ============================================================
@@ -385,6 +472,15 @@ onMounted(async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cancel-tip {
+  margin-bottom: 18px;
 }
 
 .card-header .title {
@@ -476,5 +572,11 @@ onMounted(async () => {
   .avatar-upload {
     flex-direction: column;
   }
+}
+</style>
+
+<style lang="scss">
+.cancel-dialog .el-dialog__title {
+  font-size: 16px !important;
 }
 </style>
