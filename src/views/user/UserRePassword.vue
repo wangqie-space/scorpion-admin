@@ -69,10 +69,12 @@
         <el-form-item>
           <el-button type="primary" @click="handleSubmit" :loading="loading" size="small" plain> 确认修改 </el-button>
           <el-button type="info" @click="handleReset" size="small" plain> 重置 </el-button>
-          <el-button v-if="!emailMode" link type="primary" size="small" @click="switchToEmail">
+          <el-button v-if="!emailMode" link type="primary" size="small" class="forgot-link" @click="switchToEmail">
             忘记旧密码？改用邮箱验证 →
           </el-button>
-          <el-button v-else link type="primary" size="small" @click="switchToPassword"> 返回旧密码验证 ← </el-button>
+          <el-button v-else link type="primary" size="small" class="forgot-link" @click="switchToPassword">
+            返回旧密码验证 ←
+          </el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -306,6 +308,14 @@ const handleReset = () => {
 
   .password-form :deep(.el-form-item__label) {
     width: 100px !important;
+  }
+
+  /* 链接换行后移除 EP 相邻按钮默认的 12px 左间距，并补一点上下间距 */
+  .forgot-link {
+    width: 100%;
+    margin-top: 8px;
+    margin-left: 0 !important;
+    justify-content: flex-start;
   }
 }
 
