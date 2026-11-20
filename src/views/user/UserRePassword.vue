@@ -22,10 +22,6 @@
         </template>
 
         <template v-else>
-          <div class="mode-banner">
-            <span>已切换为邮箱验证，验证码将发送到账号绑定的邮箱</span>
-            <el-button link type="primary" size="small" @click="switchToPassword">返回旧密码验证</el-button>
-          </div>
           <SmartEmailCodeField
             v-model:email="formModel.email"
             v-model:code="formModel.verifyCode"
@@ -76,6 +72,7 @@
           <el-button v-if="!emailMode" link type="primary" size="small" @click="switchToEmail">
             忘记旧密码？改用邮箱验证 →
           </el-button>
+          <el-button v-else link type="primary" size="small" @click="switchToPassword"> 返回旧密码验证 ← </el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -272,20 +269,6 @@ const handleReset = () => {
 
 .password-form {
   margin-top: 20px;
-}
-
-.mode-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  margin-bottom: 18px;
-  border: 1px solid var(--el-color-primary-light-7);
-  border-radius: 6px;
-  background: var(--el-color-primary-light-9);
-  color: var(--el-color-primary-dark-2);
-  font-size: 12px;
 }
 
 .password-strength {
