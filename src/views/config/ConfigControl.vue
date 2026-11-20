@@ -1,10 +1,10 @@
 <template>
   <!-- ===== 配置控件渲染 ===== -->
   <template v-if="item.type === 'switch'">
-    <el-switch size="small" :model-value="item.get()" @change="item.set" />
+    <el-switch size="small" :model-value="item.get()" :disabled="isDisabled" @change="item.set" />
   </template>
   <template v-else-if="item.type === 'radio'">
-    <el-radio-group :model-value="item.get()" @change="item.set" size="small">
+    <el-radio-group :model-value="item.get()" :disabled="isDisabled" @change="item.set" size="small">
       <el-radio v-for="opt in item.options" :key="opt.value" :value="opt.value">{{ opt.label }}</el-radio>
     </el-radio-group>
   </template>
@@ -13,6 +13,7 @@
       :model-value="item.get()"
       :min="item.min?.() ?? -Infinity"
       :max="item.max?.() ?? Infinity"
+      :disabled="isDisabled"
       @change="item.set"
       size="small"
     />
@@ -24,6 +25,7 @@
       placeholder="输入后回车添加"
       size="small"
       tag-type="primary"
+      :disabled="isDisabled"
       class="config-tag-input"
       @change="handleTagChange"
     />
@@ -40,6 +42,9 @@ const props = defineProps({
   /** @type {import('@/data/configItems').ConfigItem} */
   item: { type: Object, required: true }
 })
+
+// 依赖其他配置项的控件由 item.disabled() 给出禁用态
+const isDisabled = computed(() => props.item.disabled?.() === true)
 
 // tags 型配置项以逗号分隔字符串存储，控件内与数组互转
 const tagValues = computed(() =>

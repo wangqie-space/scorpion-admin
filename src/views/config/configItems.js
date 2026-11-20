@@ -437,13 +437,23 @@ export function useConfigItems() {
           set: (v) => config.updateConfig('article.save_edit', v)
         },
         {
+          key: 'article.lint_enabled',
+          type: 'switch',
+          label: '文章排版规范校验',
+          desc: '提交前检查标题与正文的排版规范',
+          icon: 'Edit',
+          get: () => config.getValue('article.lint_enabled') ?? true,
+          set: (v) => config.updateConfig('article.lint_enabled', v)
+        },
+        {
           key: 'article.title_case_whitelist',
           type: 'tags',
           label: '标题大小写白名单',
-          desc: '这些词不提示首字母大写，回车添加',
+          desc: '这些词不提示首字母大写，校验开启后生效',
           icon: Document,
           get: () => config.getValue('article.title_case_whitelist'),
-          set: (v) => config.updateConfig('article.title_case_whitelist', v)
+          set: (v) => config.updateConfig('article.title_case_whitelist', v),
+          disabled: () => config.getValue('article.lint_enabled') === false
         },
         {
           key: 'article.custom_tag_enabled',

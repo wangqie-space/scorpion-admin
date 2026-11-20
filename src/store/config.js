@@ -144,6 +144,7 @@ export const useConfigStore = defineStore({
         carousel_limit: 3,
         tag_limit: 16,
         save_edit: false,
+        lint_enabled: true,
         title_case_whitelist: '',
         custom_tag_enabled: false
       },
@@ -629,6 +630,13 @@ export const useConfigStore = defineStore({
       this.updateConfig('article.save_edit', !this.getValue('article.save_edit'))
     },
 
+    getArticleLintEnabled() {
+      return this.getValue('article.lint_enabled') ?? true
+    },
+    toggleArticleLintEnabled() {
+      this.updateConfig('article.lint_enabled', !this.getArticleLintEnabled())
+    },
+
     getArticleTitleCaseWhitelist() {
       return this.getValue('article.title_case_whitelist') || ''
     },
@@ -1072,6 +1080,9 @@ export const useConfigStore = defineStore({
     },
     isArticleSaveEdit() {
       return this.getValue('article.save_edit') === true
+    },
+    isArticleLintEnabled() {
+      return this.getValue('article.lint_enabled') ?? true
     },
     isArticleCustomTagEnabled() {
       return this.getValue('article.custom_tag_enabled') === true

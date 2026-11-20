@@ -435,16 +435,18 @@ const handleOpen = async () => {
   const valid = await blogFormRef.value.validate().catch(() => false)
   if (!valid) return
 
-  // 标题/正文不合规时先弹条目列表，不直接进文章信息弹窗
-  const result = lintArticle({
-    title: blogData.value.title,
-    content: blogData.value.content,
-    titleCaseWhitelist: configStore.getArticleTitleCaseWhitelist()
-  })
-  if (result.total) {
-    lintResult.value = result
-    lintVisible.value = true
-    return
+  // 开关关闭时不校验；开启时不合规先弹条目列表，不直接进文章信息弹窗
+  if (configStore.getArticleLintEnabled()) {
+    const result = lintArticle({
+      title: blogData.value.title,
+      content: blogData.value.content,
+      titleCaseWhitelist: configStore.getArticleTitleCaseWhitelist()
+    })
+    if (result.total) {
+      lintResult.value = result
+      lintVisible.value = true
+      return
+    }
   }
   openArticleDialog()
 }
