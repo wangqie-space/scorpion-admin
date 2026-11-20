@@ -59,6 +59,15 @@ export const userUpdatePwdApi = (params) => {
 }
 
 /**
+ * 通过绑定邮箱的验证码重置密码
+ * @param {Object} params 验证码与新密码
+ * @returns {Promise}
+ */
+export const userResetPwdByEmailApi = (params) => {
+  return http.patch('/admin/updateUserPwdByEmail', params)
+}
+
+/**
  * 用户退出登录
  * @returns {Promise}
  */

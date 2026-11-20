@@ -145,20 +145,17 @@
       v-model="emailDialogVisible"
       :title="userInfo.email ? '更换邮箱' : '绑定邮箱'"
       width="420px"
-      @closed="resetCountdown"
+      @closed="emailFieldRef?.resetCountdown()"
     >
       <el-form ref="emailFormRef" :model="emailForm" :rules="emailRules" label-width="90px" size="small">
-        <el-form-item label="新邮箱" prop="email">
-          <el-input v-model="emailForm.email" placeholder="请输入新邮箱" prefix-icon="Message" />
-        </el-form-item>
-        <el-form-item label="验证码" prop="verifyCode">
-          <div class="code-field">
-            <el-input v-model="emailForm.verifyCode" maxlength="6" placeholder="请输入验证码" prefix-icon="Key" />
-            <el-button :disabled="countdown > 0" @click="handleSendCode">
-              {{ countdown > 0 ? `${countdown} 秒后重试` : '获取验证码' }}
-            </el-button>
-          </div>
-        </el-form-item>
+        <SmartEmailCodeField
+          ref="emailFieldRef"
+          v-model:email="emailForm.email"
+          v-model:code="emailForm.verifyCode"
+          type="change"
+          email-label="新邮箱"
+          email-placeholder="请输入新邮箱"
+        />
       </el-form>
       <template #footer>
         <el-button size="small" @click="emailDialogVisible = false">取消</el-button>
@@ -169,11 +166,11 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, onUnmounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { useUserStore } from '@/store/user'
 import avatar from '@/assets/images/avatar-circle.png'
 import { userInfoApi, userStatsApi, userUpdateInfoApi, userChangeEmailApi } from '@/api/admin'
-import { emailCodeSendApi } from '@/api/email'
+import SmartEmailCodeField from '@/components/SmartEmailCodeField.vue'
 import msg from '@/components/msg'
 
 // ============================================================
@@ -204,10 +201,9 @@ const originalUserInfo = ref({})
 // 邮箱绑定/更换弹窗
 const emailDialogVisible = ref(false)
 const emailFormRef = ref()
+const emailFieldRef = ref()
 const emailLoading = ref(false)
 const emailForm = reactive({ email: '', verifyCode: '' })
-const countdown = ref(0)
-let countdownTimer = null
 
 // ============================================================
 // 表单校验
@@ -334,46 +330,12 @@ const handleCancel = () => {
   imgUrl.value = originalUserInfo.value.avatar
 }
 
-// 关闭弹窗时重置倒计时，避免下次打开仍被上一次的计时挡住
-const resetCountdown = () => {
-  if (countdownTimer) {
-    clearInterval(countdownTimer)
-    countdownTimer = null
-  }
-  countdown.value = 0
-}
-
 // 打开弹窗：清空上次输入与校验状态
 const openEmailDialog = () => {
   emailDialogVisible.value = true
   emailForm.email = ''
   emailForm.verifyCode = ''
   emailFormRef.value?.clearValidate()
-}
-
-// 发送验证码：先只校验邮箱字段，成功后启动 60 秒倒计时
-const handleSendCode = async () => {
-  if (!emailFormRef.value) return
-  try {
-    await emailFormRef.value.validateField('email')
-  } catch {
-    return
-  }
-
-  try {
-    await emailCodeSendApi({ email: emailForm.email })
-    countdown.value = 60
-    countdownTimer = setInterval(() => {
-      countdown.value--
-      if (countdown.value <= 0) {
-        clearInterval(countdownTimer)
-        countdownTimer = null
-      }
-    }, 1000)
-  } catch (error) {
-    // 接口错误已由 request.js 拦截器统一提示
-    console.error('发送验证码失败:', error)
-  }
 }
 
 // 提交绑定/更换：后端验码、查重、落库一次完成，成功后刷新回显
@@ -412,10 +374,6 @@ onMounted(async () => {
 
   // 获取统计数据
   await fetchProfileStats()
-})
-
-onUnmounted(() => {
-  resetCountdown()
 })
 </script>
 
@@ -468,8 +426,7 @@ onUnmounted(() => {
   max-width: 800px;
 }
 
-.email-field,
-.code-field {
+.email-field {
   display: flex;
   gap: 8px;
   width: 100%;
