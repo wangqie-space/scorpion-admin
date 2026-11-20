@@ -16,7 +16,7 @@
 <script setup>
 import { ref, computed, onUnmounted } from 'vue'
 import msg from '@/components/msg'
-import { emailCodeSendApi, emailResetCodeSendApi } from '@/api/email'
+import { emailCodeSendApi, emailResetCodeSendApi, forgotEmailCodeSendApi } from '@/api/email'
 
 const props = defineProps({
   email: {
@@ -27,7 +27,7 @@ const props = defineProps({
     type: String,
     default: ''
   },
-  // change-绑定/更换邮箱，reset-重置密码（邮箱取自当前账号）
+  // change-绑定/更换邮箱，reset-重置密码（邮箱取自当前账号），forgot-忘记密码（匿名）
   type: {
     type: String,
     default: 'change'
@@ -84,6 +84,8 @@ const handleSendCode = async () => {
   try {
     if (props.type === 'reset') {
       await emailResetCodeSendApi()
+    } else if (props.type === 'forgot') {
+      await forgotEmailCodeSendApi({ email: props.email })
     } else {
       await emailCodeSendApi({ email: props.email })
     }

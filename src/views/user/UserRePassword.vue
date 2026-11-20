@@ -89,7 +89,7 @@ import msg from '@/components/msg'
 import { Lock } from '@element-plus/icons-vue'
 import SmartEmailCodeField from '@/components/SmartEmailCodeField.vue'
 import { userUpdatePwdApi, userResetPwdByEmailApi } from '@/api/admin'
-import { PASSWORD_REGEX, PASSWORD_MESSAGE } from '@/utils/password'
+import { PASSWORD_REGEX, PASSWORD_MESSAGE, getPasswordStrength } from '@/utils/password'
 import { useTokenStore } from '@/store/token'
 import { useUserStore } from '@/store/user'
 import { clearRoute } from '@/utils/remove'
@@ -117,36 +117,7 @@ const formModel = reactive({
 // ============================================================
 // 密码强度
 // ============================================================
-const passwordStrength = computed(() => {
-  const password = formModel.newPassword
-  if (!password) {
-    return { percentage: 0, text: '未输入', status: undefined, color: 'info' }
-  }
-
-  let strength = 0
-
-  // 长度检查
-  if (password.length >= 6) strength += 25
-  if (password.length >= 12) strength += 10
-
-  // 字符类型检查
-  if (/[a-z]/.test(password)) strength += 15
-  if (/[A-Z]/.test(password)) strength += 15
-  if (/[0-9]/.test(password)) strength += 15
-  if (/[^a-zA-Z0-9]/.test(password)) strength += 20
-
-  // 限制最大强度
-  strength = Math.min(strength, 100)
-
-  // 根据强度返回状态
-  if (strength < 40) {
-    return { percentage: strength, text: '弱', status: 'exception', color: 'danger' }
-  } else if (strength < 70) {
-    return { percentage: strength, text: '中', status: 'warning', color: 'warning' }
-  } else {
-    return { percentage: strength, text: '强', status: 'success', color: 'success' }
-  }
-})
+const passwordStrength = computed(() => getPasswordStrength(formModel.newPassword))
 
 // ============================================================
 // 表单校验

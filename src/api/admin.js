@@ -68,6 +68,15 @@ export const userResetPwdByEmailApi = (params) => {
 }
 
 /**
+ * 忘记密码（匿名，邮箱验证码重置）
+ * @param {Object} params 邮箱、验证码与新密码
+ * @returns {Promise}
+ */
+export const userForgotPwdApi = (params) => {
+  return http.patch('/admin/password/forgot', params)
+}
+
+/**
  * 用户退出登录
  * @returns {Promise}
  */

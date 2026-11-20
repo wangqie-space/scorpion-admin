@@ -1,6 +1,6 @@
 <template>
   <div class="login" :style="loginBgStyle">
-    <el-form ref="loginRef" :model="formModel" :rules="rules" class="login-form">
+    <el-form v-if="!forgotMode" ref="loginRef" :model="formModel" :rules="rules" class="login-form">
       <h3 class="title">蝎子编程-后台管理系统</h3>
       <el-form-item prop="username">
         <el-input
@@ -34,7 +34,15 @@
           <span>登 录</span>
         </el-button>
       </el-form-item>
+      <div class="forgot-row">
+        <el-button link type="primary" @click="forgotMode = true">忘记密码？</el-button>
+      </div>
     </el-form>
+
+    <div v-else class="login-form forgot-card">
+      <SmartForgotPassword @back="forgotMode = false" />
+    </div>
+
     <!-- 底部 -->
     <div class="el-login-footer">
       <span>Copyright © 2021 <a href="https://www.scorpioncode.cn" target="_blank">scorpioncode.cn</a> 版权所有.</span>
@@ -55,6 +63,7 @@ import { getAdminCaptchaConfigApi } from '@/api/captcha'
 import { isCookieMode } from '@/utils/auth'
 import { PASSWORD_REGEX, PASSWORD_MESSAGE } from '@/utils/password'
 import { eventBus } from '@/utils/event-bus'
+import SmartForgotPassword from '@/views/components/SmartForgotPassword.vue'
 
 const tokenStore = useTokenStore()
 const userStore = useUserStore()
@@ -69,6 +78,8 @@ const route = useRoute()
 
 const loginRef = ref(null)
 const loading = ref(false)
+// 忘记密码模式：登录卡片切换为找回密码流程
+const forgotMode = ref(false)
 
 // 管理端验证码配置（匿名接口动态读取；默认关闭，等配置确认开关后再决定是否渲染/生成）
 const captchaEnabled = ref(false)
@@ -320,6 +331,15 @@ a {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 25px;
+}
+
+.forgot-row {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.forgot-card {
+  padding-bottom: 15px;
 }
 
 .admin-hint {
