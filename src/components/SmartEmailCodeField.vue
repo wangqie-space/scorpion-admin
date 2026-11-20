@@ -14,9 +14,10 @@
 </template>
 
 <script setup>
-import { ref, computed, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import msg from '@/components/msg'
 import { emailCodeSendApi, emailResetCodeSendApi, forgotEmailCodeSendApi } from '@/api/email'
+import { useEmailCooldown } from '@/utils/emailCooldown'
 
 const props = defineProps({
   email: {
@@ -58,6 +59,8 @@ const codeModel = computed({
   set: (value) => emit('update:code', value)
 })
 
+const { start: startCooldown, remaining } = useEmailCooldown()
+
 const countdown = ref(0)
 const isSending = ref(false)
 let countdownTimer = null
@@ -65,14 +68,31 @@ let countdownTimer = null
 // 与后端 EmailCodeDTO 保持一致
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
-// 关闭弹窗或切换模式时由父组件调用，清掉倒计时
-const resetCountdown = () => {
+// 倒计时跟随邮箱共享，切换视图/弹窗后仍能恢复剩余秒数
+const syncCountdown = () => {
+  countdown.value = remaining(props.email)
+  if (countdown.value > 0) {
+    startTicker()
+  } else {
+    stopTicker()
+  }
+}
+
+const startTicker = () => {
+  if (countdownTimer) return
+  countdownTimer = setInterval(syncCountdown, 1000)
+}
+
+const stopTicker = () => {
   if (countdownTimer) {
     clearInterval(countdownTimer)
     countdownTimer = null
   }
-  countdown.value = 0
 }
+
+watch(() => props.email, syncCountdown)
+onMounted(syncCountdown)
+onUnmounted(stopTicker)
 
 const handleSendCode = async () => {
   if (!EMAIL_REGEX.test(props.email)) {
@@ -89,22 +109,20 @@ const handleSendCode = async () => {
     } else {
       await emailCodeSendApi({ email: props.email })
     }
-    countdown.value = 60
-    countdownTimer = setInterval(() => {
-      countdown.value--
-      if (countdown.value <= 0) resetCountdown()
-    }, 1000)
+    startCooldown(props.email)
+    syncCountdown()
   } catch (error) {
+    // 本地无计时（刷新/多设备）时，命中服务端限流也补上冷却
+    if (String(error).includes('发送过于频繁')) {
+      startCooldown(props.email)
+      syncCountdown()
+    }
     // 接口错误已由 request.js 拦截器统一提示
     console.error('发送验证码失败:', error)
   } finally {
     isSending.value = false
   }
 }
-
-onUnmounted(resetCountdown)
-
-defineExpose({ resetCountdown })
 </script>
 
 <style scoped>

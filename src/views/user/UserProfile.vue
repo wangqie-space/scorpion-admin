@@ -141,15 +141,9 @@
     </el-row>
 
     <!-- ===== 绑定/更换邮箱弹窗 ===== -->
-    <el-dialog
-      v-model="emailDialogVisible"
-      :title="userInfo.email ? '更换邮箱' : '绑定邮箱'"
-      width="420px"
-      @closed="emailFieldRef?.resetCountdown()"
-    >
+    <el-dialog v-model="emailDialogVisible" :title="userInfo.email ? '更换邮箱' : '绑定邮箱'" width="420px">
       <el-form ref="emailFormRef" :model="emailForm" :rules="emailRules" label-width="90px" size="small">
         <SmartEmailCodeField
-          ref="emailFieldRef"
           v-model:email="emailForm.email"
           v-model:code="emailForm.verifyCode"
           type="change"
@@ -201,7 +195,6 @@ const originalUserInfo = ref({})
 // 邮箱绑定/更换弹窗
 const emailDialogVisible = ref(false)
 const emailFormRef = ref()
-const emailFieldRef = ref()
 const emailLoading = ref(false)
 const emailForm = reactive({ email: '', verifyCode: '' })
 
