@@ -97,12 +97,13 @@
     </el-tabs>
   </el-popover>
 
-  <!-- 详情弹窗 -->
+  <!-- 详情弹窗：保持距顶 100px，不跟随全局垂直居中 -->
   <el-dialog
     v-model="detailVisible"
     :title="currentNotice?.title || '公告消息'"
     :width="dialogWidth"
     destroy-on-close
+    :align-center="false"
     class="notice-detail-dialog md-dialog"
     :class="{ 'md-vuepress': userConfigStore.isDarkEnabled }"
   >
